@@ -122,8 +122,8 @@ namespace BudgetTracker
                     "Registration failed: " + ex.Message,
                     "Error",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+                    MessageBoxIcon.Error);
+
             }
         }
 

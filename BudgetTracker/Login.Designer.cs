@@ -32,6 +32,7 @@
             this.fontDialog1 = new System.Windows.Forms.FontDialog();
             this.panelOverlay = new System.Windows.Forms.Panel();
             this.panelLeft = new System.Windows.Forms.Panel();
+            this.linkSignUp = new System.Windows.Forms.LinkLabel();
             this.cbShowPass = new System.Windows.Forms.CheckBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -46,7 +47,8 @@
             this.HOME = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.linkSignUp = new System.Windows.Forms.LinkLabel();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.panelOverlay.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelRight.SuspendLayout();
@@ -69,6 +71,8 @@
             // panelLeft
             // 
             this.panelLeft.BackColor = System.Drawing.Color.Transparent;
+            this.panelLeft.Controls.Add(this.label1);
+            this.panelLeft.Controls.Add(this.txtEmail);
             this.panelLeft.Controls.Add(this.linkSignUp);
             this.panelLeft.Controls.Add(this.cbShowPass);
             this.panelLeft.Controls.Add(this.label6);
@@ -84,6 +88,17 @@
             this.panelLeft.Name = "panelLeft";
             this.panelLeft.Size = new System.Drawing.Size(667, 573);
             this.panelLeft.TabIndex = 0;
+            // 
+            // linkSignUp
+            // 
+            this.linkSignUp.AutoSize = true;
+            this.linkSignUp.Location = new System.Drawing.Point(147, 437);
+            this.linkSignUp.Name = "linkSignUp";
+            this.linkSignUp.Size = new System.Drawing.Size(227, 16);
+            this.linkSignUp.TabIndex = 8;
+            this.linkSignUp.TabStop = true;
+            this.linkSignUp.Text = "Don\'t have an account? Sign up here!";
+            this.linkSignUp.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkSignUp_LinkClicked);
             // 
             // cbShowPass
             // 
@@ -102,7 +117,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(141, 158);
+            this.label6.Location = new System.Drawing.Point(136, 129);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(71, 25);
             this.label6.TabIndex = 6;
@@ -122,7 +137,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label4.Location = new System.Drawing.Point(141, 203);
+            this.label4.Location = new System.Drawing.Point(138, 154);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(67, 16);
             this.label4.TabIndex = 4;
@@ -140,7 +155,7 @@
             // txtUserName
             // 
             this.txtUserName.ForeColor = System.Drawing.Color.Black;
-            this.txtUserName.Location = new System.Drawing.Point(145, 223);
+            this.txtUserName.Location = new System.Drawing.Point(139, 183);
             this.txtUserName.Margin = new System.Windows.Forms.Padding(4);
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(235, 22);
@@ -159,6 +174,7 @@
             this.btnLogin.Text = "Login";
             this.btnLogin.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // labelCname
             // 
@@ -167,7 +183,7 @@
             this.labelCname.AutoSize = true;
             this.labelCname.Font = new System.Drawing.Font("Impact", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelCname.ForeColor = System.Drawing.Color.Transparent;
-            this.labelCname.Location = new System.Drawing.Point(96, 56);
+            this.labelCname.Location = new System.Drawing.Point(89, 39);
             this.labelCname.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelCname.Name = "labelCname";
             this.labelCname.Size = new System.Drawing.Size(422, 75);
@@ -243,16 +259,24 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // linkSignUp
+            // txtEmail
             // 
-            this.linkSignUp.AutoSize = true;
-            this.linkSignUp.Location = new System.Drawing.Point(147, 437);
-            this.linkSignUp.Name = "linkSignUp";
-            this.linkSignUp.Size = new System.Drawing.Size(227, 16);
-            this.linkSignUp.TabIndex = 8;
-            this.linkSignUp.TabStop = true;
-            this.linkSignUp.Text = "Don\'t have an account? Sign up here!";
-            this.linkSignUp.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkSignUp_LinkClicked);
+            this.txtEmail.ForeColor = System.Drawing.Color.Black;
+            this.txtEmail.Location = new System.Drawing.Point(139, 241);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(235, 22);
+            this.txtEmail.TabIndex = 9;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.label1.Location = new System.Drawing.Point(141, 221);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(41, 16);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "Email";
             // 
             // Login
             // 
@@ -293,6 +317,8 @@
         private System.Windows.Forms.Panel panelOverlay;
         private System.Windows.Forms.Panel panelRight;
         private System.Windows.Forms.LinkLabel linkSignUp;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.Label label1;
     }
 }
 
