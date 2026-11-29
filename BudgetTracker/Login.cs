@@ -86,6 +86,18 @@ namespace BudgetTracker
                 MessageBox.Show("Login failed: " + ex.Message);
             }
         }
+
+        private void cbShowPass_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cbShowPass.Checked)
+            {
+                txtPassword.UseSystemPasswordChar = false;
+            }
+            else
+            {
+                txtPassword.UseSystemPasswordChar = true;
+            }
+        }
     }
 }
 

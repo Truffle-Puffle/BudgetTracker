@@ -35,7 +35,18 @@ namespace BudgetTracker
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
+            DialogResult result = MessageBox.Show(
+            "Logout?",
+            "Confirm",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+            );
 
+            if (result == DialogResult.Yes)
+            {
+                new Login().Show();
+                this.Close();
+            }
         }
 
         private void panelIncome_Paint(object sender, PaintEventArgs e)

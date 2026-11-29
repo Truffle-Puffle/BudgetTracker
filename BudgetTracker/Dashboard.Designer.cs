@@ -90,7 +90,7 @@
             this.tlpMain.Name = "tlpMain";
             this.tlpMain.RowCount = 1;
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.Size = new System.Drawing.Size(1262, 753);
+            this.tlpMain.Size = new System.Drawing.Size(1262, 773);
             this.tlpMain.TabIndex = 22;
             // 
             // panelMainBar
@@ -99,7 +99,7 @@
             this.panelMainBar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelMainBar.Location = new System.Drawing.Point(233, 3);
             this.panelMainBar.Name = "panelMainBar";
-            this.panelMainBar.Size = new System.Drawing.Size(1026, 747);
+            this.panelMainBar.Size = new System.Drawing.Size(1026, 767);
             this.panelMainBar.TabIndex = 1;
             // 
             // panelIncome
@@ -266,7 +266,7 @@
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSidebar.Location = new System.Drawing.Point(3, 3);
             this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(224, 747);
+            this.panelSidebar.Size = new System.Drawing.Size(224, 767);
             this.panelSidebar.TabIndex = 0;
             // 
             // btnLogout
@@ -297,7 +297,7 @@
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpDashboard.Size = new System.Drawing.Size(1026, 747);
+            this.tlpDashboard.Size = new System.Drawing.Size(1026, 767);
             this.tlpDashboard.TabIndex = 22;
             this.tlpDashboard.Paint += new System.Windows.Forms.PaintEventHandler(this.tlpDashboard_Paint);
             // 
@@ -366,7 +366,7 @@
             this.tlpAnalytics.Name = "tlpAnalytics";
             this.tlpAnalytics.RowCount = 1;
             this.tlpAnalytics.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpAnalytics.Size = new System.Drawing.Size(1020, 232);
+            this.tlpAnalytics.Size = new System.Drawing.Size(1020, 242);
             this.tlpAnalytics.TabIndex = 2;
             // 
             // panelCashFlow
@@ -376,7 +376,7 @@
             this.panelCashFlow.Location = new System.Drawing.Point(8, 8);
             this.panelCashFlow.Margin = new System.Windows.Forms.Padding(8);
             this.panelCashFlow.Name = "panelCashFlow";
-            this.panelCashFlow.Size = new System.Drawing.Size(647, 216);
+            this.panelCashFlow.Size = new System.Drawing.Size(647, 226);
             this.panelCashFlow.TabIndex = 0;
             // 
             // panelBudgetProcess
@@ -386,7 +386,7 @@
             this.panelBudgetProcess.Location = new System.Drawing.Point(671, 8);
             this.panelBudgetProcess.Margin = new System.Windows.Forms.Padding(8);
             this.panelBudgetProcess.Name = "panelBudgetProcess";
-            this.panelBudgetProcess.Size = new System.Drawing.Size(341, 216);
+            this.panelBudgetProcess.Size = new System.Drawing.Size(341, 226);
             this.panelBudgetProcess.TabIndex = 1;
             // 
             // label1
@@ -416,12 +416,12 @@
             this.tlpRecentTransactions.Controls.Add(this.pnlRecentHeader, 0, 0);
             this.tlpRecentTransactions.Controls.Add(this.dgvRecentTransactions, 0, 1);
             this.tlpRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpRecentTransactions.Location = new System.Drawing.Point(3, 511);
+            this.tlpRecentTransactions.Location = new System.Drawing.Point(3, 521);
             this.tlpRecentTransactions.Name = "tlpRecentTransactions";
             this.tlpRecentTransactions.RowCount = 2;
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 65F));
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 233);
+            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 243);
             this.tlpRecentTransactions.TabIndex = 3;
             // 
             // pnlRecentHeader
@@ -469,16 +469,16 @@
             this.dgvRecentTransactions.RowHeadersWidth = 51;
             this.dgvRecentTransactions.RowTemplate.Height = 24;
             this.dgvRecentTransactions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 162);
+            this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 172);
             this.dgvRecentTransactions.TabIndex = 1;
             // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1262, 753);
+            this.ClientSize = new System.Drawing.Size(1262, 773);
             this.Controls.Add(this.tlpMain);
-            this.MinimumSize = new System.Drawing.Size(1024, 700);
+            this.MinimumSize = new System.Drawing.Size(1040, 700);
             this.Name = "Dashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Dashboard";
