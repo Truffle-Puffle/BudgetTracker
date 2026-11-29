@@ -17,6 +17,13 @@ namespace BudgetTracker
             InitializeComponent();
         }
 
+        public Users LoggedInUser { get; set; }
+
+        public Dashboard(Users user) : this()
+        {
+            LoggedInUser = user;
+        }
+
         private void Dashboard_Load(object sender, EventArgs e)
         {
 

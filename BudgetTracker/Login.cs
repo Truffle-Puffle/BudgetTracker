@@ -76,7 +76,7 @@ namespace BudgetTracker
 
                 MessageBox.Show("Login successful!");
 
-                Dashboard dashboard = new Dashboard();
+                Dashboard dashboard = new Dashboard(loggedInUser);
                 dashboard.Show();
 
                 this.Hide();
