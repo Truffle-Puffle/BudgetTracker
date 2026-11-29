@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
-            this.label7 = new System.Windows.Forms.Label();
             this.panelCProject = new System.Windows.Forms.Panel();
             this.lblBudget = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -66,6 +65,7 @@
             this.btnClients = new System.Windows.Forms.Button();
             this.btnTask = new System.Windows.Forms.Button();
             this.btnProject = new System.Windows.Forms.Button();
+            this.lblWelcome = new System.Windows.Forms.Label();
             this.panelCProject.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdmin)).BeginInit();
@@ -81,18 +81,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.SuspendLayout();
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.label7.Location = new System.Drawing.Point(775, 11);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(68, 20);
-            this.label7.TabIndex = 18;
-            this.label7.Text = "ADMIN";
             // 
             // panelCProject
             // 
@@ -276,8 +264,8 @@
             // panelProject
             // 
             this.panelProject.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.panelProject.Controls.Add(this.lblWelcome);
             this.panelProject.Controls.Add(this.dgvAdmin);
-            this.panelProject.Controls.Add(this.label7);
             this.panelProject.Controls.Add(this.pictureBox1);
             this.panelProject.Controls.Add(this.panel3);
             this.panelProject.Controls.Add(this.panel2);
@@ -540,6 +528,15 @@
             this.btnProject.Text = "Projects";
             this.btnProject.UseVisualStyleBackColor = true;
             // 
+            // lblWelcome
+            // 
+            this.lblWelcome.AutoSize = true;
+            this.lblWelcome.Location = new System.Drawing.Point(803, 22);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(58, 16);
+            this.lblWelcome.TabIndex = 20;
+            this.lblWelcome.Text = "Hi, User!";
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -574,8 +571,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Panel panelCProject;
         private System.Windows.Forms.Label lblBudget;
         private System.Windows.Forms.Label label4;
@@ -612,5 +607,6 @@
         private System.Windows.Forms.Button btnTask;
         private System.Windows.Forms.Button btnProject;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lblWelcome;
     }
 }

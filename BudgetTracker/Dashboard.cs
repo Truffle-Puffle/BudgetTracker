@@ -22,6 +22,8 @@ namespace BudgetTracker
         public Dashboard(Users user) : this()
         {
             LoggedInUser = user;
+
+            lblWelcome.Text = "Hi, " + LoggedInUser.Name + "!";
         }
 
         private void Dashboard_Load(object sender, EventArgs e)
