@@ -46,6 +46,7 @@
             this.HOME = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.linkSignUp = new System.Windows.Forms.LinkLabel();
             this.panelOverlay.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelRight.SuspendLayout();
@@ -68,6 +69,7 @@
             // panelLeft
             // 
             this.panelLeft.BackColor = System.Drawing.Color.Transparent;
+            this.panelLeft.Controls.Add(this.linkSignUp);
             this.panelLeft.Controls.Add(this.cbShowPass);
             this.panelLeft.Controls.Add(this.label6);
             this.panelLeft.Controls.Add(this.label5);
@@ -146,10 +148,10 @@
             // 
             // btnLogin
             // 
-            this.btnLogin.BackColor = System.Drawing.Color.SteelBlue;
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnLogin.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnLogin.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnLogin.Location = new System.Drawing.Point(145, 373);
+            this.btnLogin.Location = new System.Drawing.Point(144, 375);
             this.btnLogin.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(235, 47);
@@ -241,6 +243,17 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
+            // linkSignUp
+            // 
+            this.linkSignUp.AutoSize = true;
+            this.linkSignUp.Location = new System.Drawing.Point(147, 437);
+            this.linkSignUp.Name = "linkSignUp";
+            this.linkSignUp.Size = new System.Drawing.Size(227, 16);
+            this.linkSignUp.TabIndex = 8;
+            this.linkSignUp.TabStop = true;
+            this.linkSignUp.Text = "Don\'t have an account? Sign up here!";
+            this.linkSignUp.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkSignUp_LinkClicked);
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -279,6 +292,7 @@
         private System.Windows.Forms.Label labelCname;
         private System.Windows.Forms.Panel panelOverlay;
         private System.Windows.Forms.Panel panelRight;
+        private System.Windows.Forms.LinkLabel linkSignUp;
     }
 }
 

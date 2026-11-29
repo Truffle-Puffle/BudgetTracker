@@ -15,7 +15,6 @@ namespace BudgetTracker
         public Login()
         {
             InitializeComponent();
-            this.Load += Form1_Load;
             panelOverlay.BackColor = Color.FromArgb(120, 0, 0, 0);
 
 
@@ -23,13 +22,15 @@ namespace BudgetTracker
 
         private async void Form1_Load(object sender, EventArgs e)
         {
-            MessageBox.Show("Form Load Event is Working!");
+            
+        }
 
-            DBConnection db = new DBConnection();
+        private void linkSignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            SignUp signup = new SignUp();
+            signup.Show();
 
-            bool connected = await db.TestConnectionAsync();
-
-            MessageBox.Show(connected ? "MongoDB Connected!" : "Connection Failed!");
+            this.Hide();
         }
     }
 }

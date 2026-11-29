@@ -22,7 +22,12 @@ namespace BudgetTracker
         [BsonElement("currency")]
         public string Currency { get; set; }
 
+        [BsonElement("Role")]
+        public string Role { get; set; }
+
         [BsonElement("createdAt")]
         public DateTime CreatedAt { get; set; }
+
+       
     }
 }
