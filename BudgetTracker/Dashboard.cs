@@ -15,6 +15,8 @@ namespace BudgetTracker
         public Dashboard()
         {
             InitializeComponent();
+
+            lblDate.Text = DateTime.Now.ToString("dddd, MMMM dd, yyyy").ToUpper();
         }
 
         public Users LoggedInUser { get; set; }
@@ -27,6 +29,36 @@ namespace BudgetTracker
         }
 
         private void Dashboard_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelIncome_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void tlpDashboard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void panelHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblBalance_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDate_Click(object sender, EventArgs e)
         {
 
         }

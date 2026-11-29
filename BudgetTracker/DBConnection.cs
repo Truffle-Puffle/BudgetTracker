@@ -20,6 +20,7 @@ namespace BudgetTracker
             client = new MongoClient(connectionString);
             database = client.GetDatabase("BudgetTrackerDB");
             User = database.GetCollection<Users>("Users");
+            Transactions = database.GetCollection<Transaction>("Transactions");
         }
 
 
@@ -29,7 +30,8 @@ namespace BudgetTracker
         }
         
         public IMongoCollection<Users> User { get; }
-    
+        public IMongoCollection<Transaction> Transactions { get; }
+
         public async Task<bool> TestConnectionAsync()
         {
             await database.RunCommandAsync<BsonDocument>(
