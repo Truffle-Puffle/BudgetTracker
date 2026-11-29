@@ -104,7 +104,8 @@
             // 
             // panelIncome
             // 
-            this.panelIncome.BackColor = System.Drawing.Color.DarkOliveGreen;
+            this.panelIncome.BackColor = System.Drawing.Color.White;
+            this.panelIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelIncome.Controls.Add(this.lblIncomeAmount);
             this.panelIncome.Controls.Add(this.label5);
             this.panelIncome.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -118,30 +119,33 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.White;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
             this.label5.Location = new System.Drawing.Point(4, 94);
             this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(99, 20);
+            this.label5.Size = new System.Drawing.Size(68, 23);
             this.label5.TabIndex = 17;
-            this.label5.Text = "Total income";
+            this.label5.Text = "Income";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblIncomeAmount
             // 
             this.lblIncomeAmount.AutoSize = true;
             this.lblIncomeAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblIncomeAmount.ForeColor = System.Drawing.Color.White;
+            this.lblIncomeAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
             this.lblIncomeAmount.Location = new System.Drawing.Point(20, 50);
             this.lblIncomeAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblIncomeAmount.Name = "lblIncomeAmount";
             this.lblIncomeAmount.Size = new System.Drawing.Size(56, 24);
             this.lblIncomeAmount.TabIndex = 18;
             this.lblIncomeAmount.Text = "0.00";
+            this.lblIncomeAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelExpenses
             // 
-            this.panelExpenses.BackColor = System.Drawing.Color.DarkOliveGreen;
+            this.panelExpenses.BackColor = System.Drawing.Color.White;
+            this.panelExpenses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelExpenses.Controls.Add(this.lblExpenseAmount);
             this.panelExpenses.Controls.Add(this.label6);
             this.panelExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -154,30 +158,33 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Mongolian Baiti", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.White;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
             this.label6.Location = new System.Drawing.Point(4, 97);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(107, 16);
+            this.label6.Size = new System.Drawing.Size(57, 23);
             this.label6.TabIndex = 1;
-            this.label6.Text = "Total expense";
+            this.label6.Text = "Spent";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblExpenseAmount
             // 
             this.lblExpenseAmount.AutoSize = true;
             this.lblExpenseAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblExpenseAmount.ForeColor = System.Drawing.Color.White;
+            this.lblExpenseAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
             this.lblExpenseAmount.Location = new System.Drawing.Point(18, 50);
             this.lblExpenseAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblExpenseAmount.Name = "lblExpenseAmount";
             this.lblExpenseAmount.Size = new System.Drawing.Size(56, 24);
             this.lblExpenseAmount.TabIndex = 19;
             this.lblExpenseAmount.Text = "0.00";
+            this.lblExpenseAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelBalance
             // 
-            this.panelBalance.BackColor = System.Drawing.Color.DarkOliveGreen;
+            this.panelBalance.BackColor = System.Drawing.Color.White;
+            this.panelBalance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelBalance.Controls.Add(this.lblBalanceAmount);
             this.panelBalance.Controls.Add(this.lblBalance);
             this.panelBalance.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -190,27 +197,30 @@
             // lblBalance
             // 
             this.lblBalance.AutoSize = true;
-            this.lblBalance.Font = new System.Drawing.Font("Mongolian Baiti", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBalance.ForeColor = System.Drawing.Color.White;
+            this.lblBalance.BackColor = System.Drawing.Color.Transparent;
+            this.lblBalance.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBalance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
             this.lblBalance.Location = new System.Drawing.Point(4, 98);
             this.lblBalance.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBalance.Name = "lblBalance";
-            this.lblBalance.Size = new System.Drawing.Size(104, 16);
+            this.lblBalance.Size = new System.Drawing.Size(150, 23);
             this.lblBalance.TabIndex = 0;
-            this.lblBalance.Text = "Total balance";
+            this.lblBalance.Text = "Available Balance";
+            this.lblBalance.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblBalance.Click += new System.EventHandler(this.lblBalance_Click);
             // 
             // lblBalanceAmount
             // 
             this.lblBalanceAmount.AutoSize = true;
             this.lblBalanceAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBalanceAmount.ForeColor = System.Drawing.Color.White;
+            this.lblBalanceAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
             this.lblBalanceAmount.Location = new System.Drawing.Point(17, 50);
             this.lblBalanceAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBalanceAmount.Name = "lblBalanceAmount";
             this.lblBalanceAmount.Size = new System.Drawing.Size(56, 24);
             this.lblBalanceAmount.TabIndex = 1;
             this.lblBalanceAmount.Text = "0.00";
+            this.lblBalanceAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblWelcome
             // 
@@ -224,7 +234,8 @@
             // 
             // panelSavings
             // 
-            this.panelSavings.BackColor = System.Drawing.Color.DarkOliveGreen;
+            this.panelSavings.BackColor = System.Drawing.Color.White;
+            this.panelSavings.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelSavings.Controls.Add(this.lblSavingsAmount);
             this.panelSavings.Controls.Add(this.lblSavings);
             this.panelSavings.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -237,31 +248,33 @@
             // lblSavings
             // 
             this.lblSavings.AutoSize = true;
-            this.lblSavings.Font = new System.Drawing.Font("Mongolian Baiti", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSavings.ForeColor = System.Drawing.Color.White;
+            this.lblSavings.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSavings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
             this.lblSavings.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.lblSavings.Location = new System.Drawing.Point(4, 94);
             this.lblSavings.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSavings.Name = "lblSavings";
-            this.lblSavings.Size = new System.Drawing.Size(105, 16);
+            this.lblSavings.Size = new System.Drawing.Size(58, 23);
             this.lblSavings.TabIndex = 1;
-            this.lblSavings.Text = "Total Savings";
+            this.lblSavings.Text = "Saved";
+            this.lblSavings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblSavingsAmount
             // 
             this.lblSavingsAmount.AutoSize = true;
             this.lblSavingsAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSavingsAmount.ForeColor = System.Drawing.Color.White;
+            this.lblSavingsAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
             this.lblSavingsAmount.Location = new System.Drawing.Point(21, 50);
             this.lblSavingsAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSavingsAmount.Name = "lblSavingsAmount";
             this.lblSavingsAmount.Size = new System.Drawing.Size(56, 24);
             this.lblSavingsAmount.TabIndex = 20;
             this.lblSavingsAmount.Text = "0.00";
+            this.lblSavingsAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panelSidebar
             // 
-            this.panelSidebar.BackColor = System.Drawing.Color.Gainsboro;
+            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
             this.panelSidebar.Controls.Add(this.btnLogout);
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSidebar.Location = new System.Drawing.Point(3, 3);
@@ -271,14 +284,19 @@
             // 
             // btnLogout
             // 
-            this.btnLogout.Font = new System.Drawing.Font("Mongolian Baiti", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogout.Location = new System.Drawing.Point(-3, 678);
+            this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnLogout.BackColor = System.Drawing.Color.White;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogout.ForeColor = System.Drawing.Color.DarkSlateGray;
+            this.btnLogout.Location = new System.Drawing.Point(32, 700);
             this.btnLogout.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(228, 28);
+            this.btnLogout.Size = new System.Drawing.Size(140, 38);
             this.btnLogout.TabIndex = 8;
             this.btnLogout.Text = "Logout";
-            this.btnLogout.UseVisualStyleBackColor = true;
+            this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // tlpDashboard
