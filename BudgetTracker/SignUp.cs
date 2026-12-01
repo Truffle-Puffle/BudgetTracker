@@ -18,6 +18,8 @@ namespace BudgetTracker
         public SignUp()
         {
             InitializeComponent();
+            panelOverlay.BackColor = Color.FromArgb(120, 0, 0, 0);
+
         }
 
         private void txtPassword_TextChanged(object sender, EventArgs e)

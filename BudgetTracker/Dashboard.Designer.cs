@@ -28,47 +28,49 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
-            this.panelMainBar = new System.Windows.Forms.Panel();
-            this.panelIncome = new System.Windows.Forms.Panel();
-            this.label5 = new System.Windows.Forms.Label();
-            this.lblIncomeAmount = new System.Windows.Forms.Label();
-            this.panelExpenses = new System.Windows.Forms.Panel();
-            this.label6 = new System.Windows.Forms.Label();
-            this.lblExpenseAmount = new System.Windows.Forms.Label();
-            this.panelBalance = new System.Windows.Forms.Panel();
-            this.lblBalance = new System.Windows.Forms.Label();
-            this.lblBalanceAmount = new System.Windows.Forms.Label();
-            this.lblWelcome = new System.Windows.Forms.Label();
-            this.panelSavings = new System.Windows.Forms.Panel();
-            this.lblSavings = new System.Windows.Forms.Label();
-            this.lblSavingsAmount = new System.Windows.Forms.Label();
             this.panelSidebar = new System.Windows.Forms.Panel();
             this.btnLogout = new System.Windows.Forms.Button();
+            this.panelMainBar = new System.Windows.Forms.Panel();
             this.tlpDashboard = new System.Windows.Forms.TableLayoutPanel();
             this.tlpCards = new System.Windows.Forms.TableLayoutPanel();
+            this.panelBalance = new System.Windows.Forms.Panel();
+            this.lblBalanceAmount = new System.Windows.Forms.Label();
+            this.lblBalance = new System.Windows.Forms.Label();
+            this.panelSavings = new System.Windows.Forms.Panel();
+            this.lblSavingsAmount = new System.Windows.Forms.Label();
+            this.lblSavings = new System.Windows.Forms.Label();
+            this.panelIncome = new System.Windows.Forms.Panel();
+            this.lblIncomeAmount = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.panelExpenses = new System.Windows.Forms.Panel();
+            this.lblExpenseAmount = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.panelHeader = new System.Windows.Forms.Panel();
-            this.lblDate = new System.Windows.Forms.Label();
             this.lblMoto = new System.Windows.Forms.Label();
+            this.lblDate = new System.Windows.Forms.Label();
+            this.lblWelcome = new System.Windows.Forms.Label();
             this.tlpAnalytics = new System.Windows.Forms.TableLayoutPanel();
             this.panelCashFlow = new System.Windows.Forms.Panel();
-            this.panelBudgetProcess = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.panelBudgetProcess = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.tlpRecentTransactions = new System.Windows.Forms.TableLayoutPanel();
             this.pnlRecentHeader = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.dgvRecentTransactions = new System.Windows.Forms.DataGridView();
+            this.btnTransactions = new System.Windows.Forms.Button();
             this.tlpMain.SuspendLayout();
-            this.panelMainBar.SuspendLayout();
-            this.panelIncome.SuspendLayout();
-            this.panelExpenses.SuspendLayout();
-            this.panelBalance.SuspendLayout();
-            this.panelSavings.SuspendLayout();
             this.panelSidebar.SuspendLayout();
+            this.panelMainBar.SuspendLayout();
             this.tlpDashboard.SuspendLayout();
             this.tlpCards.SuspendLayout();
+            this.panelBalance.SuspendLayout();
+            this.panelSavings.SuspendLayout();
+            this.panelIncome.SuspendLayout();
+            this.panelExpenses.SuspendLayout();
             this.panelHeader.SuspendLayout();
             this.tlpAnalytics.SuspendLayout();
             this.panelCashFlow.SuspendLayout();
@@ -93,188 +95,10 @@
             this.tlpMain.Size = new System.Drawing.Size(1262, 773);
             this.tlpMain.TabIndex = 22;
             // 
-            // panelMainBar
-            // 
-            this.panelMainBar.Controls.Add(this.tlpDashboard);
-            this.panelMainBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelMainBar.Location = new System.Drawing.Point(233, 3);
-            this.panelMainBar.Name = "panelMainBar";
-            this.panelMainBar.Size = new System.Drawing.Size(1026, 767);
-            this.panelMainBar.TabIndex = 1;
-            // 
-            // panelIncome
-            // 
-            this.panelIncome.BackColor = System.Drawing.Color.White;
-            this.panelIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelIncome.Controls.Add(this.lblIncomeAmount);
-            this.panelIncome.Controls.Add(this.label5);
-            this.panelIncome.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelIncome.Location = new System.Drawing.Point(263, 8);
-            this.panelIncome.Margin = new System.Windows.Forms.Padding(8);
-            this.panelIncome.Name = "panelIncome";
-            this.panelIncome.Size = new System.Drawing.Size(239, 138);
-            this.panelIncome.TabIndex = 15;
-            this.panelIncome.Paint += new System.Windows.Forms.PaintEventHandler(this.panelIncome_Paint);
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
-            this.label5.Location = new System.Drawing.Point(4, 94);
-            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(68, 23);
-            this.label5.TabIndex = 17;
-            this.label5.Text = "Income";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblIncomeAmount
-            // 
-            this.lblIncomeAmount.AutoSize = true;
-            this.lblIncomeAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblIncomeAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.lblIncomeAmount.Location = new System.Drawing.Point(20, 50);
-            this.lblIncomeAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblIncomeAmount.Name = "lblIncomeAmount";
-            this.lblIncomeAmount.Size = new System.Drawing.Size(56, 24);
-            this.lblIncomeAmount.TabIndex = 18;
-            this.lblIncomeAmount.Text = "0.00";
-            this.lblIncomeAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panelExpenses
-            // 
-            this.panelExpenses.BackColor = System.Drawing.Color.White;
-            this.panelExpenses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelExpenses.Controls.Add(this.lblExpenseAmount);
-            this.panelExpenses.Controls.Add(this.label6);
-            this.panelExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelExpenses.Location = new System.Drawing.Point(518, 8);
-            this.panelExpenses.Margin = new System.Windows.Forms.Padding(8);
-            this.panelExpenses.Name = "panelExpenses";
-            this.panelExpenses.Size = new System.Drawing.Size(239, 138);
-            this.panelExpenses.TabIndex = 16;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
-            this.label6.Location = new System.Drawing.Point(4, 97);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(57, 23);
-            this.label6.TabIndex = 1;
-            this.label6.Text = "Spent";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblExpenseAmount
-            // 
-            this.lblExpenseAmount.AutoSize = true;
-            this.lblExpenseAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblExpenseAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.lblExpenseAmount.Location = new System.Drawing.Point(18, 50);
-            this.lblExpenseAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblExpenseAmount.Name = "lblExpenseAmount";
-            this.lblExpenseAmount.Size = new System.Drawing.Size(56, 24);
-            this.lblExpenseAmount.TabIndex = 19;
-            this.lblExpenseAmount.Text = "0.00";
-            this.lblExpenseAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // panelBalance
-            // 
-            this.panelBalance.BackColor = System.Drawing.Color.White;
-            this.panelBalance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelBalance.Controls.Add(this.lblBalanceAmount);
-            this.panelBalance.Controls.Add(this.lblBalance);
-            this.panelBalance.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBalance.Location = new System.Drawing.Point(8, 8);
-            this.panelBalance.Margin = new System.Windows.Forms.Padding(8);
-            this.panelBalance.Name = "panelBalance";
-            this.panelBalance.Size = new System.Drawing.Size(239, 138);
-            this.panelBalance.TabIndex = 14;
-            // 
-            // lblBalance
-            // 
-            this.lblBalance.AutoSize = true;
-            this.lblBalance.BackColor = System.Drawing.Color.Transparent;
-            this.lblBalance.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBalance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
-            this.lblBalance.Location = new System.Drawing.Point(4, 98);
-            this.lblBalance.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblBalance.Name = "lblBalance";
-            this.lblBalance.Size = new System.Drawing.Size(150, 23);
-            this.lblBalance.TabIndex = 0;
-            this.lblBalance.Text = "Available Balance";
-            this.lblBalance.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblBalance.Click += new System.EventHandler(this.lblBalance_Click);
-            // 
-            // lblBalanceAmount
-            // 
-            this.lblBalanceAmount.AutoSize = true;
-            this.lblBalanceAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBalanceAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.lblBalanceAmount.Location = new System.Drawing.Point(17, 50);
-            this.lblBalanceAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblBalanceAmount.Name = "lblBalanceAmount";
-            this.lblBalanceAmount.Size = new System.Drawing.Size(56, 24);
-            this.lblBalanceAmount.TabIndex = 1;
-            this.lblBalanceAmount.Text = "0.00";
-            this.lblBalanceAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblWelcome
-            // 
-            this.lblWelcome.AutoSize = true;
-            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblWelcome.Location = new System.Drawing.Point(24, 23);
-            this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(157, 46);
-            this.lblWelcome.TabIndex = 20;
-            this.lblWelcome.Text = "Hi, User!";
-            // 
-            // panelSavings
-            // 
-            this.panelSavings.BackColor = System.Drawing.Color.White;
-            this.panelSavings.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelSavings.Controls.Add(this.lblSavingsAmount);
-            this.panelSavings.Controls.Add(this.lblSavings);
-            this.panelSavings.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelSavings.Location = new System.Drawing.Point(773, 8);
-            this.panelSavings.Margin = new System.Windows.Forms.Padding(8);
-            this.panelSavings.Name = "panelSavings";
-            this.panelSavings.Size = new System.Drawing.Size(239, 138);
-            this.panelSavings.TabIndex = 21;
-            // 
-            // lblSavings
-            // 
-            this.lblSavings.AutoSize = true;
-            this.lblSavings.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSavings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
-            this.lblSavings.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.lblSavings.Location = new System.Drawing.Point(4, 94);
-            this.lblSavings.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSavings.Name = "lblSavings";
-            this.lblSavings.Size = new System.Drawing.Size(58, 23);
-            this.lblSavings.TabIndex = 1;
-            this.lblSavings.Text = "Saved";
-            this.lblSavings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblSavingsAmount
-            // 
-            this.lblSavingsAmount.AutoSize = true;
-            this.lblSavingsAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSavingsAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.lblSavingsAmount.Location = new System.Drawing.Point(21, 50);
-            this.lblSavingsAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSavingsAmount.Name = "lblSavingsAmount";
-            this.lblSavingsAmount.Size = new System.Drawing.Size(56, 24);
-            this.lblSavingsAmount.TabIndex = 20;
-            this.lblSavingsAmount.Text = "0.00";
-            this.lblSavingsAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
             // panelSidebar
             // 
             this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.panelSidebar.Controls.Add(this.btnTransactions);
             this.panelSidebar.Controls.Add(this.btnLogout);
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSidebar.Location = new System.Drawing.Point(3, 3);
@@ -298,6 +122,15 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            // 
+            // panelMainBar
+            // 
+            this.panelMainBar.Controls.Add(this.tlpDashboard);
+            this.panelMainBar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelMainBar.Location = new System.Drawing.Point(233, 3);
+            this.panelMainBar.Name = "panelMainBar";
+            this.panelMainBar.Size = new System.Drawing.Size(1026, 767);
+            this.panelMainBar.TabIndex = 1;
             // 
             // tlpDashboard
             // 
@@ -338,6 +171,166 @@
             this.tlpCards.Size = new System.Drawing.Size(1020, 154);
             this.tlpCards.TabIndex = 0;
             // 
+            // panelBalance
+            // 
+            this.panelBalance.BackColor = System.Drawing.Color.White;
+            this.panelBalance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelBalance.Controls.Add(this.lblBalanceAmount);
+            this.panelBalance.Controls.Add(this.lblBalance);
+            this.panelBalance.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBalance.Location = new System.Drawing.Point(8, 8);
+            this.panelBalance.Margin = new System.Windows.Forms.Padding(8);
+            this.panelBalance.Name = "panelBalance";
+            this.panelBalance.Size = new System.Drawing.Size(239, 138);
+            this.panelBalance.TabIndex = 14;
+            // 
+            // lblBalanceAmount
+            // 
+            this.lblBalanceAmount.AutoSize = true;
+            this.lblBalanceAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBalanceAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.lblBalanceAmount.Location = new System.Drawing.Point(17, 50);
+            this.lblBalanceAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblBalanceAmount.Name = "lblBalanceAmount";
+            this.lblBalanceAmount.Size = new System.Drawing.Size(56, 24);
+            this.lblBalanceAmount.TabIndex = 1;
+            this.lblBalanceAmount.Text = "0.00";
+            this.lblBalanceAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblBalance
+            // 
+            this.lblBalance.AutoSize = true;
+            this.lblBalance.BackColor = System.Drawing.Color.Transparent;
+            this.lblBalance.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBalance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
+            this.lblBalance.Location = new System.Drawing.Point(4, 98);
+            this.lblBalance.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblBalance.Name = "lblBalance";
+            this.lblBalance.Size = new System.Drawing.Size(150, 23);
+            this.lblBalance.TabIndex = 0;
+            this.lblBalance.Text = "Available Balance";
+            this.lblBalance.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblBalance.Click += new System.EventHandler(this.lblBalance_Click);
+            // 
+            // panelSavings
+            // 
+            this.panelSavings.BackColor = System.Drawing.Color.White;
+            this.panelSavings.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelSavings.Controls.Add(this.lblSavingsAmount);
+            this.panelSavings.Controls.Add(this.lblSavings);
+            this.panelSavings.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelSavings.Location = new System.Drawing.Point(773, 8);
+            this.panelSavings.Margin = new System.Windows.Forms.Padding(8);
+            this.panelSavings.Name = "panelSavings";
+            this.panelSavings.Size = new System.Drawing.Size(239, 138);
+            this.panelSavings.TabIndex = 21;
+            // 
+            // lblSavingsAmount
+            // 
+            this.lblSavingsAmount.AutoSize = true;
+            this.lblSavingsAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSavingsAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.lblSavingsAmount.Location = new System.Drawing.Point(21, 50);
+            this.lblSavingsAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSavingsAmount.Name = "lblSavingsAmount";
+            this.lblSavingsAmount.Size = new System.Drawing.Size(56, 24);
+            this.lblSavingsAmount.TabIndex = 20;
+            this.lblSavingsAmount.Text = "0.00";
+            this.lblSavingsAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblSavings
+            // 
+            this.lblSavings.AutoSize = true;
+            this.lblSavings.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSavings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
+            this.lblSavings.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.lblSavings.Location = new System.Drawing.Point(4, 94);
+            this.lblSavings.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSavings.Name = "lblSavings";
+            this.lblSavings.Size = new System.Drawing.Size(58, 23);
+            this.lblSavings.TabIndex = 1;
+            this.lblSavings.Text = "Saved";
+            this.lblSavings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panelIncome
+            // 
+            this.panelIncome.BackColor = System.Drawing.Color.White;
+            this.panelIncome.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelIncome.Controls.Add(this.lblIncomeAmount);
+            this.panelIncome.Controls.Add(this.label5);
+            this.panelIncome.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelIncome.Location = new System.Drawing.Point(263, 8);
+            this.panelIncome.Margin = new System.Windows.Forms.Padding(8);
+            this.panelIncome.Name = "panelIncome";
+            this.panelIncome.Size = new System.Drawing.Size(239, 138);
+            this.panelIncome.TabIndex = 15;
+            this.panelIncome.Paint += new System.Windows.Forms.PaintEventHandler(this.panelIncome_Paint);
+            // 
+            // lblIncomeAmount
+            // 
+            this.lblIncomeAmount.AutoSize = true;
+            this.lblIncomeAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIncomeAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.lblIncomeAmount.Location = new System.Drawing.Point(20, 50);
+            this.lblIncomeAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblIncomeAmount.Name = "lblIncomeAmount";
+            this.lblIncomeAmount.Size = new System.Drawing.Size(56, 24);
+            this.lblIncomeAmount.TabIndex = 18;
+            this.lblIncomeAmount.Text = "0.00";
+            this.lblIncomeAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
+            this.label5.Location = new System.Drawing.Point(4, 94);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(68, 23);
+            this.label5.TabIndex = 17;
+            this.label5.Text = "Income";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // panelExpenses
+            // 
+            this.panelExpenses.BackColor = System.Drawing.Color.White;
+            this.panelExpenses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelExpenses.Controls.Add(this.lblExpenseAmount);
+            this.panelExpenses.Controls.Add(this.label6);
+            this.panelExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelExpenses.Location = new System.Drawing.Point(518, 8);
+            this.panelExpenses.Margin = new System.Windows.Forms.Padding(8);
+            this.panelExpenses.Name = "panelExpenses";
+            this.panelExpenses.Size = new System.Drawing.Size(239, 138);
+            this.panelExpenses.TabIndex = 16;
+            // 
+            // lblExpenseAmount
+            // 
+            this.lblExpenseAmount.AutoSize = true;
+            this.lblExpenseAmount.Font = new System.Drawing.Font("Mongolian Baiti", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblExpenseAmount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.lblExpenseAmount.Location = new System.Drawing.Point(18, 50);
+            this.lblExpenseAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblExpenseAmount.Name = "lblExpenseAmount";
+            this.lblExpenseAmount.Size = new System.Drawing.Size(56, 24);
+            this.lblExpenseAmount.TabIndex = 19;
+            this.lblExpenseAmount.Text = "0.00";
+            this.lblExpenseAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(115)))), ((int)(((byte)(123)))), ((int)(((byte)(117)))));
+            this.label6.Location = new System.Drawing.Point(4, 97);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(57, 23);
+            this.label6.TabIndex = 1;
+            this.label6.Text = "Spent";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // panelHeader
             // 
             this.panelHeader.Controls.Add(this.lblMoto);
@@ -350,6 +343,17 @@
             this.panelHeader.TabIndex = 1;
             this.panelHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.panelHeader_Paint);
             // 
+            // lblMoto
+            // 
+            this.lblMoto.AutoSize = true;
+            this.lblMoto.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoto.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.lblMoto.Location = new System.Drawing.Point(6, 69);
+            this.lblMoto.Name = "lblMoto";
+            this.lblMoto.Size = new System.Drawing.Size(443, 25);
+            this.lblMoto.TabIndex = 22;
+            this.lblMoto.Text = "Track your income, expenses, and savings in one place.";
+            // 
             // lblDate
             // 
             this.lblDate.AutoSize = true;
@@ -361,16 +365,15 @@
             this.lblDate.Text = "Date";
             this.lblDate.Click += new System.EventHandler(this.lblDate_Click);
             // 
-            // lblMoto
+            // lblWelcome
             // 
-            this.lblMoto.AutoSize = true;
-            this.lblMoto.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoto.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.lblMoto.Location = new System.Drawing.Point(6, 69);
-            this.lblMoto.Name = "lblMoto";
-            this.lblMoto.Size = new System.Drawing.Size(443, 25);
-            this.lblMoto.TabIndex = 22;
-            this.lblMoto.Text = "Track your income, expenses, and savings in one place.";
+            this.lblWelcome.AutoSize = true;
+            this.lblWelcome.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWelcome.Location = new System.Drawing.Point(24, 23);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(153, 45);
+            this.lblWelcome.TabIndex = 20;
+            this.lblWelcome.Text = "Hi, User!";
             // 
             // tlpAnalytics
             // 
@@ -397,16 +400,6 @@
             this.panelCashFlow.Size = new System.Drawing.Size(647, 226);
             this.panelCashFlow.TabIndex = 0;
             // 
-            // panelBudgetProcess
-            // 
-            this.panelBudgetProcess.Controls.Add(this.label2);
-            this.panelBudgetProcess.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBudgetProcess.Location = new System.Drawing.Point(671, 8);
-            this.panelBudgetProcess.Margin = new System.Windows.Forms.Padding(8);
-            this.panelBudgetProcess.Name = "panelBudgetProcess";
-            this.panelBudgetProcess.Size = new System.Drawing.Size(341, 226);
-            this.panelBudgetProcess.TabIndex = 1;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -416,6 +409,16 @@
             this.label1.Size = new System.Drawing.Size(116, 31);
             this.label1.TabIndex = 0;
             this.label1.Text = "Cash Flow";
+            // 
+            // panelBudgetProcess
+            // 
+            this.panelBudgetProcess.Controls.Add(this.label2);
+            this.panelBudgetProcess.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBudgetProcess.Location = new System.Drawing.Point(671, 8);
+            this.panelBudgetProcess.Margin = new System.Windows.Forms.Padding(8);
+            this.panelBudgetProcess.Name = "panelBudgetProcess";
+            this.panelBudgetProcess.Size = new System.Drawing.Size(341, 226);
+            this.panelBudgetProcess.TabIndex = 1;
             // 
             // label2
             // 
@@ -452,16 +455,6 @@
             this.pnlRecentHeader.Size = new System.Drawing.Size(1014, 59);
             this.pnlRecentHeader.TabIndex = 0;
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(25, 31);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(243, 20);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "A quick look at what\'s moved lately";
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -472,11 +465,22 @@
             this.label4.TabIndex = 1;
             this.label4.Text = "Recent Transactions";
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(25, 31);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(243, 20);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "A quick look at what\'s moved lately";
+            // 
             // dgvRecentTransactions
             // 
             this.dgvRecentTransactions.AllowUserToAddRows = false;
             this.dgvRecentTransactions.AllowUserToDeleteRows = false;
             this.dgvRecentTransactions.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvRecentTransactions.BackgroundColor = System.Drawing.Color.White;
             this.dgvRecentTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvRecentTransactions.Location = new System.Drawing.Point(3, 68);
@@ -490,12 +494,28 @@
             this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 172);
             this.dgvRecentTransactions.TabIndex = 1;
             // 
+            // btnTransactions
+            // 
+            this.btnTransactions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnTransactions.FlatAppearance.BorderSize = 0;
+            this.btnTransactions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTransactions.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.btnTransactions.Location = new System.Drawing.Point(3, 86);
+            this.btnTransactions.Name = "btnTransactions";
+            this.btnTransactions.Size = new System.Drawing.Size(218, 45);
+            this.btnTransactions.TabIndex = 0;
+            this.btnTransactions.Text = "Transactions";
+            this.btnTransactions.UseVisualStyleBackColor = true;
+            this.btnTransactions.Click += new System.EventHandler(this.btnTransactions_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1262, 773);
             this.Controls.Add(this.tlpMain);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimumSize = new System.Drawing.Size(1040, 700);
             this.Name = "Dashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -503,18 +523,18 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.Dashboard_Load);
             this.tlpMain.ResumeLayout(false);
+            this.panelSidebar.ResumeLayout(false);
             this.panelMainBar.ResumeLayout(false);
-            this.panelIncome.ResumeLayout(false);
-            this.panelIncome.PerformLayout();
-            this.panelExpenses.ResumeLayout(false);
-            this.panelExpenses.PerformLayout();
+            this.tlpDashboard.ResumeLayout(false);
+            this.tlpCards.ResumeLayout(false);
             this.panelBalance.ResumeLayout(false);
             this.panelBalance.PerformLayout();
             this.panelSavings.ResumeLayout(false);
             this.panelSavings.PerformLayout();
-            this.panelSidebar.ResumeLayout(false);
-            this.tlpDashboard.ResumeLayout(false);
-            this.tlpCards.ResumeLayout(false);
+            this.panelIncome.ResumeLayout(false);
+            this.panelIncome.PerformLayout();
+            this.panelExpenses.ResumeLayout(false);
+            this.panelExpenses.PerformLayout();
             this.panelHeader.ResumeLayout(false);
             this.panelHeader.PerformLayout();
             this.tlpAnalytics.ResumeLayout(false);
@@ -564,5 +584,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgvRecentTransactions;
+        private System.Windows.Forms.Button btnTransactions;
     }
 }
