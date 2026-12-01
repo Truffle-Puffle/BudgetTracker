@@ -32,12 +32,12 @@
             this.btnAboutUs = new System.Windows.Forms.Button();
             this.HOME = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.cbShowPass = new System.Windows.Forms.CheckBox();
+            this.cbPassword = new System.Windows.Forms.CheckBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.panelRight = new System.Windows.Forms.Panel();
             this.btnSignUp = new System.Windows.Forms.Button();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.cbConfirmPass = new System.Windows.Forms.CheckBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -100,18 +100,18 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // cbShowPass
+            // cbPassword
             // 
-            this.cbShowPass.AutoSize = true;
-            this.cbShowPass.ForeColor = System.Drawing.Color.White;
-            this.cbShowPass.Location = new System.Drawing.Point(959, 315);
-            this.cbShowPass.Margin = new System.Windows.Forms.Padding(4);
-            this.cbShowPass.Name = "cbShowPass";
-            this.cbShowPass.Size = new System.Drawing.Size(125, 20);
-            this.cbShowPass.TabIndex = 7;
-            this.cbShowPass.Text = "Show Password";
-            this.cbShowPass.UseVisualStyleBackColor = true;
-            this.cbShowPass.CheckedChanged += new System.EventHandler(this.cbShowPass_CheckedChanged);
+            this.cbPassword.AutoSize = true;
+            this.cbPassword.ForeColor = System.Drawing.Color.White;
+            this.cbPassword.Location = new System.Drawing.Point(959, 315);
+            this.cbPassword.Margin = new System.Windows.Forms.Padding(4);
+            this.cbPassword.Name = "cbPassword";
+            this.cbPassword.Size = new System.Drawing.Size(125, 20);
+            this.cbPassword.TabIndex = 7;
+            this.cbPassword.Text = "Show Password";
+            this.cbPassword.UseVisualStyleBackColor = true;
+            this.cbPassword.CheckedChanged += new System.EventHandler(this.cbShowPass_CheckedChanged);
             // 
             // label5
             // 
@@ -138,8 +138,8 @@
             // panelRight
             // 
             this.panelRight.Controls.Add(this.btnSignUp);
-            this.panelRight.Controls.Add(this.checkBox1);
-            this.panelRight.Controls.Add(this.cbShowPass);
+            this.panelRight.Controls.Add(this.cbConfirmPass);
+            this.panelRight.Controls.Add(this.cbPassword);
             this.panelRight.Controls.Add(this.label3);
             this.panelRight.Controls.Add(this.label2);
             this.panelRight.Controls.Add(this.label1);
@@ -179,17 +179,17 @@
             this.btnSignUp.UseVisualStyleBackColor = false;
             this.btnSignUp.Click += new System.EventHandler(this.btnSignUp_Click);
             // 
-            // checkBox1
+            // cbConfirmPass
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.ForeColor = System.Drawing.Color.White;
-            this.checkBox1.Location = new System.Drawing.Point(959, 375);
-            this.checkBox1.Margin = new System.Windows.Forms.Padding(4);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(125, 20);
-            this.checkBox1.TabIndex = 11;
-            this.checkBox1.Text = "Show Password";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.cbConfirmPass.AutoSize = true;
+            this.cbConfirmPass.ForeColor = System.Drawing.Color.White;
+            this.cbConfirmPass.Location = new System.Drawing.Point(959, 375);
+            this.cbConfirmPass.Margin = new System.Windows.Forms.Padding(4);
+            this.cbConfirmPass.Name = "cbConfirmPass";
+            this.cbConfirmPass.Size = new System.Drawing.Size(125, 20);
+            this.cbConfirmPass.TabIndex = 11;
+            this.cbConfirmPass.Text = "Show Password";
+            this.cbConfirmPass.UseVisualStyleBackColor = true;
             // 
             // label3
             // 
@@ -347,7 +347,7 @@
         private System.Windows.Forms.Button btnAboutUs;
         private System.Windows.Forms.Button HOME;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.CheckBox cbShowPass;
+        private System.Windows.Forms.CheckBox cbPassword;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Panel panelRight;
@@ -365,7 +365,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.CheckBox cbConfirmPass;
         private System.Windows.Forms.Button btnSignUp;
     }
 }
