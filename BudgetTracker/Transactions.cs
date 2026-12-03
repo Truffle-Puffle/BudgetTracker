@@ -125,6 +125,20 @@ namespace BudgetTracker
             dgvTransactions.DataSource = null;
             dgvTransactions.DataSource = result;
 
+            foreach (DataGridViewColumn column in dgvTransactions.Columns)
+            {
+                if (column.DataPropertyName == "Amount" || column.Name == "Amount")
+                {
+                    column.DefaultCellStyle.Format = "N2";
+                }
+
+                if (column.DataPropertyName == "TransactionDate" || column.Name == "TransactionDate")
+                {
+                    column.DefaultCellStyle.Format = "MM/dd/yyyy";
+                }
+            }
+
+
             if (dgvTransactions.Columns.Contains("Id"))
                 dgvTransactions.Columns["Id"].Visible = false;
 
