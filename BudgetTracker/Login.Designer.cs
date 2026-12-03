@@ -53,25 +53,24 @@
             // 
             // panelOverlay
             // 
-            this.panelOverlay.BackgroundImage = global::BudgetTracker.Properties.Resources.background_02;
+            this.panelOverlay.BackgroundImage = global::BudgetTracker.Properties.Resources.Revised_Login_UI;
             this.panelOverlay.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.panelOverlay.Controls.Add(this.panelLeft);
             this.panelOverlay.Controls.Add(this.panelRight);
             this.panelOverlay.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelOverlay.Location = new System.Drawing.Point(0, 0);
-            this.panelOverlay.Margin = new System.Windows.Forms.Padding(4);
             this.panelOverlay.Name = "panelOverlay";
-            this.panelOverlay.Size = new System.Drawing.Size(929, 593);
+            this.panelOverlay.Size = new System.Drawing.Size(697, 482);
             this.panelOverlay.TabIndex = 1;
             // 
             // panelLeft
             // 
             this.panelLeft.BackColor = System.Drawing.Color.Transparent;
+            this.panelLeft.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelLeft.Location = new System.Drawing.Point(0, 0);
-            this.panelLeft.Margin = new System.Windows.Forms.Padding(4);
             this.panelLeft.Name = "panelLeft";
-            this.panelLeft.Size = new System.Drawing.Size(459, 593);
+            this.panelLeft.Size = new System.Drawing.Size(344, 482);
             this.panelLeft.TabIndex = 0;
             // 
             // panelRight
@@ -91,9 +90,8 @@
             this.panelRight.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelRight.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.panelRight.Location = new System.Drawing.Point(0, 0);
-            this.panelRight.Margin = new System.Windows.Forms.Padding(4);
             this.panelRight.Name = "panelRight";
-            this.panelRight.Size = new System.Drawing.Size(929, 593);
+            this.panelRight.Size = new System.Drawing.Size(697, 482);
             this.panelRight.TabIndex = 1;
             // 
             // linkSignUp
@@ -101,9 +99,10 @@
             this.linkSignUp.AutoSize = true;
             this.linkSignUp.BackColor = System.Drawing.Color.Transparent;
             this.linkSignUp.LinkColor = System.Drawing.Color.Lime;
-            this.linkSignUp.Location = new System.Drawing.Point(583, 500);
+            this.linkSignUp.Location = new System.Drawing.Point(437, 406);
+            this.linkSignUp.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.linkSignUp.Name = "linkSignUp";
-            this.linkSignUp.Size = new System.Drawing.Size(227, 16);
+            this.linkSignUp.Size = new System.Drawing.Size(188, 13);
             this.linkSignUp.TabIndex = 8;
             this.linkSignUp.TabStop = true;
             this.linkSignUp.Text = "Don\'t have an account? Sign up here!";
@@ -112,10 +111,9 @@
             // txtEmail
             // 
             this.txtEmail.ForeColor = System.Drawing.Color.Black;
-            this.txtEmail.Location = new System.Drawing.Point(584, 259);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
+            this.txtEmail.Location = new System.Drawing.Point(438, 210);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(235, 22);
+            this.txtEmail.Size = new System.Drawing.Size(177, 20);
             this.txtEmail.TabIndex = 9;
             // 
             // btnLogin
@@ -124,10 +122,9 @@
             this.btnLogin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogin.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnLogin.ImageAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnLogin.Location = new System.Drawing.Point(595, 431);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4);
+            this.btnLogin.Location = new System.Drawing.Point(456, 348);
             this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(197, 47);
+            this.btnLogin.Size = new System.Drawing.Size(148, 38);
             this.btnLogin.TabIndex = 1;
             this.btnLogin.Text = "Login";
             this.btnLogin.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -138,9 +135,10 @@
             // 
             this.label5.AutoSize = true;
             this.label5.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label5.Location = new System.Drawing.Point(581, 306);
+            this.label5.Location = new System.Drawing.Point(436, 249);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(67, 16);
+            this.label5.Size = new System.Drawing.Size(53, 13);
             this.label5.TabIndex = 5;
             this.label5.Text = "Password";
             // 
@@ -148,10 +146,9 @@
             // 
             this.cbShowPass.AutoSize = true;
             this.cbShowPass.ForeColor = System.Drawing.Color.White;
-            this.cbShowPass.Location = new System.Drawing.Point(595, 356);
-            this.cbShowPass.Margin = new System.Windows.Forms.Padding(4);
+            this.cbShowPass.Location = new System.Drawing.Point(446, 289);
             this.cbShowPass.Name = "cbShowPass";
-            this.cbShowPass.Size = new System.Drawing.Size(125, 20);
+            this.cbShowPass.Size = new System.Drawing.Size(102, 17);
             this.cbShowPass.TabIndex = 7;
             this.cbShowPass.Text = "Show Password";
             this.cbShowPass.UseVisualStyleBackColor = true;
@@ -161,37 +158,37 @@
             // 
             this.label1.AutoSize = true;
             this.label1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label1.Location = new System.Drawing.Point(583, 239);
+            this.label1.Location = new System.Drawing.Point(437, 194);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(41, 16);
+            this.label1.Size = new System.Drawing.Size(32, 13);
             this.label1.TabIndex = 6;
             this.label1.Text = "Email";
             // 
             // button1
             // 
             this.button1.Location = new System.Drawing.Point(0, 0);
-            this.button1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.Size = new System.Drawing.Size(56, 19);
             this.button1.TabIndex = 1;
             this.button1.Text = "button1";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(584, 326);
-            this.txtPassword.Margin = new System.Windows.Forms.Padding(4);
+            this.txtPassword.Location = new System.Drawing.Point(438, 265);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(235, 22);
+            this.txtPassword.Size = new System.Drawing.Size(177, 20);
             this.txtPassword.TabIndex = 3;
             this.txtPassword.UseSystemPasswordChar = true;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(100, 50);
+            this.pictureBox1.Size = new System.Drawing.Size(75, 41);
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
@@ -199,43 +196,45 @@
             // 
             this.label6.AutoSize = true;
             this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.Black;
-            this.label6.Location = new System.Drawing.Point(679, 100);
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 30F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.White;
+            this.label6.Location = new System.Drawing.Point(471, 76);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(65, 25);
+            this.label6.Size = new System.Drawing.Size(123, 46);
             this.label6.TabIndex = 6;
             this.label6.Text = "Login";
             // 
             // txtUserName
             // 
             this.txtUserName.ForeColor = System.Drawing.Color.Black;
-            this.txtUserName.Location = new System.Drawing.Point(584, 192);
-            this.txtUserName.Margin = new System.Windows.Forms.Padding(4);
+            this.txtUserName.Location = new System.Drawing.Point(438, 156);
             this.txtUserName.Name = "txtUserName";
-            this.txtUserName.Size = new System.Drawing.Size(235, 22);
+            this.txtUserName.Size = new System.Drawing.Size(177, 20);
             this.txtUserName.TabIndex = 2;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label4.Location = new System.Drawing.Point(583, 172);
+            this.label4.Location = new System.Drawing.Point(437, 140);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(70, 16);
+            this.label4.Size = new System.Drawing.Size(55, 13);
             this.label4.TabIndex = 4;
             this.label4.Text = "Username";
             // 
             // Login
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(929, 593);
+            this.ClientSize = new System.Drawing.Size(697, 482);
             this.Controls.Add(this.panelOverlay);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MaximizeBox = false;
             this.Name = "Login";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

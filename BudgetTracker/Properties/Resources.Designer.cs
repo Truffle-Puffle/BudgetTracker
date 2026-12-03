@@ -73,9 +73,129 @@ namespace BudgetTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_Green_Modern_Building_a_Digital_Banking_Startup_Presentation__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Blue and Green Modern Building a Digital Banking Startup Presentation (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Blue_and_Teal_Modern_Business_Advertising_Agency_Instagram_Post {
+            get {
+                object obj = ResourceManager.GetObject("Blue and Teal Modern Business Advertising Agency Instagram Post", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Login_01 {
             get {
                 object obj = ResourceManager.GetObject("Login#01", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Orange_and_Black_Minimalist_Professional_Computer_Repair_Service_Logo {
+            get {
+                object obj = ResourceManager.GetObject("Orange and Black Minimalist Professional Computer Repair Service Logo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Orange_and_Black_Minimalist_Professional_Computer_Repair_Service_Logo__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Orange and Black Minimalist Professional Computer Repair Service Logo (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap pennywise_logo_transparent {
+            get {
+                object obj = ResourceManager.GetObject("pennywise_logo_transparent", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Revised_Login_UI {
+            get {
+                object obj = ResourceManager.GetObject("Revised Login UI", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Revised_Signup_UI {
+            get {
+                object obj = ResourceManager.GetObject("Revised Signup UI", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap V2_of_Logo {
+            get {
+                object obj = ResourceManager.GetObject("V2 of Logo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap v3 {
+            get {
+                object obj = ResourceManager.GetObject("v3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap v4 {
+            get {
+                object obj = ResourceManager.GetObject("v4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap v5 {
+            get {
+                object obj = ResourceManager.GetObject("v5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap v6 {
+            get {
+                object obj = ResourceManager.GetObject("v6", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
