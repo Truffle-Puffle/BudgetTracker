@@ -129,10 +129,10 @@ namespace BudgetTracker
             {
                 if (column.DataPropertyName == "Amount" || column.Name == "Amount")
                 {
-                    column.DefaultCellStyle.Format = "N2";
+                    column.DefaultCellStyle.Format = "₱#,##0.00";
                 }
 
-                if (column.DataPropertyName == "TransactionDate" || column.Name == "TransactionDate")
+                if (column.DataPropertyName == "TransactionDate" || column.Name == "Date")
                 {
                     column.DefaultCellStyle.Format = "MM/dd/yyyy";
                 }
