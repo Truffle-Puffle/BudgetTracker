@@ -76,7 +76,7 @@ namespace BudgetTracker
 
         private void btnTransactions_Click(object sender, EventArgs e)
         {
-            Transactions transactions = new Transactions();
+            Transactions transactions = new Transactions(LoggedInUser);
             transactions.Show();
 
             this.Hide();

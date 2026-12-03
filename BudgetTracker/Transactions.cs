@@ -1,10 +1,8 @@
-﻿using System;
+﻿using MongoDB.Driver;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -12,14 +10,220 @@ namespace BudgetTracker
 {
     public partial class Transactions : Form
     {
+        private Users loggedInUser;
+        private List<Transaction> allTransactions = new List<Transaction>();
+
+
         public Transactions()
         {
             InitializeComponent();
+
+            cmbTransFilter.Items.Clear();
+
+            cmbTransFilter.Items.Add("All");
+            cmbTransFilter.Items.Add("Income");
+            cmbTransFilter.Items.Add("Expense");
+
+            cmbTransFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            cmbTransFilter.SelectedIndexChanged -= cmbTransFilter_SelectedIndexChanged;
+            cmbTransFilter.SelectedIndexChanged += cmbTransFilter_SelectedIndexChanged;
+
+            cmbTransFilter.SelectedIndex = 0;
+
+            txtSearchTrans.TextChanged += txtSearchTrans_TextChanged;
+
+
+            txtSearchTrans.TextChanged += txtSearchTrans_TextChanged;
+            txtSearchTrans.Enter += txtSearchTrans_Enter;
+            txtSearchTrans.Leave += txtSearchTrans_Leave;
+            txtSearchTrans.Text = "Search...";
+            txtSearchTrans.ForeColor = Color.Gray;
+        }
+
+        public Transactions(Users user) : this()
+        {
+            loggedInUser = user;
+            this.Load += Transactions_Load;
+        }
+
+        private async void Transactions_Load(object sender, EventArgs e)
+        {
+            await LoadTransactions();
+        }
+
+
+
+
+        private async Task LoadTransactions()
+        {
+            if (loggedInUser == null)
+            {
+                MessageBox.Show("No logged-in user was found.");
+                return;
+            }
+
+            try
+            {
+                DBConnection db = new DBConnection();
+
+                var transactions = await db.Transactions
+                    .Find(t => t.UserId == loggedInUser.Id)
+                    .SortByDescending(t => t.TransactionDate)
+                    .ToListAsync();
+
+                allTransactions = transactions;
+
+                ApplyTransFilter();
+
+                await LoadTransactionSummary();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading transactions: " + ex.Message);
+            }
+        }
+
+
+
+
+
+
+
+        private void ApplyTransFilter()
+        {
+            string selectedType = cmbTransFilter.SelectedItem?.ToString() ?? "All";
+            string searchText = txtSearchTrans.Text == "Search..."
+                ? ""
+                : txtSearchTrans.Text.Trim().ToLower();
+
+            var filteredTransactions = allTransactions.AsEnumerable();
+
+            if (selectedType == "Income")
+            {
+                filteredTransactions = filteredTransactions
+                    .Where(t => t.Type == "Income");
+            }
+            else if (selectedType == "Expense")
+            {
+                filteredTransactions = filteredTransactions
+                    .Where(t => t.Type == "Expense");
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchText))
+            {
+                filteredTransactions = filteredTransactions.Where(t =>
+                    (t.Type ?? "").ToLower().Contains(searchText) ||
+                    (t.Category ?? "").ToLower().Contains(searchText) ||
+                    (t.Description ?? "").ToLower().Contains(searchText) ||
+                    t.Amount.ToString().Contains(searchText)
+                );
+            }
+
+            var result = filteredTransactions.ToList();
+
+            dgvTransactions.DataSource = null;
+            dgvTransactions.DataSource = result;
+
+            if (dgvTransactions.Columns.Contains("Id"))
+                dgvTransactions.Columns["Id"].Visible = false;
+
+            if (dgvTransactions.Columns.Contains("UserId"))
+                dgvTransactions.Columns["UserId"].Visible = false;
+
+            if (dgvTransactions.Columns.Contains("CreatedAt"))
+                dgvTransactions.Columns["CreatedAt"].Visible = false;
+        }
+
+
+
+        private void txtSearchTrans_TextChanged(object sender, EventArgs e)
+        {
+            ApplyTransFilter();
+        }
+
+        private void cmbTransFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+
+            ApplyTransFilter();
+        }
+
+
+
+        private async Task LoadTransactionSummary()
+        {
+            if (loggedInUser == null)
+                return;
+
+            try
+            {
+                DBConnection db = new DBConnection();
+
+                var transactions = await db.Transactions
+                    .Find(t => t.UserId == loggedInUser.Id)
+                    .ToListAsync();
+
+                decimal totalIncome = transactions
+                    .Where(t => t.Type == "Income")
+                    .Sum(t => t.Amount);
+
+                decimal totalExpenses = transactions
+                    .Where(t => t.Type == "Expense")
+                    .Sum(t => t.Amount);
+
+                int totalTransactions = transactions.Count;
+
+                lblTotalIncome.Text = "₱" + totalIncome.ToString("N2");
+                lblTotalExp.Text = "₱" + totalExpenses.ToString("N2");
+                lblTotalTransAmount.Text = totalTransactions.ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading transaction summary: " + ex.Message);
+            }
+        }
+
+
+        private void txtSearchTrans_Enter(object sender, EventArgs e)
+        {
+            if (txtSearchTrans.Text == "Search...")
+            {
+                txtSearchTrans.Text = "";
+                txtSearchTrans.ForeColor = Color.Black;
+            }
+        }
+
+        private void txtSearchTrans_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchTrans.Text))
+            {
+                txtSearchTrans.Text = "Search...";
+                txtSearchTrans.ForeColor = Color.Gray;
+            }
         }
 
         private void lblTotalIncome_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private async void btnAddTrans_Click(object sender, EventArgs e)
+        {
+            AddTransactions addTrans = new AddTransactions(loggedInUser);
+
+            if (addTrans.ShowDialog() == DialogResult.OK)
+            {
+                await LoadTransactions();
+            }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.Show();
+
+            this.Hide();
         }
     }
 }
