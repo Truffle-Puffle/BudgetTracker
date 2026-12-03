@@ -37,7 +37,7 @@ namespace BudgetTracker
             txtSearchTrans.TextChanged += txtSearchTrans_TextChanged;
             txtSearchTrans.Enter += txtSearchTrans_Enter;
             txtSearchTrans.Leave += txtSearchTrans_Leave;
-            txtSearchTrans.Text = "Search";
+            txtSearchTrans.Text = "Search...";
             txtSearchTrans.ForeColor = Color.Gray;
         }
 
@@ -93,7 +93,7 @@ namespace BudgetTracker
         private void ApplyTransFilter()
         {
             string selectedType = cmbTransFilter.SelectedItem?.ToString() ?? "All";
-            string searchText = txtSearchTrans.Text == "Search"
+            string searchText = txtSearchTrans.Text == "Search..."
                 ? ""
                 : txtSearchTrans.Text.Trim().ToLower();
 
@@ -187,7 +187,7 @@ namespace BudgetTracker
 
         private void txtSearchTrans_Enter(object sender, EventArgs e)
         {
-            if (txtSearchTrans.Text == "Search")
+            if (txtSearchTrans.Text == "Search...")
             {
                 txtSearchTrans.Text = "";
                 txtSearchTrans.ForeColor = Color.Black;
@@ -198,7 +198,7 @@ namespace BudgetTracker
         {
             if (string.IsNullOrWhiteSpace(txtSearchTrans.Text))
             {
-                txtSearchTrans.Text = "Search";
+                txtSearchTrans.Text = "Search...";
                 txtSearchTrans.ForeColor = Color.Gray;
             }
         }
