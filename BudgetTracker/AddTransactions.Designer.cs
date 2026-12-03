@@ -134,9 +134,6 @@
             this.cmbTransType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTransType.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbTransType.FormattingEnabled = true;
-            this.cmbTransType.Items.AddRange(new object[] {
-            "Income",
-            "Expense"});
             this.cmbTransType.Location = new System.Drawing.Point(0, 23);
             this.cmbTransType.Name = "cmbTransType";
             this.cmbTransType.Size = new System.Drawing.Size(423, 31);
@@ -297,6 +294,7 @@
             this.btnSave.TabIndex = 1;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnCancel
             // 
@@ -308,6 +306,7 @@
             this.btnCancel.TabIndex = 0;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click_1);
             // 
             // AddTransactions
             // 
