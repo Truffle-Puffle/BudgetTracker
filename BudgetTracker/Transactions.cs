@@ -93,7 +93,7 @@ namespace BudgetTracker
         private void ApplyTransFilter()
         {
             string selectedType = cmbTransFilter.SelectedItem?.ToString() ?? "All";
-            string searchText = txtSearchTrans.Text == "Search"
+            string searchText = txtSearchTrans.Text == "Search..."
                 ? ""
                 : txtSearchTrans.Text.Trim().ToLower();
 
@@ -208,14 +208,6 @@ namespace BudgetTracker
 
         }
 
-       private void btnBack_Click(object sender, EventArgs e)
-        {
-            Dashboard dashboard = new Dashboard(loggedInUser);
-            dashboard.Show();
-
-            this.Hide();
-        }
-
         private async void btnAddTrans_Click_1(object sender, EventArgs e)
         {
             AddTransactions addTrans = new AddTransactions(loggedInUser);
@@ -224,6 +216,14 @@ namespace BudgetTracker
             {
                 await LoadTransactions();
             }
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.Show();
+
+            this.Hide();
         }
     }
 }
