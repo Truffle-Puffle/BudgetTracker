@@ -23,19 +23,22 @@ namespace BudgetTracker
         public string MiddleInitial { get; set; }
 
 
-        [BsonElement("Age")]
-        public string Age { get; set; }
+        [BsonElement("Birthday")]
+        public string Birthday { get; set; }
 
         [BsonElement("Gender")]
         public string Gender { get; set; }
 
 
-        [BsonElement("EmploymentStatus")]
-        public string EmploymentStatus { get; set; }
+        [BsonElement("Status")]
+        public string Status { get; set; }
 
 
         [BsonElement("email")]
         public string Email { get; set; }
+
+        [BsonElement("currency")]
+        public string Currency { get; set; }
 
 
         [BsonElement("passwordHash")]
