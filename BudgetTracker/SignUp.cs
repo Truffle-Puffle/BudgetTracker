@@ -43,8 +43,11 @@ namespace BudgetTracker
             if (string.IsNullOrWhiteSpace(name) ||
                 string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(password) ||
-                string.IsNullOrWhiteSpace(confirmPassword) ||
-                cmbCurrency.SelectedItem == null)
+                string.IsNullOrWhiteSpace(confirmPassword))
+                
+                
+                
+               
             {
                 MessageBox.Show("Please fill in all fields.");
                 return;
@@ -101,8 +104,6 @@ namespace BudgetTracker
                     Name = name,
                     Email = email,
                     PasswordHash = Password.HashPassword(password),
-                    Currency = cmbCurrency.SelectedItem.ToString()
-                        .Split('-')[0].Trim(),
                     Role = "User",
                     CreatedAt = DateTime.UtcNow
                 };
@@ -130,6 +131,39 @@ namespace BudgetTracker
         }
 
         private void cbShowPass_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cbPassword.Checked)
+            {
+                txtPassword.UseSystemPasswordChar = false;
+                txtConfirmPass.UseSystemPasswordChar = false;
+            }
+            else
+            {
+                txtPassword.UseSystemPasswordChar = true;
+                txtConfirmPass.UseSystemPasswordChar = true;
+            }
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbConfirmPass_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cbPassword.Checked)
+            {
+                txtPassword.UseSystemPasswordChar = false;
+                txtConfirmPass.UseSystemPasswordChar = false;
+            }
+            else
+            {
+                txtPassword.UseSystemPasswordChar = true;
+                txtConfirmPass.UseSystemPasswordChar = true;
+            }
+        }
+
+        private void panelRight_Paint(object sender, PaintEventArgs e)
         {
 
         }
