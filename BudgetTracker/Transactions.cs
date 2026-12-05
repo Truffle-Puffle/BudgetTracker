@@ -32,9 +32,6 @@ namespace BudgetTracker
             cmbTransFilter.SelectedIndex = 0;
 
             txtSearchTrans.TextChanged += txtSearchTrans_TextChanged;
-
-
-            txtSearchTrans.TextChanged += txtSearchTrans_TextChanged;
             txtSearchTrans.Enter += txtSearchTrans_Enter;
             txtSearchTrans.Leave += txtSearchTrans_Leave;
             txtSearchTrans.Text = "Search...";
@@ -258,14 +255,7 @@ namespace BudgetTracker
             this.Hide();
         }
 
-        private void btnHome_Click(object sender, EventArgs e)
-        {
-            Dashboard dashboard = new Dashboard(loggedInUser);
-            dashboard.Show();
-
-            this.Hide();
-        }
-
+        
         private void panelHeader_Paint(object sender, PaintEventArgs e)
         {
 
