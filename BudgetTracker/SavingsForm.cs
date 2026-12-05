@@ -47,5 +47,10 @@ namespace BudgetTracker
 
             this.Hide();
         }
+
+        private void btnSavings_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
