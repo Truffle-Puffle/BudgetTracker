@@ -39,7 +39,6 @@
             this.btnBack = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label6 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panelMainbar = new System.Windows.Forms.Panel();
             this.tlpTransactions = new System.Windows.Forms.TableLayoutPanel();
             this.tlpTransactionSum = new System.Windows.Forms.TableLayoutPanel();
@@ -70,10 +69,10 @@
             this.Category = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Description = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Amount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnHome = new Guna.UI2.WinForms.Guna2ImageButton();
             this.tblMain.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panelMainbar.SuspendLayout();
             this.tlpTransactions.SuspendLayout();
             this.tlpTransactionSum.SuspendLayout();
@@ -105,9 +104,9 @@
             // panelSidebar
             // 
             this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(90)))), ((int)(((byte)(40)))));
+            this.panelSidebar.Controls.Add(this.btnHome);
             this.panelSidebar.Controls.Add(this.btnBack);
             this.panelSidebar.Controls.Add(this.panel4);
-            this.panelSidebar.Controls.Add(this.pictureBox1);
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSidebar.Location = new System.Drawing.Point(3, 2);
             this.panelSidebar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -135,7 +134,7 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel4.Controls.Add(this.label6);
-            this.panel4.Location = new System.Drawing.Point(3, 158);
+            this.panel4.Location = new System.Drawing.Point(0, 190);
             this.panel4.Margin = new System.Windows.Forms.Padding(4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(225, 48);
@@ -153,18 +152,6 @@
             this.label6.TabIndex = 0;
             this.label6.Text = "Transactions";
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.BackgroundImage = global::BudgetTracker.Properties.Resources.pennywise_logo_transparent;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Location = new System.Drawing.Point(-63, -49);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(372, 279);
-            this.pictureBox1.TabIndex = 2;
-            this.pictureBox1.TabStop = false;
             // 
             // panelMainbar
             // 
@@ -468,6 +455,7 @@
             this.tlpTransTable.RowCount = 2;
             this.tlpTransTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 55F));
             this.tlpTransTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tlpTransTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tlpTransTable.Size = new System.Drawing.Size(767, 338);
             this.tlpTransTable.TabIndex = 3;
             // 
@@ -585,6 +573,21 @@
             this.Amount.ReadOnly = true;
             this.Amount.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             // 
+            // btnHome
+            // 
+            this.btnHome.CheckedState.ImageSize = new System.Drawing.Size(64, 64);
+            this.btnHome.HoverState.ImageSize = new System.Drawing.Size(64, 64);
+            this.btnHome.Image = global::BudgetTracker.Properties.Resources.pennywise_logo_transparent;
+            this.btnHome.ImageOffset = new System.Drawing.Point(0, 0);
+            this.btnHome.ImageRotate = 0F;
+            this.btnHome.ImageSize = new System.Drawing.Size(280, 260);
+            this.btnHome.Location = new System.Drawing.Point(0, 10);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.PressedState.ImageSize = new System.Drawing.Size(64, 64);
+            this.btnHome.Size = new System.Drawing.Size(226, 154);
+            this.btnHome.TabIndex = 7;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            // 
             // Transactions
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -602,7 +605,6 @@
             this.panelSidebar.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panelMainbar.ResumeLayout(false);
             this.tlpTransactions.ResumeLayout(false);
             this.tlpTransactionSum.ResumeLayout(false);
@@ -653,7 +655,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.DataGridViewTextBoxColumn Date;
@@ -661,5 +662,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Category;
         private System.Windows.Forms.DataGridViewTextBoxColumn Description;
         private System.Windows.Forms.DataGridViewTextBoxColumn Amount;
+        private Guna.UI2.WinForms.Guna2ImageButton btnHome;
     }
 }

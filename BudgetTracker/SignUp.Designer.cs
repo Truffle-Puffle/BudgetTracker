@@ -207,7 +207,7 @@
             // 
             // btnSignUp
             // 
-            this.btnSignUp.BorderRadius = 10;
+            this.btnSignUp.BorderRadius = 20;
             this.btnSignUp.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnSignUp.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnSignUp.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -217,9 +217,9 @@
             this.btnSignUp.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.btnSignUp.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnSignUp.ForeColor = System.Drawing.Color.White;
-            this.btnSignUp.Location = new System.Drawing.Point(163, 616);
+            this.btnSignUp.Location = new System.Drawing.Point(151, 611);
             this.btnSignUp.Name = "btnSignUp";
-            this.btnSignUp.Size = new System.Drawing.Size(180, 45);
+            this.btnSignUp.Size = new System.Drawing.Size(197, 50);
             this.btnSignUp.TabIndex = 0;
             this.btnSignUp.Text = "Sign Up";
             // 
