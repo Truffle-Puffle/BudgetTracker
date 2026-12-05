@@ -13,12 +13,12 @@ namespace BudgetTracker
 {
     public partial class Login : Form
     {
+        public static Users LoggedInUser { get; private set; }
+
         public Login()
         {
             InitializeComponent();
             panelOverlay.BackColor = Color.FromArgb(120, 0, 0, 0);
-
-
         }
 
         private async void Form1_Load(object sender, EventArgs e)
@@ -26,22 +26,25 @@ namespace BudgetTracker
             
         }
 
+        // Event handler for the "Sign Up" link click event
         private void linkSignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            using (SignUp signup = new SignUp())
+            this.Hide();
+            using (SignUp signUpForm = new SignUp())
             {
-                this.Hide();
-                signup.ShowDialog();
-                this.Show();
+                signUpForm.ShowDialog();
             }
+            this.Show();
         }
 
+        // Event handler for the "Login" button click event
         private async void btnLogin_Click(object sender, EventArgs e)
         {
             
             string email = txtEmail.Text.Trim().ToLowerInvariant();
             string password = txtPassword.Text;
 
+            // Checks if the email and password fields are filled
             if (string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(password))
             {
@@ -53,16 +56,19 @@ namespace BudgetTracker
             {
                 DBConnection db = new DBConnection();
 
+                // Checks if the email is in a valid format
                 Users loggedInUser = await db.User
                     .Find(u => u.Email == email)
                     .FirstOrDefaultAsync();
 
+                // Checks if the user exists in the database
                 if (loggedInUser == null)
                 {
                     MessageBox.Show("Account not found.");
                     return;
                 }
 
+                // Verifies the password using the Password class
                 bool passwordIsCorrect = Password.VerifyPassword(
                     password,
                     loggedInUser.PasswordHash
@@ -76,7 +82,10 @@ namespace BudgetTracker
 
                 MessageBox.Show("Login successful!");
 
+                LoggedInUser = loggedInUser;
+
                 Dashboard dashboard = new Dashboard(loggedInUser);
+                dashboard.FormClosed += (s, args) => this.Close();
                 dashboard.Show();
 
                 this.Hide();

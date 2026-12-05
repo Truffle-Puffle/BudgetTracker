@@ -52,7 +52,5 @@ namespace BudgetTracker
 
         [BsonElement("createdAt")]
         public DateTime CreatedAt { get; set; }
-
-       
     }
 }

@@ -217,11 +217,6 @@ namespace BudgetTracker
             }
         }
 
-        private void lblTotalIncome_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private async void btnAddTrans_Click_1(object sender, EventArgs e)
         {
             AddTransactions addTrans = new AddTransactions(loggedInUser);
@@ -232,9 +227,32 @@ namespace BudgetTracker
             }
         }
 
+        //               ---==================---
+        //                  Navigation buttons
+        //               ---==================---
+
+        private void btnAddBudget_Click(object sender, EventArgs e)
+        {
+            AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.FormClosed += (s, args) => this.Close();
+            addBudgetForm.Show();
+
+            this.Hide();
+        }
+
+        private void btnSavings_Click(object sender, EventArgs e)
+        {
+            SavingsForm savingsForm = new SavingsForm();
+            savingsForm.FormClosed += (s, args) => this.Close();
+            savingsForm.Show();
+
+            this.Hide();
+        }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
             Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.FormClosed += (s, args) => this.Close();
             dashboard.Show();
 
             this.Hide();
