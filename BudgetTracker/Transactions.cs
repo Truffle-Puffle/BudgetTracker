@@ -247,5 +247,10 @@ namespace BudgetTracker
 
             this.Hide();
         }
+
+        private void panelHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
