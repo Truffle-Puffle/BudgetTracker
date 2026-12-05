@@ -257,5 +257,18 @@ namespace BudgetTracker
 
             this.Hide();
         }
+
+        private void btnHome_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.Show();
+
+            this.Hide();
+        }
+
+        private void panelHeader_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
