@@ -23,7 +23,7 @@ namespace BudgetTracker
 
         public Dashboard(Users user) : this()
         {
-            LoggedInUser = user;
+            LoggedInUser = user ?? throw new ArgumentNullException(nameof(user), "A logged-in user is required.");
 
             lblWelcome.Text = "Hi, " + LoggedInUser.Name + "!";
         }

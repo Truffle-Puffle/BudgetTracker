@@ -14,7 +14,11 @@ namespace BudgetTracker
         private List<Transaction> allTransactions = new List<Transaction>();
 
 
-        public Transactions()
+        public Transactions() : this(Login.LoggedInUser)
+        {
+        }
+
+        private void InitializeTransactions()
         {
             InitializeComponent();
 
@@ -38,8 +42,9 @@ namespace BudgetTracker
             txtSearchTrans.ForeColor = Color.Gray;
         }
 
-        public Transactions(Users user) : this()
+        public Transactions(Users user)
         {
+            InitializeTransactions();
             loggedInUser = user;
             this.Load += Transactions_Load;
         }

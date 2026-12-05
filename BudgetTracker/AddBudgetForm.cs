@@ -236,7 +236,7 @@ namespace BudgetTracker
 
         private void btnTransactions_Click(object sender, EventArgs e)
         {
-            Transactions transactions = new Transactions();
+            Transactions transactions = new Transactions(Login.LoggedInUser);
             transactions.FormClosed += (s, args) => this.Close();
             transactions.Show();
 

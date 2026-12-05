@@ -168,10 +168,11 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel4.Controls.Add(this.label6);
-            this.panel4.Location = new System.Drawing.Point(3, 308);
+            this.panel4.Location = new System.Drawing.Point(2, 209);
+
             this.panel4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(219, 48);
+            this.panel4.Size = new System.Drawing.Size(164, 39);
             this.panel4.TabIndex = 3;
             // 
             // label6
