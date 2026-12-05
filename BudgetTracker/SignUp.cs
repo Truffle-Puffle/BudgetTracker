@@ -17,20 +17,16 @@ namespace BudgetTracker
 
             panelOverlay.BackColor = Color.FromArgb(120, 0, 0, 0);
 
-            // Passwords are hidden by default
-            txtPassword.UseSystemPasswordChar = true;
-            txtConfirmPass.UseSystemPasswordChar = true;
+
         }
 
         private void SignUp_Load(object sender, EventArgs e)
         {
-            // Prevent selecting a future birthday
             dtpBirthday.MaxDate = DateTime.Today;
         }
 
         private async void btnSignUp_Click(object sender, EventArgs e)
         {
-            // Prevent multiple submissions
             btnSignUp.Enabled = false;
 
             try
@@ -48,7 +44,6 @@ namespace BudgetTracker
                 DateTime birthdayDate = dtpBirthday.Value.Date;
                 string birthday = birthdayDate.ToString("yyyy-MM-dd");
 
-                // Required field validation
                 if (string.IsNullOrWhiteSpace(firstName) ||
                     string.IsNullOrWhiteSpace(lastName) ||
                     string.IsNullOrWhiteSpace(email) ||
@@ -67,14 +62,12 @@ namespace BudgetTracker
                     return;
                 }
 
-                // Birthday validation
                 if (birthdayDate > DateTime.Today)
                 {
                     MessageBox.Show("Birthday cannot be in the future.");
                     return;
                 }
 
-                // Email validation
                 try
                 {
                     MailAddress address = new MailAddress(email);
@@ -92,7 +85,6 @@ namespace BudgetTracker
                     return;
                 }
 
-                // Password validation
                 if (!Password.IsPasswordValid(password))
                 {
                     MessageBox.Show(
@@ -103,17 +95,14 @@ namespace BudgetTracker
                     return;
                 }
 
-                // Confirm password validation
                 if (password != confirmPassword)
                 {
                     MessageBox.Show("Passwords do not match.");
                     return;
                 }
 
-                // Connect to MongoDB
                 DBConnection db = new DBConnection();
 
-                // Check whether email is already registered
                 var existingUser = await db.User
                     .Find(u => u.Email == email)
                     .FirstOrDefaultAsync();
@@ -129,7 +118,6 @@ namespace BudgetTracker
                     return;
                 }
 
-                // Create new user
                 Users newUser = new Users
                 {
                     Name = firstName,
@@ -146,7 +134,6 @@ namespace BudgetTracker
                     CreatedAt = DateTime.UtcNow
                 };
 
-                // Save user to MongoDB
                 await db.User.InsertOneAsync(newUser);
 
                 MessageBox.Show(
@@ -173,13 +160,11 @@ namespace BudgetTracker
             }
         }
 
-        // Show/hide password
         private void cbShowPass_CheckedChanged(object sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !cbPassword.Checked;
         }
 
-        // Show/hide confirmation password independently
         private void cbConfirmPass_CheckedChanged(object sender, EventArgs e)
         {
             txtConfirmPass.UseSystemPasswordChar = !cbConfirmPass.Checked;
