@@ -29,12 +29,12 @@ namespace BudgetTracker
         // Event handler for the "Sign Up" link click event
         private void linkSignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            using (SignUp signup = new SignUp())
+            this.Hide();
+            using (SignUp signUpForm = new SignUp())
             {
-                this.Hide();
-                signup.ShowDialog();
-                this.Show();
+                signUpForm.ShowDialog();
             }
+            this.Show();
         }
 
         // Event handler for the "Login" button click event
@@ -85,6 +85,7 @@ namespace BudgetTracker
                 LoggedInUser = loggedInUser;
 
                 Dashboard dashboard = new Dashboard(loggedInUser);
+                dashboard.FormClosed += (s, args) => this.Close();
                 dashboard.Show();
 
                 this.Hide();

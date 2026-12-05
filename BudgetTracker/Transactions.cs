@@ -217,43 +217,6 @@ namespace BudgetTracker
             }
         }
 
-        // Logout button click event handler
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            DialogResult result = MessageBox.Show(
-            "Logout?",
-            "Confirm",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-            );
-
-            if (result == DialogResult.Yes)
-            {
-                new Login().Show();
-                this.Close();
-            }
-        }
-
-        //               ---==================---
-        //                  Navigation buttons
-        //               ---==================---
-
-        private void btnAddBudget_Click(object sender, EventArgs e)
-        {
-            AddBudgetForm addBudgetForm = new AddBudgetForm();
-            addBudgetForm.Show();
-
-            this.Hide();
-        }
-
-        private void btnSavings_Click(object sender, EventArgs e)
-        {
-            SavingsForm savingsForm = new SavingsForm();
-            savingsForm.Show();
-
-            this.Hide();
-        }
-
         private async void btnAddTrans_Click_1(object sender, EventArgs e)
         {
             AddTransactions addTrans = new AddTransactions(loggedInUser);
@@ -264,9 +227,32 @@ namespace BudgetTracker
             }
         }
 
+        //               ---==================---
+        //                  Navigation buttons
+        //               ---==================---
+
+        private void btnAddBudget_Click(object sender, EventArgs e)
+        {
+            AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.FormClosed += (s, args) => this.Close();
+            addBudgetForm.Show();
+
+            this.Hide();
+        }
+
+        private void btnSavings_Click(object sender, EventArgs e)
+        {
+            SavingsForm savingsForm = new SavingsForm();
+            savingsForm.FormClosed += (s, args) => this.Close();
+            savingsForm.Show();
+
+            this.Hide();
+        }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
             Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.FormClosed += (s, args) => this.Close();
             dashboard.Show();
 
             this.Hide();

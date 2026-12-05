@@ -17,23 +17,6 @@ namespace BudgetTracker
             InitializeComponent();
         }
 
-        // Logout button click event handler
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            DialogResult result = MessageBox.Show(
-            "Logout?",
-            "Confirm",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-            );
-
-            if (result == DialogResult.Yes)
-            {
-                new Login().Show();
-                this.Close();
-            }
-        }
-
         //               ---==================---
         //                  Navigation buttons
         //               ---==================---
@@ -41,6 +24,7 @@ namespace BudgetTracker
         private void btnAddBudget_Click(object sender, EventArgs e)
         {
             AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.FormClosed += (s, args) => this.Close();
             addBudgetForm.Show();
 
             this.Hide();
@@ -49,7 +33,17 @@ namespace BudgetTracker
         private void btnTransactions_Click(object sender, EventArgs e)
         {
             Transactions transactions = new Transactions();
+            transactions.FormClosed += (s, args) => this.Close();
             transactions.Show();
+
+            this.Hide();
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard(Login.LoggedInUser);
+            dashboard.FormClosed += (s, args) => this.Close();
+            dashboard.Show();
 
             this.Hide();
         }

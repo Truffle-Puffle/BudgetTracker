@@ -16,8 +16,6 @@ namespace BudgetTracker
             InitializeComponent();
 
             panelOverlay.BackColor = Color.FromArgb(120, 0, 0, 0);
-
-
         }
 
         private void SignUp_Load(object sender, EventArgs e)
@@ -170,30 +168,9 @@ namespace BudgetTracker
             txtConfirmPass.UseSystemPasswordChar = !cbConfirmPass.Checked;
         }
 
-        private void txtPassword_TextChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void txtEmail_TextChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void panelRight_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void txtConfirmPass_TextChanged(object sender, EventArgs e)
-        {
-        }
-
         private void lnlBackToLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            using (Login login = new Login())
-            {
-                this.Hide();
-                login.ShowDialog();
-                this.Show();
-            }
+            this.Close();
         }
     }
 }

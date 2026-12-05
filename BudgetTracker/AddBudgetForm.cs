@@ -228,34 +228,28 @@ namespace BudgetTracker
         private void btnSavings_Click(object sender, EventArgs e)
         {
             SavingsForm savingsForm = new SavingsForm();
+            savingsForm.FormClosed += (s, args) => this.Close();
             savingsForm.Show();
 
-            this.Close();
+            this.Hide();
         }
 
         private void btnTransactions_Click(object sender, EventArgs e)
         {
             Transactions transactions = new Transactions();
+            transactions.FormClosed += (s, args) => this.Close();
             transactions.Show();
 
-            this.Close();
+            this.Hide();
         }
 
-        // Logout button click event handler
-        private void btnLogout_Click(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-            "Logout?",
-            "Confirm",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-            );
+            Dashboard dashboard = new Dashboard(Login.LoggedInUser);
+            dashboard.FormClosed += (s, args) => this.Close();
+            dashboard.Show();
 
-            if (result == DialogResult.Yes)
-            {
-                new Login().Show();
-                this.Close();
-            }
+            this.Hide();
         }
     }
 }

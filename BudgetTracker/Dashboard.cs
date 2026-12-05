@@ -33,6 +33,37 @@ namespace BudgetTracker
 
         }
 
+        //               ---==================---
+        //                  Navigation buttons
+        //               ---==================---
+
+        private void btnAddBudget_Click(object sender, EventArgs e)
+        {
+            AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.FormClosed += (s, args) => this.Close();
+            addBudgetForm.Show();
+
+            this.Hide();
+        }
+
+        private void btnSavings_Click(object sender, EventArgs e)
+        {
+            SavingsForm savingsForm = new SavingsForm();
+            savingsForm.FormClosed += (s, args) => this.Close();
+            savingsForm.Show();
+
+            this.Hide();
+        }
+
+        private void btnTransactions_Click(object sender, EventArgs e)
+        {
+            Transactions transactions = new Transactions(LoggedInUser);
+            transactions.FormClosed += (s, args) => this.Close();
+            transactions.Show();
+
+            this.Hide();
+        }
+
         // Logout button click event handler
         private void btnLogout_Click(object sender, EventArgs e)
         {
@@ -45,37 +76,12 @@ namespace BudgetTracker
 
             if (result == DialogResult.Yes)
             {
-                new Login().Show();
-                this.Close();
+                Login loginForm = new Login();
+                loginForm.FormClosed += (s, args) => this.Close();
+                loginForm.Show();
+
+                this.Hide();
             }
-        }
-
-        //               ---==================---
-        //                  Navigation buttons
-        //               ---==================---
-
-        private void btnAddBudget_Click(object sender, EventArgs e)
-        {
-            AddBudgetForm addBudgetForm = new AddBudgetForm();
-            addBudgetForm.Show();
-
-            this.Hide();
-        }
-
-        private void btnSavings_Click(object sender, EventArgs e)
-        {
-            SavingsForm savingsForm = new SavingsForm();
-            savingsForm.Show();
-
-            this.Hide();
-        }
-
-        private void btnTransactions_Click(object sender, EventArgs e)
-        {
-            Transactions transactions = new Transactions(LoggedInUser);
-            transactions.Show();
-
-            this.Hide();
         }
     }
 }

@@ -63,7 +63,7 @@ namespace BudgetTracker
             }
             catch (Exception e)
             {
-
+                MessageBox.Show($"Error loading budget items: {e.Message}");
             }
         }
 
