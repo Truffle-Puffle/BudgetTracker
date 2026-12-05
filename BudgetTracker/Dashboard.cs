@@ -33,6 +33,7 @@ namespace BudgetTracker
 
         }
 
+        // Logout button click event handler
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -49,29 +50,24 @@ namespace BudgetTracker
             }
         }
 
-        private void panelIncome_Paint(object sender, PaintEventArgs e)
-        {
+        //               ---==================---
+        //                  Navigation buttons
+        //               ---==================---
 
+        private void btnAddBudget_Click(object sender, EventArgs e)
+        {
+            AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.Show();
+
+            this.Hide();
         }
 
-        private void tlpDashboard_Paint(object sender, PaintEventArgs e)
+        private void btnSavings_Click(object sender, EventArgs e)
         {
+            SavingsForm savingsForm = new SavingsForm();
+            savingsForm.Show();
 
-        }
-
-        private void panelHeader_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void lblBalance_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblDate_Click(object sender, EventArgs e)
-        {
-
+            this.Hide();
         }
 
         private void btnTransactions_Click(object sender, EventArgs e)

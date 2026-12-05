@@ -31,7 +31,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
             this.panelSidebar = new System.Windows.Forms.Panel();
-            this.btnTransactions = new System.Windows.Forms.Button();
+            this.btnSavings = new System.Windows.Forms.Button();
+            this.btnAddBudget = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.panelMainBar = new System.Windows.Forms.Panel();
             this.tlpDashboard = new System.Windows.Forms.TableLayoutPanel();
@@ -62,6 +63,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvRecentTransactions = new System.Windows.Forms.DataGridView();
+            this.btnTransactions = new System.Windows.Forms.Button();
             this.tlpMain.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panelMainBar.SuspendLayout();
@@ -100,6 +102,8 @@
             // 
             this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
             this.panelSidebar.Controls.Add(this.btnTransactions);
+            this.panelSidebar.Controls.Add(this.btnSavings);
+            this.panelSidebar.Controls.Add(this.btnAddBudget);
             this.panelSidebar.Controls.Add(this.btnLogout);
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSidebar.Location = new System.Drawing.Point(2, 2);
@@ -108,21 +112,37 @@
             this.panelSidebar.Size = new System.Drawing.Size(168, 624);
             this.panelSidebar.TabIndex = 0;
             // 
-            // btnTransactions
+            // btnSavings
             // 
-            this.btnTransactions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
-            this.btnTransactions.FlatAppearance.BorderSize = 0;
-            this.btnTransactions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTransactions.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.btnTransactions.Location = new System.Drawing.Point(2, 70);
-            this.btnTransactions.Margin = new System.Windows.Forms.Padding(2);
-            this.btnTransactions.Name = "btnTransactions";
-            this.btnTransactions.Size = new System.Drawing.Size(164, 37);
-            this.btnTransactions.TabIndex = 0;
-            this.btnTransactions.Text = "Transactions";
-            this.btnTransactions.UseVisualStyleBackColor = true;
-            this.btnTransactions.Click += new System.EventHandler(this.btnTransactions_Click);
+            this.btnSavings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnSavings.FlatAppearance.BorderSize = 0;
+            this.btnSavings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSavings.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSavings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.btnSavings.Location = new System.Drawing.Point(2, 111);
+            this.btnSavings.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSavings.Name = "btnSavings";
+            this.btnSavings.Size = new System.Drawing.Size(164, 37);
+            this.btnSavings.TabIndex = 9;
+            this.btnSavings.Text = "Savings";
+            this.btnSavings.UseVisualStyleBackColor = true;
+            this.btnSavings.Click += new System.EventHandler(this.btnSavings_Click);
+            // 
+            // btnAddBudget
+            // 
+            this.btnAddBudget.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnAddBudget.FlatAppearance.BorderSize = 0;
+            this.btnAddBudget.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddBudget.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.btnAddBudget.Location = new System.Drawing.Point(2, 70);
+            this.btnAddBudget.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAddBudget.Name = "btnAddBudget";
+            this.btnAddBudget.Size = new System.Drawing.Size(164, 37);
+            this.btnAddBudget.TabIndex = 0;
+            this.btnAddBudget.Text = "Add Budget";
+            this.btnAddBudget.UseVisualStyleBackColor = true;
+            this.btnAddBudget.Click += new System.EventHandler(this.btnAddBudget_Click);
             // 
             // btnLogout
             // 
@@ -169,7 +189,6 @@
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpDashboard.Size = new System.Drawing.Size(770, 624);
             this.tlpDashboard.TabIndex = 22;
-            this.tlpDashboard.Paint += new System.Windows.Forms.PaintEventHandler(this.tlpDashboard_Paint);
             // 
             // tlpCards
             // 
@@ -228,7 +247,6 @@
             this.lblBalance.TabIndex = 0;
             this.lblBalance.Text = "Available Balance";
             this.lblBalance.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblBalance.Click += new System.EventHandler(this.lblBalance_Click);
             // 
             // panelSavings
             // 
@@ -280,7 +298,6 @@
             this.panelIncome.Name = "panelIncome";
             this.panelIncome.Size = new System.Drawing.Size(179, 114);
             this.panelIncome.TabIndex = 15;
-            this.panelIncome.Paint += new System.Windows.Forms.PaintEventHandler(this.panelIncome_Paint);
             // 
             // lblIncomeAmount
             // 
@@ -355,7 +372,6 @@
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(766, 85);
             this.panelHeader.TabIndex = 1;
-            this.panelHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.panelHeader_Paint);
             // 
             // lblMoto
             // 
@@ -379,7 +395,6 @@
             this.lblDate.Size = new System.Drawing.Size(31, 15);
             this.lblDate.TabIndex = 21;
             this.lblDate.Text = "Date";
-            this.lblDate.Click += new System.EventHandler(this.lblDate_Click);
             // 
             // lblWelcome
             // 
@@ -519,6 +534,22 @@
             this.dgvRecentTransactions.Size = new System.Drawing.Size(762, 142);
             this.dgvRecentTransactions.TabIndex = 1;
             // 
+            // btnTransactions
+            // 
+            this.btnTransactions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnTransactions.FlatAppearance.BorderSize = 0;
+            this.btnTransactions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTransactions.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.btnTransactions.Location = new System.Drawing.Point(2, 152);
+            this.btnTransactions.Margin = new System.Windows.Forms.Padding(2);
+            this.btnTransactions.Name = "btnTransactions";
+            this.btnTransactions.Size = new System.Drawing.Size(164, 37);
+            this.btnTransactions.TabIndex = 10;
+            this.btnTransactions.Text = "Transactions";
+            this.btnTransactions.UseVisualStyleBackColor = true;
+            this.btnTransactions.Click += new System.EventHandler(this.btnTransactions_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -595,6 +626,8 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgvRecentTransactions;
+        private System.Windows.Forms.Button btnAddBudget;
+        private System.Windows.Forms.Button btnSavings;
         private System.Windows.Forms.Button btnTransactions;
     }
 }

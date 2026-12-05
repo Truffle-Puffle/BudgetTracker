@@ -10,37 +10,36 @@ namespace BudgetTracker
     {
         private MongoClient client;
         private IMongoDatabase database;
+        public IMongoCollection<Users> User { get; }
+        public IMongoCollection<Transaction> Transactions { get; }
+        public IMongoCollection<Budgets> Budgets { get; }
+        public IMongoCollection<BudgetItems> BudgetItems { get; }
 
-
-
+        // Constructor for the DBConnection class that initializes the MongoDB client, database, and collections
         public DBConnection()
         {
             string connectionString = "mongodb+srv://heilyjoy_123:Heilyjoy_123@cluster0.osmf8bs.mongodb.net/";
 
             client = new MongoClient(connectionString);
             database = client.GetDatabase("BudgetTrackerDB");
+
             User = database.GetCollection<Users>("Users");
             Transactions = database.GetCollection<Transaction>("Transactions");
+            Budgets = database.GetCollection<Budgets>("Budgets");
+            BudgetItems = database.GetCollection<BudgetItems>("BudgetItems");
         }
-
 
         public IMongoDatabase GetDatabase()
         {
             return database;
         }
         
-        public IMongoCollection<Users> User { get; }
-        public IMongoCollection<Transaction> Transactions { get; }
-
         public async Task<bool> TestConnectionAsync()
         {
             await database.RunCommandAsync<BsonDocument>(
         new BsonDocument("ping", 1));
 
             return true;
-
-           
-
         }
     }
 }

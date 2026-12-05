@@ -17,9 +17,41 @@ namespace BudgetTracker
             InitializeComponent();
         }
 
-        private void lblTotalIncome_Click(object sender, EventArgs e)
+        // Logout button click event handler
+        private void btnLogout_Click(object sender, EventArgs e)
         {
+            DialogResult result = MessageBox.Show(
+            "Logout?",
+            "Confirm",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+            );
 
+            if (result == DialogResult.Yes)
+            {
+                new Login().Show();
+                this.Close();
+            }
+        }
+
+        //               ---==================---
+        //                  Navigation buttons
+        //               ---==================---
+
+        private void btnAddBudget_Click(object sender, EventArgs e)
+        {
+            AddBudgetForm addBudgetForm = new AddBudgetForm();
+            addBudgetForm.Show();
+
+            this.Hide();
+        }
+
+        private void btnSavings_Click(object sender, EventArgs e)
+        {
+            SavingsForm savingsForm = new SavingsForm();
+            savingsForm.Show();
+
+            this.Hide();
         }
     }
 }
