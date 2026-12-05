@@ -185,5 +185,15 @@ namespace BudgetTracker
         private void txtConfirmPass_TextChanged(object sender, EventArgs e)
         {
         }
+
+        private void lnlBackToLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            using (Login login = new Login())
+            {
+                this.Hide();
+                login.ShowDialog();
+                this.Show();
+            }
+        }
     }
 }
