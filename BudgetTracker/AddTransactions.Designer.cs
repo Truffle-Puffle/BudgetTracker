@@ -29,27 +29,27 @@
         private void InitializeComponent()
         {
             this.tlpAddTrans = new System.Windows.Forms.TableLayoutPanel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.panelTransType = new System.Windows.Forms.Panel();
-            this.panelDate = new System.Windows.Forms.Panel();
-            this.panelCategory = new System.Windows.Forms.Panel();
-            this.panelAmount = new System.Windows.Forms.Panel();
-            this.panelDescription = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
             this.cmbTransType = new System.Windows.Forms.ComboBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.txtAmount = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.panelDate = new System.Windows.Forms.Panel();
             this.dtpDate = new System.Windows.Forms.DateTimePicker();
+            this.label6 = new System.Windows.Forms.Label();
+            this.panelCategory = new System.Windows.Forms.Panel();
+            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.panelAmount = new System.Windows.Forms.Panel();
+            this.txtAmount = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.panelDescription = new System.Windows.Forms.Panel();
             this.txtDescription = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
             this.tlpAddTrans.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panelTransType.SuspendLayout();
@@ -86,17 +86,15 @@
             this.tlpAddTrans.Size = new System.Drawing.Size(482, 617);
             this.tlpAddTrans.TabIndex = 0;
             // 
-            // label1
+            // panel1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(279, 46);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Add Transaction";
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(28, 28);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(426, 69);
+            this.panel1.TabIndex = 2;
             // 
             // label2
             // 
@@ -109,15 +107,17 @@
             this.label2.TabIndex = 1;
             this.label2.Text = "Record a new income or expense";
             // 
-            // panel1
+            // label1
             // 
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(28, 28);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(426, 69);
-            this.panel1.TabIndex = 2;
+            this.label1.AutoSize = true;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(271, 45);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Add Transaction";
             // 
             // panelTransType
             // 
@@ -129,45 +129,15 @@
             this.panelTransType.Size = new System.Drawing.Size(426, 69);
             this.panelTransType.TabIndex = 3;
             // 
-            // panelDate
+            // cmbTransType
             // 
-            this.panelDate.Controls.Add(this.dtpDate);
-            this.panelDate.Controls.Add(this.label6);
-            this.panelDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelDate.Location = new System.Drawing.Point(28, 328);
-            this.panelDate.Name = "panelDate";
-            this.panelDate.Size = new System.Drawing.Size(426, 69);
-            this.panelDate.TabIndex = 4;
-            // 
-            // panelCategory
-            // 
-            this.panelCategory.Controls.Add(this.cmbCategory);
-            this.panelCategory.Controls.Add(this.label4);
-            this.panelCategory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelCategory.Location = new System.Drawing.Point(28, 178);
-            this.panelCategory.Name = "panelCategory";
-            this.panelCategory.Size = new System.Drawing.Size(426, 69);
-            this.panelCategory.TabIndex = 5;
-            // 
-            // panelAmount
-            // 
-            this.panelAmount.Controls.Add(this.txtAmount);
-            this.panelAmount.Controls.Add(this.label5);
-            this.panelAmount.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelAmount.Location = new System.Drawing.Point(28, 253);
-            this.panelAmount.Name = "panelAmount";
-            this.panelAmount.Size = new System.Drawing.Size(426, 69);
-            this.panelAmount.TabIndex = 6;
-            // 
-            // panelDescription
-            // 
-            this.panelDescription.Controls.Add(this.txtDescription);
-            this.panelDescription.Controls.Add(this.label7);
-            this.panelDescription.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelDescription.Location = new System.Drawing.Point(28, 403);
-            this.panelDescription.Name = "panelDescription";
-            this.panelDescription.Size = new System.Drawing.Size(426, 104);
-            this.panelDescription.TabIndex = 7;
+            this.cmbTransType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbTransType.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbTransType.FormattingEnabled = true;
+            this.cmbTransType.Location = new System.Drawing.Point(0, 23);
+            this.cmbTransType.Name = "cmbTransType";
+            this.cmbTransType.Size = new System.Drawing.Size(423, 31);
+            this.cmbTransType.TabIndex = 3;
             // 
             // label3
             // 
@@ -180,42 +150,22 @@
             this.label3.TabIndex = 2;
             this.label3.Text = "Transaction Type";
             // 
-            // cmbTransType
+            // panelDate
             // 
-            this.cmbTransType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbTransType.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbTransType.FormattingEnabled = true;
-            this.cmbTransType.Items.AddRange(new object[] {
-            "Income",
-            "Expense"});
-            this.cmbTransType.Location = new System.Drawing.Point(0, 23);
-            this.cmbTransType.Name = "cmbTransType";
-            this.cmbTransType.Size = new System.Drawing.Size(423, 31);
-            this.cmbTransType.TabIndex = 3;
+            this.panelDate.Controls.Add(this.dtpDate);
+            this.panelDate.Controls.Add(this.label6);
+            this.panelDate.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDate.Location = new System.Drawing.Point(28, 328);
+            this.panelDate.Name = "panelDate";
+            this.panelDate.Size = new System.Drawing.Size(426, 69);
+            this.panelDate.TabIndex = 4;
             // 
-            // label4
+            // dtpDate
             // 
-            this.label4.AutoSize = true;
-            this.label4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.label4.Location = new System.Drawing.Point(0, 0);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(73, 20);
-            this.label4.TabIndex = 4;
-            this.label4.Text = "Category";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.label5.Location = new System.Drawing.Point(0, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(67, 20);
-            this.label5.TabIndex = 3;
-            this.label5.Text = "Amount";
+            this.dtpDate.Location = new System.Drawing.Point(4, 24);
+            this.dtpDate.Name = "dtpDate";
+            this.dtpDate.Size = new System.Drawing.Size(263, 22);
+            this.dtpDate.TabIndex = 4;
             // 
             // label6
             // 
@@ -229,17 +179,15 @@
             this.label6.TabIndex = 3;
             this.label6.Text = "Date";
             // 
-            // label7
+            // panelCategory
             // 
-            this.label7.AutoSize = true;
-            this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.label7.Location = new System.Drawing.Point(0, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(89, 20);
-            this.label7.TabIndex = 3;
-            this.label7.Text = "Description";
+            this.panelCategory.Controls.Add(this.cmbCategory);
+            this.panelCategory.Controls.Add(this.label4);
+            this.panelCategory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelCategory.Location = new System.Drawing.Point(28, 178);
+            this.panelCategory.Name = "panelCategory";
+            this.panelCategory.Size = new System.Drawing.Size(426, 69);
+            this.panelCategory.TabIndex = 5;
             // 
             // cmbCategory
             // 
@@ -254,6 +202,28 @@
             this.cmbCategory.Size = new System.Drawing.Size(423, 31);
             this.cmbCategory.TabIndex = 5;
             // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.label4.Location = new System.Drawing.Point(0, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(73, 20);
+            this.label4.TabIndex = 4;
+            this.label4.Text = "Category";
+            // 
+            // panelAmount
+            // 
+            this.panelAmount.Controls.Add(this.txtAmount);
+            this.panelAmount.Controls.Add(this.label5);
+            this.panelAmount.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelAmount.Location = new System.Drawing.Point(28, 253);
+            this.panelAmount.Name = "panelAmount";
+            this.panelAmount.Size = new System.Drawing.Size(426, 69);
+            this.panelAmount.TabIndex = 6;
+            // 
             // txtAmount
             // 
             this.txtAmount.Location = new System.Drawing.Point(0, 23);
@@ -261,12 +231,27 @@
             this.txtAmount.Size = new System.Drawing.Size(263, 22);
             this.txtAmount.TabIndex = 4;
             // 
-            // dtpDate
+            // label5
             // 
-            this.dtpDate.Location = new System.Drawing.Point(4, 24);
-            this.dtpDate.Name = "dtpDate";
-            this.dtpDate.Size = new System.Drawing.Size(263, 22);
-            this.dtpDate.TabIndex = 4;
+            this.label5.AutoSize = true;
+            this.label5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.label5.Location = new System.Drawing.Point(0, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(67, 20);
+            this.label5.TabIndex = 3;
+            this.label5.Text = "Amount";
+            // 
+            // panelDescription
+            // 
+            this.panelDescription.Controls.Add(this.txtDescription);
+            this.panelDescription.Controls.Add(this.label7);
+            this.panelDescription.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDescription.Location = new System.Drawing.Point(28, 403);
+            this.panelDescription.Name = "panelDescription";
+            this.panelDescription.Size = new System.Drawing.Size(426, 104);
+            this.panelDescription.TabIndex = 7;
             // 
             // txtDescription
             // 
@@ -275,6 +260,18 @@
             this.txtDescription.Name = "txtDescription";
             this.txtDescription.Size = new System.Drawing.Size(401, 69);
             this.txtDescription.TabIndex = 4;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            this.label7.Location = new System.Drawing.Point(0, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(89, 20);
+            this.label7.TabIndex = 3;
+            this.label7.Text = "Description";
             // 
             // panel2
             // 
@@ -285,17 +282,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(426, 76);
             this.panel2.TabIndex = 8;
-            // 
-            // btnCancel
-            // 
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCancel.ForeColor = System.Drawing.Color.Maroon;
-            this.btnCancel.Location = new System.Drawing.Point(8, 20);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(174, 36);
-            this.btnCancel.TabIndex = 0;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnSave
             // 
@@ -308,6 +294,19 @@
             this.btnSave.TabIndex = 1;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancel.ForeColor = System.Drawing.Color.Maroon;
+            this.btnCancel.Location = new System.Drawing.Point(8, 20);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(174, 36);
+            this.btnCancel.TabIndex = 0;
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click_1);
             // 
             // AddTransactions
             // 
