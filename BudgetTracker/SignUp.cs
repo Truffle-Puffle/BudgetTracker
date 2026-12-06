@@ -172,5 +172,10 @@ namespace BudgetTracker
         {
             this.Close();
         }
+
+        private void cmbCurrency_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
