@@ -50,7 +50,7 @@
             this.tlpRecentTransactions = new System.Windows.Forms.TableLayoutPanel();
             this.pnlRecentHeader = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvSavingStats = new System.Windows.Forms.DataGridView();
             this.tlpMain.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             this.panelMainBar.SuspendLayout();
@@ -61,7 +61,7 @@
             this.panelHeader.SuspendLayout();
             this.tlpRecentTransactions.SuspendLayout();
             this.pnlRecentHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSavingStats)).BeginInit();
             this.SuspendLayout();
             // 
             // tlpMain
@@ -151,7 +151,7 @@
             this.btnBack.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.Color.DarkSlateGray;
             this.btnBack.Location = new System.Drawing.Point(32, 703);
-            this.btnBack.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(4);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(140, 38);
             this.btnBack.TabIndex = 8;
@@ -194,19 +194,21 @@
             this.panel1.Controls.Add(this.chart1);
             this.panel1.Controls.Add(this.panelBalance);
             this.panel1.Location = new System.Drawing.Point(4, 114);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1018, 212);
             this.panel1.TabIndex = 10;
             // 
             // chart1
             // 
+            this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             chartArea1.Name = "ChartArea1";
             this.chart1.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(264, 4);
-            this.chart1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chart1.Margin = new System.Windows.Forms.Padding(4);
             this.chart1.Name = "chart1";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
@@ -276,6 +278,7 @@
             this.lblDate.Size = new System.Drawing.Size(41, 20);
             this.lblDate.TabIndex = 21;
             this.lblDate.Text = "Date";
+            this.lblDate.Click += new System.EventHandler(this.lblDate_Click);
             // 
             // lblWelcome
             // 
@@ -292,7 +295,7 @@
             this.tlpRecentTransactions.ColumnCount = 1;
             this.tlpRecentTransactions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpRecentTransactions.Controls.Add(this.pnlRecentHeader, 0, 0);
-            this.tlpRecentTransactions.Controls.Add(this.dataGridView1, 0, 1);
+            this.tlpRecentTransactions.Controls.Add(this.dgvSavingStats, 0, 1);
             this.tlpRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpRecentTransactions.Location = new System.Drawing.Point(3, 333);
             this.tlpRecentTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -323,16 +326,16 @@
             this.label4.TabIndex = 1;
             this.label4.Text = "Monthly Savings Statistics";
             // 
-            // dataGridView1
+            // dgvSavingStats
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataGridView1.Location = new System.Drawing.Point(4, 69);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(1012, 361);
-            this.dataGridView1.TabIndex = 1;
+            this.dgvSavingStats.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSavingStats.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvSavingStats.Location = new System.Drawing.Point(4, 69);
+            this.dgvSavingStats.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvSavingStats.Name = "dgvSavingStats";
+            this.dgvSavingStats.RowHeadersWidth = 51;
+            this.dgvSavingStats.Size = new System.Drawing.Size(1012, 361);
+            this.dgvSavingStats.TabIndex = 1;
             // 
             // SavingsForm
             // 
@@ -340,8 +343,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1261, 773);
             this.Controls.Add(this.tlpMain);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SavingsForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "SavingsForm";
             this.tlpMain.ResumeLayout(false);
             this.panelSidebar.ResumeLayout(false);
@@ -356,7 +360,7 @@
             this.tlpRecentTransactions.ResumeLayout(false);
             this.pnlRecentHeader.ResumeLayout(false);
             this.pnlRecentHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSavingStats)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -375,7 +379,7 @@
         private System.Windows.Forms.TableLayoutPanel tlpRecentTransactions;
         private System.Windows.Forms.Panel pnlRecentHeader;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvSavingStats;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.Panel panelSidebar;

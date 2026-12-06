@@ -83,5 +83,19 @@ namespace BudgetTracker
                 this.Hide();
             }
         }
+
+        private void lblDate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCalendar_Click(object sender, EventArgs e)
+        {
+            Calendar calendar = new Calendar(LoggedInUser);
+            calendar.FormClosed += (s, args) => this.Close();
+            calendar.Show();
+
+            this.Hide();
+        }
     }
 }

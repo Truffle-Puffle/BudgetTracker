@@ -13,6 +13,8 @@ namespace BudgetTracker
         public AddBudgetForm()
         {
             InitializeComponent();
+
+            lblDate.Text = DateTime.Now.ToString("dddd, MMMM dd, yyyy").ToUpper();
         }
         private void AddBudgetForm_Load(object sender, EventArgs e)
         {

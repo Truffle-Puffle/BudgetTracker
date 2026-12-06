@@ -15,6 +15,8 @@ namespace BudgetTracker
         public SavingsForm()
         {
             InitializeComponent();
+
+            lblDate.Text = DateTime.Now.ToString("dddd, MMMM dd, yyyy").ToUpper();
         }
 
         //               ---==================---
@@ -49,6 +51,11 @@ namespace BudgetTracker
         }
 
         private void btnSavings_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDate_Click(object sender, EventArgs e)
         {
 
         }
