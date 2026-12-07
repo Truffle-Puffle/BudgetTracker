@@ -100,7 +100,7 @@
             this.tlpMain.Controls.Add(this.panelSidebar, 0, 0);
             this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpMain.Location = new System.Drawing.Point(0, 0);
-            this.tlpMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpMain.Margin = new System.Windows.Forms.Padding(2);
             this.tlpMain.Name = "tlpMain";
             this.tlpMain.RowCount = 1;
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -112,7 +112,7 @@
             this.panelMainBar.Controls.Add(this.tlpDashboard);
             this.panelMainBar.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelMainBar.Location = new System.Drawing.Point(174, 2);
-            this.panelMainBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelMainBar.Margin = new System.Windows.Forms.Padding(2);
             this.panelMainBar.Name = "panelMainBar";
             this.panelMainBar.Size = new System.Drawing.Size(770, 624);
             this.panelMainBar.TabIndex = 1;
@@ -127,7 +127,7 @@
             this.tlpDashboard.Controls.Add(this.tlpRecentTransactions, 0, 3);
             this.tlpDashboard.Dock = System.Windows.Forms.DockStyle.Top;
             this.tlpDashboard.Location = new System.Drawing.Point(0, 0);
-            this.tlpDashboard.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpDashboard.Margin = new System.Windows.Forms.Padding(2);
             this.tlpDashboard.Name = "tlpDashboard";
             this.tlpDashboard.RowCount = 4;
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 89F));
@@ -150,7 +150,7 @@
             this.tlpCards.Controls.Add(this.panelExpenses, 2, 0);
             this.tlpCards.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCards.Location = new System.Drawing.Point(2, 91);
-            this.tlpCards.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpCards.Margin = new System.Windows.Forms.Padding(2);
             this.tlpCards.Name = "tlpCards";
             this.tlpCards.RowCount = 1;
             this.tlpCards.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -165,7 +165,7 @@
             this.panelBalance.Controls.Add(this.lblBalance);
             this.panelBalance.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBalance.Location = new System.Drawing.Point(6, 6);
-            this.panelBalance.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelBalance.Margin = new System.Windows.Forms.Padding(6);
             this.panelBalance.Name = "panelBalance";
             this.panelBalance.Size = new System.Drawing.Size(179, 114);
             this.panelBalance.TabIndex = 14;
@@ -175,7 +175,7 @@
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(179, 12);
             this.panel1.TabIndex = 2;
@@ -213,7 +213,7 @@
             this.panelSavings.Controls.Add(this.lblSavings);
             this.panelSavings.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelSavings.Location = new System.Drawing.Point(579, 6);
-            this.panelSavings.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelSavings.Margin = new System.Windows.Forms.Padding(6);
             this.panelSavings.Name = "panelSavings";
             this.panelSavings.Size = new System.Drawing.Size(181, 114);
             this.panelSavings.TabIndex = 21;
@@ -223,7 +223,7 @@
             this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
-            this.panel4.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel4.Margin = new System.Windows.Forms.Padding(2);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(181, 12);
             this.panel4.TabIndex = 21;
@@ -261,7 +261,7 @@
             this.panelIncome.Controls.Add(this.label5);
             this.panelIncome.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelIncome.Location = new System.Drawing.Point(197, 6);
-            this.panelIncome.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelIncome.Margin = new System.Windows.Forms.Padding(6);
             this.panelIncome.Name = "panelIncome";
             this.panelIncome.Size = new System.Drawing.Size(179, 114);
             this.panelIncome.TabIndex = 15;
@@ -271,7 +271,7 @@
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(179, 12);
             this.panel2.TabIndex = 19;
@@ -308,7 +308,7 @@
             this.panelExpenses.Controls.Add(this.label6);
             this.panelExpenses.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelExpenses.Location = new System.Drawing.Point(388, 6);
-            this.panelExpenses.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelExpenses.Margin = new System.Windows.Forms.Padding(6);
             this.panelExpenses.Name = "panelExpenses";
             this.panelExpenses.Size = new System.Drawing.Size(179, 114);
             this.panelExpenses.TabIndex = 16;
@@ -318,7 +318,7 @@
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(179, 12);
             this.panel3.TabIndex = 20;
@@ -355,7 +355,7 @@
             this.panelHeader.Controls.Add(this.lblWelcome);
             this.panelHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelHeader.Location = new System.Drawing.Point(2, 2);
-            this.panelHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelHeader.Margin = new System.Windows.Forms.Padding(2);
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(766, 85);
             this.panelHeader.TabIndex = 1;
@@ -406,7 +406,7 @@
             this.tlpAnalytics.Controls.Add(this.panelBudgetProcess, 1, 0);
             this.tlpAnalytics.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpAnalytics.Location = new System.Drawing.Point(2, 221);
-            this.tlpAnalytics.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpAnalytics.Margin = new System.Windows.Forms.Padding(2);
             this.tlpAnalytics.Name = "tlpAnalytics";
             this.tlpAnalytics.RowCount = 1;
             this.tlpAnalytics.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -420,7 +420,7 @@
             this.panelCashFlow.Controls.Add(this.label1);
             this.panelCashFlow.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCashFlow.Location = new System.Drawing.Point(6, 6);
-            this.panelCashFlow.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelCashFlow.Margin = new System.Windows.Forms.Padding(6);
             this.panelCashFlow.Name = "panelCashFlow";
             this.panelCashFlow.Size = new System.Drawing.Size(485, 186);
             this.panelCashFlow.TabIndex = 0;
@@ -430,7 +430,7 @@
             this.panel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel5.Location = new System.Drawing.Point(0, 0);
-            this.panel5.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel5.Margin = new System.Windows.Forms.Padding(2);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(485, 12);
             this.panel5.TabIndex = 1;
@@ -454,7 +454,7 @@
             this.panelBudgetProcess.Controls.Add(this.label2);
             this.panelBudgetProcess.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBudgetProcess.Location = new System.Drawing.Point(503, 6);
-            this.panelBudgetProcess.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.panelBudgetProcess.Margin = new System.Windows.Forms.Padding(6);
             this.panelBudgetProcess.Name = "panelBudgetProcess";
             this.panelBudgetProcess.Size = new System.Drawing.Size(257, 186);
             this.panelBudgetProcess.TabIndex = 1;
@@ -464,7 +464,7 @@
             this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
             this.panel6.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel6.Location = new System.Drawing.Point(0, 0);
-            this.panel6.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel6.Margin = new System.Windows.Forms.Padding(2);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(257, 12);
             this.panel6.TabIndex = 2;
@@ -489,7 +489,7 @@
             this.tlpRecentTransactions.Controls.Add(this.dgvRecentTransactions, 0, 1);
             this.tlpRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpRecentTransactions.Location = new System.Drawing.Point(2, 423);
-            this.tlpRecentTransactions.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpRecentTransactions.Margin = new System.Windows.Forms.Padding(2);
             this.tlpRecentTransactions.Name = "tlpRecentTransactions";
             this.tlpRecentTransactions.RowCount = 2;
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 53F));
@@ -503,7 +503,7 @@
             this.pnlRecentHeader.Controls.Add(this.label3);
             this.pnlRecentHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlRecentHeader.Location = new System.Drawing.Point(2, 2);
-            this.pnlRecentHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pnlRecentHeader.Margin = new System.Windows.Forms.Padding(2);
             this.pnlRecentHeader.Name = "pnlRecentHeader";
             this.pnlRecentHeader.Size = new System.Drawing.Size(762, 49);
             this.pnlRecentHeader.TabIndex = 0;
@@ -541,7 +541,7 @@
             this.dgvRecentTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvRecentTransactions.Location = new System.Drawing.Point(2, 55);
-            this.dgvRecentTransactions.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvRecentTransactions.Margin = new System.Windows.Forms.Padding(2);
             this.dgvRecentTransactions.MultiSelect = false;
             this.dgvRecentTransactions.Name = "dgvRecentTransactions";
             this.dgvRecentTransactions.ReadOnly = true;
@@ -566,7 +566,7 @@
             this.panelSidebar.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.panelSidebar.FillColor4 = System.Drawing.Color.Olive;
             this.panelSidebar.Location = new System.Drawing.Point(2, 2);
-            this.panelSidebar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelSidebar.Margin = new System.Windows.Forms.Padding(2);
             this.panelSidebar.Name = "panelSidebar";
             this.panelSidebar.Size = new System.Drawing.Size(168, 624);
             this.panelSidebar.TabIndex = 2;
@@ -574,9 +574,9 @@
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(-107, -2);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Image = global::BudgetTracker.Properties.Resources.pennywise_logo_transparent_mixedcase;
+            this.pictureBox1.Location = new System.Drawing.Point(-103, 2);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(374, 183);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -608,7 +608,7 @@
             this.btnCalendar.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCalendar.ForeColor = System.Drawing.Color.Gold;
             this.btnCalendar.Location = new System.Drawing.Point(-8, 334);
-            this.btnCalendar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCalendar.Margin = new System.Windows.Forms.Padding(2);
             this.btnCalendar.Name = "btnCalendar";
             this.btnCalendar.Size = new System.Drawing.Size(180, 37);
             this.btnCalendar.TabIndex = 10;
@@ -624,7 +624,7 @@
             this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTransactions.ForeColor = System.Drawing.Color.Gold;
             this.btnTransactions.Location = new System.Drawing.Point(-8, 293);
-            this.btnTransactions.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnTransactions.Margin = new System.Windows.Forms.Padding(2);
             this.btnTransactions.Name = "btnTransactions";
             this.btnTransactions.Size = new System.Drawing.Size(180, 37);
             this.btnTransactions.TabIndex = 0;
@@ -640,7 +640,7 @@
             this.btnAddBudget.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddBudget.ForeColor = System.Drawing.Color.Gold;
             this.btnAddBudget.Location = new System.Drawing.Point(-8, 202);
-            this.btnAddBudget.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAddBudget.Margin = new System.Windows.Forms.Padding(2);
             this.btnAddBudget.Name = "btnAddBudget";
             this.btnAddBudget.Size = new System.Drawing.Size(180, 37);
             this.btnAddBudget.TabIndex = 0;
@@ -656,7 +656,7 @@
             this.btnSavings.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSavings.ForeColor = System.Drawing.Color.Gold;
             this.btnSavings.Location = new System.Drawing.Point(-8, 245);
-            this.btnSavings.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnSavings.Margin = new System.Windows.Forms.Padding(2);
             this.btnSavings.Name = "btnSavings";
             this.btnSavings.Size = new System.Drawing.Size(180, 37);
             this.btnSavings.TabIndex = 9;
@@ -671,7 +671,7 @@
             this.ClientSize = new System.Drawing.Size(946, 628);
             this.Controls.Add(this.tlpMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.MinimumSize = new System.Drawing.Size(782, 573);
             this.Name = "Dashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
