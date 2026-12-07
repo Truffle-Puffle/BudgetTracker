@@ -30,7 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
-            this.panelSidebar = new System.Windows.Forms.Panel();
+            this.btnCalendar = new System.Windows.Forms.Button();
             this.btnTransactions = new System.Windows.Forms.Button();
             this.btnSavings = new System.Windows.Forms.Button();
             this.btnAddBudget = new System.Windows.Forms.Button();
@@ -70,9 +70,9 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvRecentTransactions = new System.Windows.Forms.DataGridView();
-            this.btnCalendar = new System.Windows.Forms.Button();
+            this.panelSidebar = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tlpMain.SuspendLayout();
-            this.panelSidebar.SuspendLayout();
             this.panelMainBar.SuspendLayout();
             this.tlpDashboard.SuspendLayout();
             this.tlpCards.SuspendLayout();
@@ -87,6 +87,8 @@
             this.tlpRecentTransactions.SuspendLayout();
             this.pnlRecentHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).BeginInit();
+            this.panelSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // tlpMain
@@ -94,8 +96,8 @@
             this.tlpMain.ColumnCount = 2;
             this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 229F));
             this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.Controls.Add(this.panelSidebar, 0, 0);
             this.tlpMain.Controls.Add(this.panelMainBar, 1, 0);
+            this.tlpMain.Controls.Add(this.panelSidebar, 0, 0);
             this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpMain.Location = new System.Drawing.Point(0, 0);
             this.tlpMain.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -105,32 +107,33 @@
             this.tlpMain.Size = new System.Drawing.Size(1261, 773);
             this.tlpMain.TabIndex = 22;
             // 
-            // panelSidebar
+            // btnCalendar
             // 
-            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(90)))), ((int)(((byte)(40)))));
-            this.panelSidebar.Controls.Add(this.btnCalendar);
-            this.panelSidebar.Controls.Add(this.btnTransactions);
-            this.panelSidebar.Controls.Add(this.btnSavings);
-            this.panelSidebar.Controls.Add(this.btnAddBudget);
-            this.panelSidebar.Controls.Add(this.btnLogout);
-            this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelSidebar.Location = new System.Drawing.Point(3, 2);
-            this.panelSidebar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(223, 769);
-            this.panelSidebar.TabIndex = 0;
+            this.btnCalendar.BackColor = System.Drawing.Color.Transparent;
+            this.btnCalendar.FlatAppearance.BorderSize = 0;
+            this.btnCalendar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCalendar.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCalendar.ForeColor = System.Drawing.Color.Gold;
+            this.btnCalendar.Location = new System.Drawing.Point(-11, 428);
+            this.btnCalendar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnCalendar.Name = "btnCalendar";
+            this.btnCalendar.Size = new System.Drawing.Size(240, 46);
+            this.btnCalendar.TabIndex = 10;
+            this.btnCalendar.Text = "Calendar";
+            this.btnCalendar.UseVisualStyleBackColor = false;
+            this.btnCalendar.Click += new System.EventHandler(this.btnCalendar_Click);
             // 
             // btnTransactions
             // 
-            this.btnTransactions.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
+            this.btnTransactions.BackColor = System.Drawing.Color.Transparent;
             this.btnTransactions.FlatAppearance.BorderSize = 0;
             this.btnTransactions.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTransactions.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.btnTransactions.Location = new System.Drawing.Point(3, 210);
+            this.btnTransactions.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTransactions.ForeColor = System.Drawing.Color.Gold;
+            this.btnTransactions.Location = new System.Drawing.Point(-11, 361);
             this.btnTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnTransactions.Name = "btnTransactions";
-            this.btnTransactions.Size = new System.Drawing.Size(219, 46);
+            this.btnTransactions.Size = new System.Drawing.Size(240, 46);
             this.btnTransactions.TabIndex = 0;
             this.btnTransactions.Text = "Transactions";
             this.btnTransactions.UseVisualStyleBackColor = false;
@@ -138,34 +141,34 @@
             // 
             // btnSavings
             // 
-            this.btnSavings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnSavings.BackColor = System.Drawing.Color.Transparent;
             this.btnSavings.FlatAppearance.BorderSize = 0;
             this.btnSavings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSavings.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSavings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.btnSavings.Location = new System.Drawing.Point(3, 160);
+            this.btnSavings.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSavings.ForeColor = System.Drawing.Color.Gold;
+            this.btnSavings.Location = new System.Drawing.Point(-11, 302);
             this.btnSavings.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSavings.Name = "btnSavings";
-            this.btnSavings.Size = new System.Drawing.Size(219, 46);
+            this.btnSavings.Size = new System.Drawing.Size(240, 46);
             this.btnSavings.TabIndex = 9;
             this.btnSavings.Text = "Savings";
-            this.btnSavings.UseVisualStyleBackColor = true;
+            this.btnSavings.UseVisualStyleBackColor = false;
             this.btnSavings.Click += new System.EventHandler(this.btnSavings_Click);
             // 
             // btnAddBudget
             // 
-            this.btnAddBudget.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(234)))));
+            this.btnAddBudget.BackColor = System.Drawing.Color.Transparent;
             this.btnAddBudget.FlatAppearance.BorderSize = 0;
             this.btnAddBudget.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddBudget.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.btnAddBudget.Location = new System.Drawing.Point(3, 110);
+            this.btnAddBudget.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddBudget.ForeColor = System.Drawing.Color.Gold;
+            this.btnAddBudget.Location = new System.Drawing.Point(-11, 234);
             this.btnAddBudget.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddBudget.Name = "btnAddBudget";
-            this.btnAddBudget.Size = new System.Drawing.Size(219, 46);
+            this.btnAddBudget.Size = new System.Drawing.Size(240, 46);
             this.btnAddBudget.TabIndex = 0;
-            this.btnAddBudget.Text = "Add Budget";
-            this.btnAddBudget.UseVisualStyleBackColor = true;
+            this.btnAddBudget.Text = "Budget";
+            this.btnAddBudget.UseVisualStyleBackColor = false;
             this.btnAddBudget.Click += new System.EventHandler(this.btnAddBudget_Click);
             // 
             // btnLogout
@@ -176,7 +179,7 @@
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(153)))));
-            this.btnLogout.Location = new System.Drawing.Point(32, 703);
+            this.btnLogout.Location = new System.Drawing.Point(38, 699);
             this.btnLogout.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(140, 38);
@@ -631,21 +634,35 @@
             this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 176);
             this.dgvRecentTransactions.TabIndex = 1;
             // 
-            // btnCalendar
+            // panelSidebar
             // 
-            this.btnCalendar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
-            this.btnCalendar.FlatAppearance.BorderSize = 0;
-            this.btnCalendar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCalendar.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCalendar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
-            this.btnCalendar.Location = new System.Drawing.Point(3, 260);
-            this.btnCalendar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnCalendar.Name = "btnCalendar";
-            this.btnCalendar.Size = new System.Drawing.Size(219, 46);
-            this.btnCalendar.TabIndex = 10;
-            this.btnCalendar.Text = "Calendar";
-            this.btnCalendar.UseVisualStyleBackColor = false;
-            this.btnCalendar.Click += new System.EventHandler(this.btnCalendar_Click);
+            this.panelSidebar.Controls.Add(this.pictureBox1);
+            this.panelSidebar.Controls.Add(this.btnLogout);
+            this.panelSidebar.Controls.Add(this.btnCalendar);
+            this.panelSidebar.Controls.Add(this.btnTransactions);
+            this.panelSidebar.Controls.Add(this.btnAddBudget);
+            this.panelSidebar.Controls.Add(this.btnSavings);
+            this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelSidebar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.panelSidebar.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.panelSidebar.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.panelSidebar.FillColor4 = System.Drawing.Color.Olive;
+            this.panelSidebar.Location = new System.Drawing.Point(3, 3);
+            this.panelSidebar.Name = "panelSidebar";
+            this.panelSidebar.Size = new System.Drawing.Size(223, 767);
+            this.panelSidebar.TabIndex = 2;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(-143, -16);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(498, 225);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 12;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // Dashboard
             // 
@@ -662,7 +679,6 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.Dashboard_Load);
             this.tlpMain.ResumeLayout(false);
-            this.panelSidebar.ResumeLayout(false);
             this.panelMainBar.ResumeLayout(false);
             this.tlpDashboard.ResumeLayout(false);
             this.tlpCards.ResumeLayout(false);
@@ -685,6 +701,8 @@
             this.pnlRecentHeader.ResumeLayout(false);
             this.pnlRecentHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).EndInit();
+            this.panelSidebar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -692,7 +710,6 @@
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tlpMain;
-        private System.Windows.Forms.Panel panelSidebar;
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Label lblWelcome;
         private System.Windows.Forms.Panel panelMainBar;
@@ -733,5 +750,7 @@
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Button btnCalendar;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel panelSidebar;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

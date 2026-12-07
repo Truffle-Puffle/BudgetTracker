@@ -294,10 +294,11 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1261, 773);
             this.Controls.Add(this.tlpMain);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "AddBudgetForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "AddBudgetForm";
+            this.Text = "Budget";
             this.Load += new System.EventHandler(this.AddBudgetForm_Load);
             this.tlpDashboard.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
