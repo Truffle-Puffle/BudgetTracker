@@ -30,17 +30,21 @@
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label = new System.Windows.Forms.Label();
-            this.budgetPresetTotal = new System.Windows.Forms.Label();
             this.addButton = new System.Windows.Forms.Button();
             this.changeNameBtn = new System.Windows.Forms.Button();
             this.presetName = new System.Windows.Forms.Label();
             this.budgetItemsFlp = new System.Windows.Forms.FlowLayoutPanel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.saveChangesBtn = new System.Windows.Forms.Button();
+            this.label = new System.Windows.Forms.Label();
+            this.budgetPresetTotal = new System.Windows.Forms.Label();
+            this.guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            this.guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.guna2CustomGradientPanel1.SuspendLayout();
+            this.guna2CustomGradientPanel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -63,66 +67,55 @@
             // 
             // panel1
             // 
-            this.panel1.Controls.Add(this.addButton);
-            this.panel1.Controls.Add(this.changeNameBtn);
-            this.panel1.Controls.Add(this.presetName);
+            this.panel1.Controls.Add(this.guna2CustomGradientPanel2);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(3, 3);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(778, 122);
             this.panel1.TabIndex = 0;
             // 
-            // label
-            // 
-            this.label.AutoSize = true;
-            this.label.Location = new System.Drawing.Point(13, 14);
-            this.label.Name = "label";
-            this.label.Size = new System.Drawing.Size(101, 13);
-            this.label.TabIndex = 4;
-            this.label.Text = "Budget Preset Total";
-            // 
-            // budgetPresetTotal
-            // 
-            this.budgetPresetTotal.AutoSize = true;
-            this.budgetPresetTotal.Location = new System.Drawing.Point(136, 14);
-            this.budgetPresetTotal.Name = "budgetPresetTotal";
-            this.budgetPresetTotal.Size = new System.Drawing.Size(28, 13);
-            this.budgetPresetTotal.TabIndex = 3;
-            this.budgetPresetTotal.Text = "0.00";
-            // 
             // addButton
             // 
             this.addButton.AutoSize = true;
-            this.addButton.Location = new System.Drawing.Point(30, 89);
+            this.addButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.addButton.Font = new System.Drawing.Font("Segoe UI Light", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.addButton.ForeColor = System.Drawing.Color.White;
+            this.addButton.Location = new System.Drawing.Point(17, 80);
             this.addButton.Name = "addButton";
-            this.addButton.Size = new System.Drawing.Size(100, 23);
+            this.addButton.Size = new System.Drawing.Size(125, 27);
             this.addButton.TabIndex = 2;
             this.addButton.Text = "Add Item/Service";
-            this.addButton.UseVisualStyleBackColor = true;
+            this.addButton.UseVisualStyleBackColor = false;
             this.addButton.Click += new System.EventHandler(this.addBtn_Click);
             // 
             // changeNameBtn
             // 
             this.changeNameBtn.AutoSize = true;
-            this.changeNameBtn.Location = new System.Drawing.Point(30, 20);
+            this.changeNameBtn.BackColor = System.Drawing.Color.Gold;
+            this.changeNameBtn.ForeColor = System.Drawing.Color.Black;
+            this.changeNameBtn.Location = new System.Drawing.Point(17, 31);
             this.changeNameBtn.Name = "changeNameBtn";
-            this.changeNameBtn.Size = new System.Drawing.Size(85, 23);
+            this.changeNameBtn.Size = new System.Drawing.Size(98, 23);
             this.changeNameBtn.TabIndex = 1;
             this.changeNameBtn.Text = "Change Name";
-            this.changeNameBtn.UseVisualStyleBackColor = true;
+            this.changeNameBtn.UseVisualStyleBackColor = false;
             // 
             // presetName
             // 
             this.presetName.AutoSize = true;
-            this.presetName.Location = new System.Drawing.Point(124, 25);
+            this.presetName.BackColor = System.Drawing.Color.Transparent;
+            this.presetName.ForeColor = System.Drawing.Color.White;
+            this.presetName.Location = new System.Drawing.Point(121, 36);
             this.presetName.Name = "presetName";
             this.presetName.Size = new System.Drawing.Size(68, 13);
             this.presetName.TabIndex = 0;
             this.presetName.Text = "Preset Name";
+            this.presetName.Click += new System.EventHandler(this.presetName_Click);
             // 
             // budgetItemsFlp
             // 
             this.budgetItemsFlp.AutoScroll = true;
+            this.budgetItemsFlp.BackColor = System.Drawing.Color.Honeydew;
             this.budgetItemsFlp.Dock = System.Windows.Forms.DockStyle.Fill;
             this.budgetItemsFlp.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.budgetItemsFlp.Location = new System.Drawing.Point(3, 131);
@@ -133,9 +126,7 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.saveChangesBtn);
-            this.panel2.Controls.Add(this.label);
-            this.panel2.Controls.Add(this.budgetPresetTotal);
+            this.panel2.Controls.Add(this.guna2CustomGradientPanel1);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(3, 519);
             this.panel2.Name = "panel2";
@@ -145,13 +136,67 @@
             // saveChangesBtn
             // 
             this.saveChangesBtn.AutoSize = true;
-            this.saveChangesBtn.Location = new System.Drawing.Point(665, 9);
+            this.saveChangesBtn.BackColor = System.Drawing.Color.Gold;
+            this.saveChangesBtn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.saveChangesBtn.Location = new System.Drawing.Point(670, 7);
             this.saveChangesBtn.Name = "saveChangesBtn";
-            this.saveChangesBtn.Size = new System.Drawing.Size(87, 23);
+            this.saveChangesBtn.Size = new System.Drawing.Size(99, 23);
             this.saveChangesBtn.TabIndex = 5;
             this.saveChangesBtn.Text = "Save Changes";
-            this.saveChangesBtn.UseVisualStyleBackColor = true;
+            this.saveChangesBtn.UseVisualStyleBackColor = false;
             this.saveChangesBtn.Click += new System.EventHandler(this.saveChangesBtn_Click);
+            // 
+            // label
+            // 
+            this.label.AutoSize = true;
+            this.label.BackColor = System.Drawing.Color.Transparent;
+            this.label.ForeColor = System.Drawing.Color.White;
+            this.label.Location = new System.Drawing.Point(14, 12);
+            this.label.Name = "label";
+            this.label.Size = new System.Drawing.Size(101, 13);
+            this.label.TabIndex = 4;
+            this.label.Text = "Budget Preset Total";
+            // 
+            // budgetPresetTotal
+            // 
+            this.budgetPresetTotal.AutoSize = true;
+            this.budgetPresetTotal.BackColor = System.Drawing.Color.Transparent;
+            this.budgetPresetTotal.ForeColor = System.Drawing.Color.White;
+            this.budgetPresetTotal.Location = new System.Drawing.Point(121, 12);
+            this.budgetPresetTotal.Name = "budgetPresetTotal";
+            this.budgetPresetTotal.Size = new System.Drawing.Size(28, 13);
+            this.budgetPresetTotal.TabIndex = 3;
+            this.budgetPresetTotal.Text = "0.00";
+            // 
+            // guna2CustomGradientPanel1
+            // 
+            this.guna2CustomGradientPanel1.Controls.Add(this.saveChangesBtn);
+            this.guna2CustomGradientPanel1.Controls.Add(this.label);
+            this.guna2CustomGradientPanel1.Controls.Add(this.budgetPresetTotal);
+            this.guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.Olive;
+            this.guna2CustomGradientPanel1.Location = new System.Drawing.Point(0, 0);
+            this.guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
+            this.guna2CustomGradientPanel1.Size = new System.Drawing.Size(778, 39);
+            this.guna2CustomGradientPanel1.TabIndex = 6;
+            // 
+            // guna2CustomGradientPanel2
+            // 
+            this.guna2CustomGradientPanel2.Controls.Add(this.changeNameBtn);
+            this.guna2CustomGradientPanel2.Controls.Add(this.addButton);
+            this.guna2CustomGradientPanel2.Controls.Add(this.presetName);
+            this.guna2CustomGradientPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2CustomGradientPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor4 = System.Drawing.Color.Olive;
+            this.guna2CustomGradientPanel2.Location = new System.Drawing.Point(0, 0);
+            this.guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
+            this.guna2CustomGradientPanel2.Size = new System.Drawing.Size(778, 122);
+            this.guna2CustomGradientPanel2.TabIndex = 3;
             // 
             // EditBudgetForm
             // 
@@ -169,9 +214,11 @@
             this.Load += new System.EventHandler(this.EditBudgetForm_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.guna2CustomGradientPanel1.ResumeLayout(false);
+            this.guna2CustomGradientPanel1.PerformLayout();
+            this.guna2CustomGradientPanel2.ResumeLayout(false);
+            this.guna2CustomGradientPanel2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -188,5 +235,7 @@
         private System.Windows.Forms.Label presetName;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button saveChangesBtn;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel guna2CustomGradientPanel1;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel guna2CustomGradientPanel2;
     }
 }
