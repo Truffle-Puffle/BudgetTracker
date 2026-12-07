@@ -36,6 +36,7 @@
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
             this.addBudgetPresetBtn = new System.Windows.Forms.Button();
+            this.calculateBudgetBtn = new System.Windows.Forms.Button();
             this.budgetPresetFlp = new System.Windows.Forms.FlowLayoutPanel();
             this.panelMainBar = new System.Windows.Forms.Panel();
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
@@ -132,6 +133,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.calculateBudgetBtn);
             this.panel1.Controls.Add(this.addBudgetPresetBtn);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(3, 3);
@@ -154,6 +156,21 @@
             this.addBudgetPresetBtn.Text = "Add Budget Preset";
             this.addBudgetPresetBtn.UseVisualStyleBackColor = false;
             this.addBudgetPresetBtn.Click += new System.EventHandler(this.addBudgetPresetBtn_Click);
+            // 
+            // calculateBudgetBtn
+            // 
+            this.calculateBudgetBtn.AutoSize = true;
+            this.calculateBudgetBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.calculateBudgetBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.calculateBudgetBtn.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.calculateBudgetBtn.ForeColor = System.Drawing.Color.Yellow;
+            this.calculateBudgetBtn.Location = new System.Drawing.Point(185, 69);
+            this.calculateBudgetBtn.Name = "calculateBudgetBtn";
+            this.calculateBudgetBtn.Size = new System.Drawing.Size(150, 31);
+            this.calculateBudgetBtn.TabIndex = 1;
+            this.calculateBudgetBtn.Text = "Calculate Budget";
+            this.calculateBudgetBtn.UseVisualStyleBackColor = false;
+            this.calculateBudgetBtn.Click += new System.EventHandler(this.calculateBudgetBtn_Click);
             // 
             // budgetPresetFlp
             // 
@@ -328,6 +345,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button addBudgetPresetBtn;
+        private System.Windows.Forms.Button calculateBudgetBtn;
         private System.Windows.Forms.FlowLayoutPanel budgetPresetFlp;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel panelSidebar;
         private System.Windows.Forms.PictureBox pictureBox1;
