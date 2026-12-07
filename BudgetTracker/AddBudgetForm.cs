@@ -3,6 +3,7 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using static Guna.UI2.Native.WinApi;
 
 namespace BudgetTracker
 {
@@ -245,13 +246,24 @@ namespace BudgetTracker
             this.Hide();
         }
 
-        private void btnBack_Click(object sender, EventArgs e)
+       
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnBack_Click_1(object sender, EventArgs e)
         {
             Dashboard dashboard = new Dashboard(Login.LoggedInUser);
             dashboard.FormClosed += (s, args) => this.Close();
             dashboard.Show();
 
             this.Hide();
+        }
+
+        private void panelHeader_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
