@@ -48,7 +48,7 @@ namespace BudgetTracker
         }
 
         // Helper method to create a text box for prompts
-        public static Guna2TextBox CreatePromptTextBox(int left, int top, int width)
+        public static Guna2TextBox CreatePromptTextBox(int left, int top, int width, string placeholder)
         {
             return new Guna2TextBox
             {
@@ -60,7 +60,7 @@ namespace BudgetTracker
                 FillColor = Color.White,
                 ForeColor = Color.FromArgb(38, 59, 50),
                 Font = new Font("Segoe UI", 9F),
-                PlaceholderText = "Enter a name"
+                PlaceholderText = placeholder
             };
         }
 

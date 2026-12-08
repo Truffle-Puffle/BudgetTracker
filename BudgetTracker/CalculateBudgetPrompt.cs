@@ -56,7 +56,7 @@ namespace BudgetTracker
                 // Create form controls using the helper methods
                 Guna2HtmlLabel presetLabel = PromptsHelperMethods.CreatePromptLabel("Select a preset:", 25, 20);
                 Guna2HtmlLabel incomeLabel = PromptsHelperMethods.CreatePromptLabel("Income amount:", 25, 95);
-                Guna2TextBox incomeTextBox = PromptsHelperMethods.CreatePromptTextBox(25, 120, 390);
+                Guna2TextBox incomeTextBox = PromptsHelperMethods.CreatePromptTextBox(25, 120, 390, "Enter your income");
                 Guna2HtmlLabel resultLabel = PromptsHelperMethods.CreatePromptLabel("Select a preset and enter your income to calculate.", 25, 170);
                 Guna2Button calculateButton = PromptsHelperMethods.CreatePromptButton("Calculate", 200, 255, DialogResult.None);
                 Guna2Button cancelButton = PromptsHelperMethods.CreatePromptButton("Cancel", 320, 255, DialogResult.Cancel);
