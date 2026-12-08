@@ -358,10 +358,17 @@ namespace BudgetTracker
                 DBConnection db = new DBConnection();
 
                 // Delete only this user's selected category limit.
-                db.CategoryBudgets.DeleteOne(b =>
+                var result = db.CategoryBudgets.DeleteOne(b =>
                     b.Id == selectedLimit.Id &&
                     b.UserId == loggedInUser.Id
                 );
+
+                if (result.DeletedCount == 0)
+                {
+                    MessageBox.Show("The selected category limit could not be found.");
+                    LoadExistingLimits();
+                    return;
+                }
 
                 MessageBox.Show(
                     "Category limit deleted successfully!",
@@ -372,6 +379,7 @@ namespace BudgetTracker
 
                 // Refresh the dropdown after deletion.
                 LoadExistingLimits();
+                selectedLimitId = null;
 
                 // Reset the form fields.
                 numLimitAmount.Value = 0;
