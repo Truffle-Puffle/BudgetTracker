@@ -24,7 +24,7 @@ namespace BudgetTracker
             {
                 // Create a label, text box, and button controls using the helper methods
                 Guna2HtmlLabel textLabel = PromptsHelperMethods.CreatePromptLabel(prompt, 20, 20);
-                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360);
+                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360, "Enter a name");
                 Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("OK", 205, 105, DialogResult.OK);
                 Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 85, 105, DialogResult.Cancel);
 
@@ -58,7 +58,7 @@ namespace BudgetTracker
             {
                 // Create a label, text box, and button controls using the helper methods
                 Guna2HtmlLabel textLabel = PromptsHelperMethods.CreatePromptLabel("Enter new budget name:", 20, 20);
-                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360);
+                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360, "Enter a new name");
                 Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("OK", 205, 105, DialogResult.OK);
                 Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 90, 105, DialogResult.Cancel);
 
@@ -94,7 +94,7 @@ namespace BudgetTracker
             {
                 // Create labels and input controls for the item details using the helper methods
                 Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
-                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
+                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380, "Enter a new item name");
                 Guna2HtmlLabel qtyLabel = PromptsHelperMethods.CreatePromptLabel("Quantity:", 20, 95);
                 Guna2NumericUpDown qtyBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 118, 165, 1, 100000, 0, 1);
                 Guna2HtmlLabel priceLabel = PromptsHelperMethods.CreatePromptLabel("Price:", 20, 170);
@@ -181,7 +181,7 @@ namespace BudgetTracker
 
                 // Create the input controls
                 Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
-                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
+                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380, "Enter a new item name");
 
                 Guna2HtmlLabel qtyLabel = PromptsHelperMethods.CreatePromptLabel("Quantity:", 20, 95);
                 Guna2NumericUpDown qtyBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 118, 165, 1, 100000, 0, 1);

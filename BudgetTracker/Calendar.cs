@@ -16,11 +16,14 @@ namespace BudgetTracker
     {
         private DateTime currentMonth = DateTime.Today;
         private DBConnection db = new DBConnection();
-        private bool isLoadingTransactions = false;
+        private int calendarRequestVersion;
+        private int selectedDateRequestVersion;
+        private readonly Users currentUser;
 
         public Calendar(Users user)
         {
             InitializeComponent();
+            currentUser = user ?? Login.LoggedInUser;
             LoadCalendar();
         }
 
@@ -108,74 +111,135 @@ namespace BudgetTracker
             }
         }
 
+
+
         private async Task LoadSelectedDateTransactions(DateTime selectedDate)
         {
+            int requestVersion = ++selectedDateRequestVersion;
+            selectedDate = ToLocalCalendarDate(selectedDate);
+
             try
             {
                 lblSelectedDate.Text = selectedDate.ToString("MMMM dd, yyyy");
 
+                if (currentUser == null)
+                {
+                    lblSelectedDateTransactions.Text = "No logged-in user was found.";
+                    lblSelectedDateTotal.Text = "Total: ₱0.00";
+                    return;
+                }
+
                 DateTime startDate = selectedDate.Date;
                 DateTime endDate = startDate.AddDays(1);
 
-                var filter = Builders<Transaction>.Filter.And(
-                    Builders<Transaction>.Filter.Eq(t => t.UserId, Login.LoggedInUser.Id),
+                var transactionFilter = Builders<Transaction>.Filter.And(
+                    Builders<Transaction>.Filter.Eq(t => t.UserId, currentUser.Id),
                     Builders<Transaction>.Filter.Gte(t => t.TransactionDate, startDate),
                     Builders<Transaction>.Filter.Lt(t => t.TransactionDate, endDate)
                 );
 
                 var transactions = await db.Transactions
-                    .Find(filter)
+                    .Find(transactionFilter)
                     .SortBy(t => t.TransactionDate)
                     .ToListAsync();
 
                 decimal totalIncome = 0;
                 decimal totalExpenses = 0;
+                var details = new List<string>();
 
-                List<string> transactionDetails = new List<string>();
-
-                foreach (var transaction in transactions)
+                if (transactions.Count > 0)
                 {
-                    string type = transaction.Type;
-
-                    if (type.Equals("Income", StringComparison.OrdinalIgnoreCase))
+                    var transactionDetails = new List<string>();
+                    foreach (var transaction in transactions)
                     {
-                        totalIncome += transaction.Amount;
-                    }
-                    else if (type.Equals("Expense", StringComparison.OrdinalIgnoreCase))
-                    {
-                        totalExpenses += transaction.Amount;
+                        if (transaction.Type.Equals("Income", StringComparison.OrdinalIgnoreCase))
+                            totalIncome += transaction.Amount;
+                        else if (transaction.Type.Equals("Expense", StringComparison.OrdinalIgnoreCase))
+                            totalExpenses += transaction.Amount;
+
+                        string sign = transaction.Type.Equals("Income", StringComparison.OrdinalIgnoreCase)
+                            ? "+"
+                            : "-";
+
+                        transactionDetails.Add(
+                            $"{sign} ₱{transaction.Amount:N2} - {transaction.Category}\n" +
+                            $"{transaction.Description}"
+                        );
                     }
 
-                    string sign = type.Equals("Income", StringComparison.OrdinalIgnoreCase)
-                        ? "+"
-                        : "-";
-
-                    transactionDetails.Add(
-                        $"{sign} ₱{transaction.Amount:N2} - {transaction.Category}\n" +
-                        $"{transaction.Description}"
-                    );
+                    details.Add("TRANSACTIONS\n" + string.Join(Environment.NewLine, transactionDetails));
                 }
+
+                var savings = await db.Savings
+                    .Find(s => s.UserId == currentUser.Id && s.Date >= startDate && s.Date < endDate)
+                    .SortBy(s => s.Date)
+                    .ToListAsync();
+
+                if (savings.Count > 0)
+                {
+                    decimal savingsTotal = savings.Sum(s => s.Amount);
+                    details.Add("SAVINGS\n◆ + ₱" + savingsTotal.ToString("N2") + " saved");
+                }
+
+                var budgets = await db.Budgets
+                    .Find(b => b.UserId == currentUser.Id)
+                    .ToListAsync();
+
+                var budgetIds = budgets.Select(b => b.BudgetId).Distinct().ToList();
+                var budgetItems = new List<BudgetItems>();
+
+                if (budgetIds.Count > 0)
+                {
+                    var budgetItemFilter = Builders<BudgetItems>.Filter.And(
+                        Builders<BudgetItems>.Filter.In(i => i.BudgetId, budgetIds),
+                        Builders<BudgetItems>.Filter.Gte(i => i.ScheduledDate, startDate),
+                        Builders<BudgetItems>.Filter.Lt(i => i.ScheduledDate, endDate)
+                    );
+
+                    budgetItems = await db.BudgetItems
+                        .Find(budgetItemFilter)
+                        .SortBy(i => i.ItemName)
+                        .ToListAsync();
+                }
+
+                if (budgetItems.Count > 0)
+                {
+                    decimal budgetTotal = budgetItems.Sum(i => i.ItemAmount * i.ItemPrice);
+                    var budgetDetails = budgetItems
+                        .GroupBy(item => item.BudgetId)
+                        .Select(group =>
+                        {
+                            string presetName = budgets.FirstOrDefault(b => b.BudgetId == group.Key)?.BudgetName;
+                            if (string.IsNullOrWhiteSpace(presetName))
+                                presetName = "Unnamed budget";
+
+                            var itemDetails = group.Select(item =>
+                                $" - {item.ItemName}: ₱{(item.ItemAmount * item.ItemPrice):N2}");
+
+                            return presetName + ":" + Environment.NewLine +
+                                string.Join(Environment.NewLine, itemDetails);
+                        })
+                        .ToList();
+
+                    details.Add("BUDGET ITEMS\n" +
+                        string.Join(Environment.NewLine + Environment.NewLine, budgetDetails) +
+                        $"\nPlanned total: ₱{budgetTotal:N2}");
+                }
+
+                if (requestVersion != selectedDateRequestVersion)
+                    return;
 
                 decimal dailyTotal = totalIncome - totalExpenses;
+                lblSelectedDateTotal.Text = $"Transactions: ₱{dailyTotal:N2}";
 
-                lblSelectedDateTotal.Text = $"Total: ₱{dailyTotal:N2}";
-
-                if (transactions.Count == 0)
-                {
-                    lblSelectedDateTransactions.Text =
-                        "No transactions recorded for this date.";
-                }
-                else
-                {
-                    lblSelectedDateTransactions.Text =
-                        string.Join(Environment.NewLine + Environment.NewLine,
-                        transactionDetails);
-                }
+                lblSelectedDateTransactions.Text = details.Count == 0
+                    ? "No transactions, savings, or budgets recorded for this date."
+                    : string.Join(Environment.NewLine + Environment.NewLine, details);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Unable to load selected date transactions: " + ex.Message,
+                    "Unable to load selected date activity: " + ex.Message,
                     "Calendar Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -183,79 +247,112 @@ namespace BudgetTracker
             }
         }
 
+
+
         private async Task LoadMonthlyTransactions()
         {
-            if (Login.LoggedInUser == null || isLoadingTransactions)
+            Users user = currentUser ?? Login.LoggedInUser;
+            if (user == null)
             {
                 return;
             }
 
-            isLoadingTransactions = true;
+            int requestVersion = ++calendarRequestVersion;
 
             try
             {
                 DateTime startDate = new DateTime(
                     currentMonth.Year,
                     currentMonth.Month,
-                    1
+                    1,
+                    0,
+                    0,
+                    0,
+                    DateTimeKind.Local
                 );
 
                 DateTime endDate = startDate.AddMonths(1);
 
-                var filter = Builders<Transaction>.Filter.And(
-                    Builders<Transaction>.Filter.Eq(
-                        t => t.UserId, Login.LoggedInUser.Id
-                    ),
-                    Builders<Transaction>.Filter.Gte(
-                        t => t.TransactionDate, startDate
-                    ),
-                    Builders<Transaction>.Filter.Lt(
-                        t => t.TransactionDate, endDate
-                    )
+                var transactionFilter = Builders<Transaction>.Filter.And(
+                    Builders<Transaction>.Filter.Eq(t => t.UserId, user.Id),
+                    Builders<Transaction>.Filter.Gte(t => t.TransactionDate, startDate),
+                    Builders<Transaction>.Filter.Lt(t => t.TransactionDate, endDate)
                 );
 
                 var transactions = await db.Transactions
-                    .Find(filter)
+                    .Find(transactionFilter)
                     .ToListAsync();
 
-                HashSet<DateTime> datesWithTransactions =
-                    new HashSet<DateTime>();
+                var savings = await db.Savings
+                    .Find(s => s.UserId == user.Id && s.Date >= startDate && s.Date < endDate)
+                    .ToListAsync();
 
-                foreach (var transaction in transactions)
+                var budgets = await db.Budgets
+                    .Find(b => b.UserId == user.Id)
+                    .ToListAsync();
+
+                var budgetIds = budgets.Select(b => b.BudgetId).Distinct().ToList();
+                var budgetItems = new List<BudgetItems>();
+
+                if (budgetIds.Count > 0)
                 {
-                    datesWithTransactions.Add(
-                        transaction.TransactionDate.Date
+                    var budgetItemFilter = Builders<BudgetItems>.Filter.And(
+                        Builders<BudgetItems>.Filter.In(i => i.BudgetId, budgetIds),
+                        Builders<BudgetItems>.Filter.Gte(i => i.ScheduledDate, startDate),
+                        Builders<BudgetItems>.Filter.Lt(i => i.ScheduledDate, endDate)
                     );
+
+                    budgetItems = await db.BudgetItems
+                        .Find(budgetItemFilter)
+                        .ToListAsync();
                 }
+
+                if (requestVersion != calendarRequestVersion)
+                    return;
+
+                HashSet<DateTime> datesWithTransactions =
+                    new HashSet<DateTime>(transactions.Select(t => ToLocalCalendarDate(t.TransactionDate)));
+                HashSet<DateTime> datesWithSavings =
+                    new HashSet<DateTime>(savings.Select(s => ToLocalCalendarDate(s.Date)));
+                HashSet<DateTime> datesWithBudgets =
+                    new HashSet<DateTime>(budgetItems.Select(i => ToLocalCalendarDate(i.ScheduledDate)));
 
                 foreach (Control control in tlpCalendarDays.Controls)
                 {
                     if (control.Tag is DateTime cellDate)
                     {
-                        // Nireremove yung old indicators bago mag-add ng bago
                         foreach (Control existing in control.Controls
-                            .OfType<Label>()
-                            .Where(x => x.Name == "transactionIndicator")
+                            .OfType<Control>()
+                            .Where(x => x.Name == "activityIndicator")
                             .ToList())
                         {
                             control.Controls.Remove(existing);
                             existing.Dispose();
                         }
 
-                        // Add one indicator if nag eexist yung date sa datesWithTransactions
-                        if (datesWithTransactions.Contains(cellDate.Date))
-                        {
-                            Label indicator = new Label();
+                        bool hasTransactions = datesWithTransactions.Contains(cellDate.Date);
+                        bool hasSavings = datesWithSavings.Contains(cellDate.Date);
+                        bool hasBudgets = datesWithBudgets.Contains(cellDate.Date);
 
-                            indicator.Name = "transactionIndicator";
-                            indicator.Text = "●";
-                            indicator.Dock = DockStyle.Bottom;
-                            indicator.Height = 20;
-                            indicator.TextAlign = ContentAlignment.MiddleCenter;
-                            indicator.ForeColor = Color.FromArgb(71, 123, 89);
-                            indicator.Font = new Font(
-                                "Segoe UI", 9, FontStyle.Bold
-                            );
+                        if (hasTransactions || hasSavings || hasBudgets)
+                        {
+                            var indicator = new FlowLayoutPanel
+                            {
+                                Name = "activityIndicator",
+                                Dock = DockStyle.Bottom,
+                                Height = 22,
+                                BackColor = Color.Transparent,
+                                FlowDirection = FlowDirection.LeftToRight,
+                                WrapContents = false,
+                                Margin = new Padding(0)
+                            };
+
+                            if (hasTransactions)
+                                AddActivityIndicator(indicator, "●", Color.FromArgb(71, 123, 89), cellDate);
+                            if (hasBudgets)
+                                AddActivityIndicator(indicator, "■", Color.FromArgb(218, 165, 32), cellDate);
+                            if (hasSavings)
+                                AddActivityIndicator(indicator, "◆", Color.FromArgb(70, 130, 180), cellDate);
 
                             control.Controls.Add(indicator);
                         }
@@ -265,16 +362,39 @@ namespace BudgetTracker
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Unable to load calendar transactions: " + ex.Message,
+                    "Unable to load calendar activity: " + ex.Message,
                     "Calendar Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
             }
-            finally
+        }
+
+        private static DateTime ToLocalCalendarDate(DateTime date)
+        {
+            if (date.Kind == DateTimeKind.Utc)
+                date = date.ToLocalTime();
+
+            return DateTime.SpecifyKind(date.Date, DateTimeKind.Local);
+        }
+
+        private void AddActivityIndicator(FlowLayoutPanel indicator, string text, Color color, DateTime cellDate)
+        {
+            var label = new Label
             {
-                isLoadingTransactions = false;
-            }
+                Text = text,
+                Width = 18,
+                Height = 20,
+                TextAlign = ContentAlignment.MiddleCenter,
+                ForeColor = color,
+                Font = new Font("Segoe UI", 9, FontStyle.Bold),
+                Margin = new Padding(0),
+                Tag = cellDate,
+                Cursor = Cursors.Hand
+            };
+
+            label.Click += DayPanel_Click;
+            indicator.Controls.Add(label);
         }
 
         private async void Calendar_Load(object sender, EventArgs e)
