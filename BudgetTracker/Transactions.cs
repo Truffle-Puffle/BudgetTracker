@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static Guna.UI2.Native.WinApi;
 
 namespace BudgetTracker
 {
@@ -252,16 +253,6 @@ namespace BudgetTracker
             this.Hide();
         }
 
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            Dashboard dashboard = new Dashboard(loggedInUser);
-            dashboard.FormClosed += (s, args) => this.Close();
-            dashboard.Show();
-
-            this.Hide();
-        }
-
-        
         private void panelHeader_Paint(object sender, PaintEventArgs e)
         {
 
@@ -361,6 +352,21 @@ namespace BudgetTracker
             {
                 MessageBox.Show("Error deleting transaction: " + ex.Message);
             }
+        }
+
+        private void guna2CustomGradientPanel1_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
+
+       
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            Dashboard dashboard = new Dashboard(loggedInUser);
+            dashboard.FormClosed += (s, args) => this.Close();
+            dashboard.Show();
+
+            this.Hide();
         }
     }
 }
