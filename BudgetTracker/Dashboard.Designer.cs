@@ -29,6 +29,14 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Dashboard));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
             this.btnCalendar = new System.Windows.Forms.Button();
             this.btnTransactions = new System.Windows.Forms.Button();
@@ -69,9 +77,16 @@
             this.pnlRecentHeader = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.dgvRecentTransactions = new System.Windows.Forms.DataGridView();
             this.panelSidebar = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.dgvRecentTransactions = new System.Windows.Forms.DataGridView();
+            this.Date = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Type = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Category = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Description = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Amount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.panelDgv = new System.Windows.Forms.Panel();
+            this.chartCashFlow = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.tlpMain.SuspendLayout();
             this.panelMainBar.SuspendLayout();
             this.tlpDashboard.SuspendLayout();
@@ -86,9 +101,11 @@
             this.panelBudgetProcess.SuspendLayout();
             this.tlpRecentTransactions.SuspendLayout();
             this.pnlRecentHeader.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).BeginInit();
             this.panelSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).BeginInit();
+            this.panelDgv.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartCashFlow)).BeginInit();
             this.SuspendLayout();
             // 
             // tlpMain
@@ -206,7 +223,7 @@
             this.tlpDashboard.Controls.Add(this.panelHeader, 0, 0);
             this.tlpDashboard.Controls.Add(this.tlpAnalytics, 0, 2);
             this.tlpDashboard.Controls.Add(this.tlpRecentTransactions, 0, 3);
-            this.tlpDashboard.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpDashboard.Location = new System.Drawing.Point(0, 0);
             this.tlpDashboard.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tlpDashboard.Name = "tlpDashboard";
@@ -215,7 +232,7 @@
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpDashboard.Size = new System.Drawing.Size(1026, 768);
+            this.tlpDashboard.Size = new System.Drawing.Size(1026, 769);
             this.tlpDashboard.TabIndex = 22;
             // 
             // tlpCards
@@ -502,6 +519,7 @@
             // panelCashFlow
             // 
             this.panelCashFlow.BackColor = System.Drawing.Color.White;
+            this.panelCashFlow.Controls.Add(this.chartCashFlow);
             this.panelCashFlow.Controls.Add(this.panel5);
             this.panelCashFlow.Controls.Add(this.label1);
             this.panelCashFlow.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -570,7 +588,7 @@
             this.tlpRecentTransactions.ColumnCount = 1;
             this.tlpRecentTransactions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpRecentTransactions.Controls.Add(this.pnlRecentHeader, 0, 0);
-            this.tlpRecentTransactions.Controls.Add(this.dgvRecentTransactions, 0, 1);
+            this.tlpRecentTransactions.Controls.Add(this.panelDgv, 0, 1);
             this.tlpRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpRecentTransactions.Location = new System.Drawing.Point(3, 521);
             this.tlpRecentTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -578,7 +596,7 @@
             this.tlpRecentTransactions.RowCount = 2;
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 65F));
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 245);
+            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 246);
             this.tlpRecentTransactions.TabIndex = 3;
             // 
             // pnlRecentHeader
@@ -614,26 +632,6 @@
             this.label3.TabIndex = 0;
             this.label3.Text = "A quick look at what\'s moved lately";
             // 
-            // dgvRecentTransactions
-            // 
-            this.dgvRecentTransactions.AllowUserToAddRows = false;
-            this.dgvRecentTransactions.AllowUserToDeleteRows = false;
-            this.dgvRecentTransactions.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvRecentTransactions.BackgroundColor = System.Drawing.Color.White;
-            this.dgvRecentTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvRecentTransactions.Location = new System.Drawing.Point(3, 67);
-            this.dgvRecentTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.dgvRecentTransactions.MultiSelect = false;
-            this.dgvRecentTransactions.Name = "dgvRecentTransactions";
-            this.dgvRecentTransactions.ReadOnly = true;
-            this.dgvRecentTransactions.RowHeadersVisible = false;
-            this.dgvRecentTransactions.RowHeadersWidth = 51;
-            this.dgvRecentTransactions.RowTemplate.Height = 24;
-            this.dgvRecentTransactions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 176);
-            this.dgvRecentTransactions.TabIndex = 1;
-            // 
             // panelSidebar
             // 
             this.panelSidebar.Controls.Add(this.pictureBox1);
@@ -663,6 +661,131 @@
             this.pictureBox1.TabIndex = 12;
             this.pictureBox1.TabStop = false;
             this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            // 
+            // dgvRecentTransactions
+            // 
+            this.dgvRecentTransactions.AllowUserToAddRows = false;
+            this.dgvRecentTransactions.AllowUserToDeleteRows = false;
+            this.dgvRecentTransactions.AllowUserToResizeRows = false;
+            this.dgvRecentTransactions.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvRecentTransactions.BackgroundColor = System.Drawing.Color.White;
+            this.dgvRecentTransactions.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(185)))), ((int)(((byte)(46)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentTransactions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvRecentTransactions.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvRecentTransactions.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Date,
+            this.Type,
+            this.Category,
+            this.Description,
+            this.Amount});
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            dataGridViewCellStyle5.NullValue = null;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(235)))), ((int)(((byte)(224)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(59)))), ((int)(((byte)(50)))));
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecentTransactions.DefaultCellStyle = dataGridViewCellStyle5;
+            this.dgvRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvRecentTransactions.EnableHeadersVisualStyles = false;
+            this.dgvRecentTransactions.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(235)))), ((int)(((byte)(231)))));
+            this.dgvRecentTransactions.Location = new System.Drawing.Point(0, 0);
+            this.dgvRecentTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvRecentTransactions.MultiSelect = false;
+            this.dgvRecentTransactions.Name = "dgvRecentTransactions";
+            this.dgvRecentTransactions.ReadOnly = true;
+            this.dgvRecentTransactions.RowHeadersVisible = false;
+            this.dgvRecentTransactions.RowHeadersWidth = 51;
+            this.dgvRecentTransactions.RowTemplate.Height = 40;
+            this.dgvRecentTransactions.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvRecentTransactions.Size = new System.Drawing.Size(1014, 175);
+            this.dgvRecentTransactions.TabIndex = 23;
+            // 
+            // Date
+            // 
+            this.Date.DataPropertyName = "TransactionDate";
+            dataGridViewCellStyle2.Format = "d";
+            dataGridViewCellStyle2.NullValue = null;
+            this.Date.DefaultCellStyle = dataGridViewCellStyle2;
+            this.Date.HeaderText = "Date";
+            this.Date.MinimumWidth = 6;
+            this.Date.Name = "Date";
+            this.Date.ReadOnly = true;
+            this.Date.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            // 
+            // Type
+            // 
+            this.Type.DataPropertyName = "Type";
+            dataGridViewCellStyle3.Format = "₱#,##0.00";
+            dataGridViewCellStyle3.NullValue = null;
+            this.Type.DefaultCellStyle = dataGridViewCellStyle3;
+            this.Type.HeaderText = "Type";
+            this.Type.MinimumWidth = 6;
+            this.Type.Name = "Type";
+            this.Type.ReadOnly = true;
+            // 
+            // Category
+            // 
+            this.Category.DataPropertyName = "Category";
+            this.Category.HeaderText = "Category";
+            this.Category.MinimumWidth = 6;
+            this.Category.Name = "Category";
+            this.Category.ReadOnly = true;
+            this.Category.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            // 
+            // Description
+            // 
+            this.Description.DataPropertyName = "Description";
+            this.Description.HeaderText = "Description";
+            this.Description.MinimumWidth = 6;
+            this.Description.Name = "Description";
+            this.Description.ReadOnly = true;
+            this.Description.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            // 
+            // Amount
+            // 
+            this.Amount.DataPropertyName = "Amount";
+            dataGridViewCellStyle4.Format = "₱#,##0.00";
+            dataGridViewCellStyle4.NullValue = null;
+            this.Amount.DefaultCellStyle = dataGridViewCellStyle4;
+            this.Amount.HeaderText = "Amount";
+            this.Amount.MinimumWidth = 6;
+            this.Amount.Name = "Amount";
+            this.Amount.ReadOnly = true;
+            this.Amount.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            // 
+            // panelDgv
+            // 
+            this.panelDgv.Controls.Add(this.dgvRecentTransactions);
+            this.panelDgv.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelDgv.Location = new System.Drawing.Point(3, 68);
+            this.panelDgv.Name = "panelDgv";
+            this.panelDgv.Size = new System.Drawing.Size(1014, 175);
+            this.panelDgv.TabIndex = 1;
+            // 
+            // chartCashFlow
+            // 
+            chartArea1.Name = "ChartArea1";
+            this.chartCashFlow.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chartCashFlow.Legends.Add(legend1);
+            this.chartCashFlow.Location = new System.Drawing.Point(8, 73);
+            this.chartCashFlow.Name = "chartCashFlow";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            this.chartCashFlow.Series.Add(series1);
+            this.chartCashFlow.Size = new System.Drawing.Size(636, 134);
+            this.chartCashFlow.TabIndex = 2;
+            this.chartCashFlow.Text = "chart1";
             // 
             // Dashboard
             // 
@@ -700,9 +823,11 @@
             this.tlpRecentTransactions.ResumeLayout(false);
             this.pnlRecentHeader.ResumeLayout(false);
             this.pnlRecentHeader.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).EndInit();
             this.panelSidebar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecentTransactions)).EndInit();
+            this.panelDgv.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.chartCashFlow)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -739,7 +864,6 @@
         private System.Windows.Forms.Panel pnlRecentHeader;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.DataGridView dgvRecentTransactions;
         private System.Windows.Forms.Button btnAddBudget;
         private System.Windows.Forms.Button btnSavings;
         private System.Windows.Forms.Button btnTransactions;
@@ -752,5 +876,13 @@
         private System.Windows.Forms.Button btnCalendar;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel panelSidebar;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.DataGridView dgvRecentTransactions;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Date;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Type;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Category;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Description;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Amount;
+        private System.Windows.Forms.Panel panelDgv;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartCashFlow;
     }
 }

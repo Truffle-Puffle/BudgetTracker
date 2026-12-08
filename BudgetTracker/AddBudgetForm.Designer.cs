@@ -195,6 +195,7 @@
             // 
             // btnBack
             // 
+            this.btnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnBack.BackColor = System.Drawing.Color.Transparent;
             this.btnBack.BorderRadius = 20;
             this.btnBack.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
@@ -299,6 +300,7 @@
             this.Name = "AddBudgetForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Budget";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.AddBudgetForm_Load);
             this.tlpDashboard.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);

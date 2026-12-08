@@ -52,6 +52,7 @@ namespace BudgetTracker
         private async void Transactions_Load(object sender, EventArgs e)
         {
             await LoadTransactions();
+
         }
 
 
@@ -264,6 +265,92 @@ namespace BudgetTracker
         private void panelHeader_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private async void btnEdit_Click(object sender, EventArgs e)
+        {
+            // Dinoudouble check kung my selected transaction sa dgv <Xandra maganda>
+            if (dgvTransactions.CurrentRow == null ||
+                dgvTransactions.CurrentRow.DataBoundItem == null)
+            {
+                MessageBox.Show("Please select a transaction to edit.");
+                return;
+            }
+
+            // Get the Transaction object from the selected row <Xandra maganda>
+            Transaction selectedTransaction =
+                dgvTransactions.CurrentRow.DataBoundItem as Transaction;
+
+            if (selectedTransaction == null)
+                return;
+
+          
+            AddTransactions editForm =
+                new AddTransactions(loggedInUser, selectedTransaction);
+
+            if (editForm.ShowDialog() == DialogResult.OK)
+            {
+                await LoadTransactions();
+            }
+        }
+
+        private async void btnDeleteTrans_Click(object sender, EventArgs e)
+        {
+            if (dgvTransactions.CurrentRow == null ||
+                dgvTransactions.CurrentRow.DataBoundItem == null)
+            {
+                MessageBox.Show("Please select a transaction to delete.");
+                return;
+            }
+
+            Transaction selectedTransaction =
+                dgvTransactions.CurrentRow.DataBoundItem as Transaction;
+
+            if (selectedTransaction == null)
+                return;
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to delete this transaction?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            try
+            {
+                DBConnection db = new DBConnection();
+
+                // Dinidelete depende kung sino User <Xandra maganda>
+                var filter = Builders<Transaction>.Filter.And(
+                    Builders<Transaction>.Filter.Eq(t => t.Id, selectedTransaction.Id),
+                    Builders<Transaction>.Filter.Eq(t => t.UserId, loggedInUser.Id)
+                );
+
+                var result = await db.Transactions.DeleteOneAsync(filter);
+
+                if (result.DeletedCount > 0)
+                {
+                    MessageBox.Show(
+                        "Transaction deleted successfully!",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    await LoadTransactions();
+                }
+                else
+                {
+                    MessageBox.Show("Transaction could not be found or was already deleted.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error deleting transaction: " + ex.Message);
+            }
         }
     }
 }
