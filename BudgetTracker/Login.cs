@@ -84,6 +84,9 @@ namespace BudgetTracker
 
                 LoggedInUser = loggedInUser;
 
+                // Make sure all default categories exist in MongoDB
+                CategoryInitializer.EnsureDefaultCategories();
+
                 Dashboard dashboard = new Dashboard(loggedInUser);
                 dashboard.FormClosed += (s, args) => this.Close();
                 dashboard.Show();
