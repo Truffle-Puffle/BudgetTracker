@@ -270,5 +270,16 @@ namespace BudgetTracker
         {
 
         }
+
+        private void btnCategoryLimit_Click(object sender, EventArgs e)
+        {
+            // Pang popup window para sa Category Limit <Xandra maganda>
+            using (CategoryLimitForm categoryForm = new CategoryLimitForm())
+            {
+                categoryForm.ShowDialog(this);
+            }
+
+
+        }
     }
 }
