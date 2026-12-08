@@ -1,4 +1,5 @@
-﻿using MongoDB.Driver;
+﻿using Guna.UI2.WinForms;
+using MongoDB.Driver;
 using System;
 using System.Drawing;
 using System.Linq;
@@ -37,11 +38,6 @@ namespace BudgetTracker
             if (!string.IsNullOrEmpty(newPresetTitle))
             {
                 insertNewBudgetPreset(newPresetTitle);
-            }
-            else
-            {
-                MessageBox.Show("Budget preset title cannot be empty.");
-                return;
             }
 
             RefreshBudgetPresets();
@@ -89,7 +85,7 @@ namespace BudgetTracker
         //      Refresh the list of budget presets from the database
         // --------------------------------------------------------------
 
-        private void RefreshBudgetPresets()
+        public void RefreshBudgetPresets()
         {
             budgetPresetFlp.Controls.Clear();
             try
@@ -118,31 +114,50 @@ namespace BudgetTracker
         //      Create a new budget preset object in the UI
         // -----------------------------------------------------
 
-        private GroupBox CreateBudgetPresetObj(string budgetName)
+        private Guna2Panel CreateBudgetPresetObj(string budgetName)
         {
             string PresetTitle = budgetName;
 
             // Create the Container
-            GroupBox budgetPreset = new GroupBox
+            Guna2Panel budgetPreset = new Guna2Panel
+            {
+                Tag = PresetTitle,
+                Size = new Size(budgetPresetFlp.ClientSize.Width - 25, 70),
+                FillColor = Color.White,
+                BorderRadius = 8,
+                BorderThickness = 1,
+                BorderColor = Color.FromArgb(220, 230, 220)
+            };
+
+            Guna2HtmlLabel presetTitle = new Guna2HtmlLabel
             {
                 Text = PresetTitle,
-                Size = new Size(budgetPresetFlp.ClientSize.Width - 25, 70),
-                Font = new Font("Segoe UI", 10, FontStyle.Bold)
+                Location = new Point(15, 24),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                ForeColor = Color.FromArgb(38, 59, 50),
+                BackColor = Color.Transparent
             };
-            
+
             // Create the Action Button inside the container
-            Button btnAction = new Button
+            Guna2Button btnAction = new Guna2Button
             {
                 Text = "Edit",
                 Size = new Size(90, 30),
+                BorderRadius = 8,
+                FillColor = Color.FromArgb(0, 64, 0),
+                ForeColor = Color.FromArgb(255, 255, 153),
                 Font = new Font("Segoe UI", 9, FontStyle.Regular)
             };
 
             // Create a Delete Button to remove this specific container
-            Button btnDelete = new Button
+            Guna2Button btnDelete = new Guna2Button
             {
                 Text = "Delete",
                 Size = new Size(75, 30),
+                BorderRadius = 8,
+                FillColor = Color.FromArgb(153, 0, 0),
+                ForeColor = Color.White,
                 Font = new Font("Segoe UI", 9, FontStyle.Regular)
             };
 
@@ -154,7 +169,8 @@ namespace BudgetTracker
             btnAction.Click += btnEdit_Click;
             btnDelete.Click += (s, args) => btnDelete_Click(s, args, budgetPreset);
 
-            // Add buttons to the container
+            // Add controls to the container
+            budgetPreset.Controls.Add(presetTitle);
             budgetPreset.Controls.Add(btnAction);
             budgetPreset.Controls.Add(btnDelete);
 
@@ -167,14 +183,14 @@ namespace BudgetTracker
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            if (sender is Button clickedButton)
+            if (sender is Guna2Button clickedButton)
             {
                 try
                 {
                     DBConnection db = new DBConnection();
                     Users loggedInUser = Login.LoggedInUser;
                     var budget = db.Budgets
-                        .Find(b => b.UserId == loggedInUser.Id && b.BudgetName == clickedButton.Parent.Text)
+                        .Find(b => b.UserId == loggedInUser.Id && b.BudgetName == clickedButton.Parent.Tag.ToString())
                         .FirstOrDefault();
                     
                     SelectedBudgetID = budget.BudgetId;
@@ -186,7 +202,8 @@ namespace BudgetTracker
                 }
 
                 EditBudgetForm editBudgetForm = new EditBudgetForm();
-                editBudgetForm.Show();
+                editBudgetForm.ShowDialog();
+                RefreshBudgetPresets();
             }
         }
 
@@ -194,8 +211,10 @@ namespace BudgetTracker
         //      Event handler for the dynamically created delete button
         // -----------------------------------------------------------------
 
-        private void btnDelete_Click(object sender, EventArgs e, GroupBox bPreset)
+        private void btnDelete_Click(object sender, EventArgs e, Guna2Panel bPreset)
         {
+            RefreshBudgetPresets();
+
             DialogResult result = MessageBox.Show(
             "Do you really want to delete this preset?",
             "Confirm Delete",
@@ -205,14 +224,14 @@ namespace BudgetTracker
 
             if (result == DialogResult.Yes)
             {
-                if (sender is Button clickedButton)
+                if (sender is Guna2Button clickedButton)
                 {
                     try
                     {
                         DBConnection db = new DBConnection();
                         Users loggedInUser = Login.LoggedInUser;
                         var budgetToDelete = db.Budgets
-                            .Find(b => b.UserId == loggedInUser.Id && b.BudgetName == clickedButton.Parent.Text)
+                            .Find(b => b.UserId == loggedInUser.Id && b.BudgetName == clickedButton.Parent.Tag.ToString())
                             .FirstOrDefault();
                         
                         db.Budgets.DeleteOne(b => b.Id == budgetToDelete.Id);
