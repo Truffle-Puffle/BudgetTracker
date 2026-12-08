@@ -267,6 +267,16 @@ namespace BudgetTracker
 
         }
 
+        private void guna2CustomGradientPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
         private async void btnEdit_Click(object sender, EventArgs e)
         {
             // Dinoudouble check kung my selected transaction sa dgv <Xandra maganda>

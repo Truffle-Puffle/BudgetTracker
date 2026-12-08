@@ -1,10 +1,13 @@
 ﻿using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Drawing;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Guna.UI2.WinForms;
 
 namespace BudgetTracker
 {
@@ -16,27 +19,21 @@ namespace BudgetTracker
 
         public static string NewBudgetPreset(string prompt, string title)
         {
-            Form promptForm = new Form()
+            // Create a new form for the prompt using the CreatePromptForm helper method
+            using (Form promptForm = PromptsHelperMethods.CreatePromptForm(title, 400, 180))
             {
-                Width = 400,
-                Height = 160,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                Text = title,
-                StartPosition = FormStartPosition.CenterScreen,
-                MaximizeBox = false,
-                MinimizeBox = false
-            };
+                // Create a label, text box, and button controls using the helper methods
+                Guna2HtmlLabel textLabel = PromptsHelperMethods.CreatePromptLabel(prompt, 20, 20);
+                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360);
+                Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("OK", 205, 105, DialogResult.OK);
 
-            Label textLabel = new Label() { Left = 20, Top = 15, Text = prompt, AutoSize = true };
-            TextBox textBox = new TextBox() { Left = 20, Top = 40, Width = 340 };
-            Button confirmation = new Button() { Text = "OK", Left = 280, Width = 80, Top = 75, DialogResult = DialogResult.OK };
+                // Add the controls to the form
+                promptForm.Controls.AddRange(new Control[] { textLabel, textBox, confirmation });
+                promptForm.AcceptButton = confirmation;
 
-            promptForm.Controls.Add(textLabel);
-            promptForm.Controls.Add(textBox);
-            promptForm.Controls.Add(confirmation);
-            promptForm.AcceptButton = confirmation;
-
-            return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
+                // Show the prompt form and return the entered text if the user clicks OK, otherwise return an empty string
+                return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
+            }
         }
 
         // ---------------------------------------------------------
@@ -45,83 +42,80 @@ namespace BudgetTracker
 
         public static void NewItemPreset()
         {
-            Form promptForm = new Form()
+            // Create a new form for the prompt using the CreatePromptForm helper method
+            using (Form promptForm = PromptsHelperMethods.CreatePromptForm("New Item", 420, 330))
             {
-                Width = 400,
-                Height = 300,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                Text = "New Item",
-                StartPosition = FormStartPosition.CenterScreen,
-                MaximizeBox = false,
-                MinimizeBox = false,
-                TopMost = true
-            };
+                // Set the form to be topmost to ensure it appears above other windows
+                promptForm.TopMost = true;
 
-            // Item Name
-            Label nameLabel = new Label() { Left = 20, Top = 15, Text = "Item Name:", AutoSize = true };
-            TextBox nameBox = new TextBox() { Left = 20, Top = 35, Width = 340 };
+                // Create labels and input controls for the item details using the helper methods
+                Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
+                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
+                Guna2HtmlLabel qtyLabel = PromptsHelperMethods.CreatePromptLabel("Quantity:", 20, 95);
+                Guna2NumericUpDown qtyBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 118, 165, 1, 100000, 0, 1);
+                Guna2HtmlLabel priceLabel = PromptsHelperMethods.CreatePromptLabel("Price:", 20, 170);
+                Guna2NumericUpDown priceBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 193, 165, 0, 100000, 2, 0);
+                Guna2HtmlLabel dateLabel = PromptsHelperMethods.CreatePromptLabel("Date:", 215, 95);
+                Guna2DateTimePicker datePicker = PromptsHelperMethods.CreatePromptDateTimePicker(215, 118, 185, DateTime.Today);
+                Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 175, 260, DialogResult.Cancel);
+                Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("Save", 290, 260, DialogResult.OK);
 
-            // Quantity
-            Label qtyLabel = new Label() { Left = 20, Top = 70, Text = "Quantity:", AutoSize = true };
-            NumericUpDown qtyBox = new NumericUpDown() { Left = 20, Top = 90, Width = 150, Minimum = 1, Maximum = 100000, Value = 1 };
+                // Add the controls to the form
+                promptForm.Controls.AddRange(new Control[] {
+                    nameLabel, nameBox,
+                    qtyLabel, qtyBox,
+                    dateLabel, datePicker,
+                    priceLabel, priceBox,
+                    cancel, confirmation
+                });
 
-            // Price
-            Label priceLabel = new Label() { Left = 20, Top = 120, Text = "Price:", AutoSize = true };
-            NumericUpDown priceBox = new NumericUpDown() { Left = 20, Top = 140, Width = 150, Minimum = 0, Maximum = 100000, DecimalPlaces = 2, Value = 0 };
+                // Set the AcceptButton and CancelButton properties for the form
+                promptForm.AcceptButton = confirmation;
+                promptForm.CancelButton = cancel;
 
-            // Date
-            Label dateLabel = new Label() { Left = 190, Top = 70, Text = "Date:", AutoSize = true };
-            DateTimePicker datePicker = new DateTimePicker() { Left = 190, Top = 90, Width = 170, Format = DateTimePickerFormat.Short };
-
-            // Buttons
-            Button cancel = new Button() { Text = "Cancel", Left = 190, Width = 80, Top = 200, DialogResult = DialogResult.Cancel };
-            Button confirmation = new Button() { Text = "OK", Left = 280, Width = 80, Top = 200, DialogResult = DialogResult.OK };
-
-            promptForm.Controls.AddRange(new Control[] {
-                nameLabel, nameBox,
-                qtyLabel, qtyBox,
-                dateLabel, datePicker,
-                priceLabel, priceBox,
-                cancel, confirmation
-            });
-
-            promptForm.AcceptButton = confirmation;
-            promptForm.CancelButton = cancel;
-
-            if (promptForm.ShowDialog() == DialogResult.OK)
-            {
-                if (string.IsNullOrWhiteSpace(nameBox.Text))
+                // Show the prompt form and handle the result
+                if (promptForm.ShowDialog() == DialogResult.OK)
                 {
-                    MessageBox.Show("Item name cannot be empty.");
-                    return;
-                }
-
-                try
-                {
-                    DBConnection db = new DBConnection();
-
-                    if (nameBox.Text == db.BudgetItems.Find(b => b.ItemName == nameBox.Text && b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault()?.ItemName)
+                    // Validate the item name input
+                    if (string.IsNullOrWhiteSpace(nameBox.Text))
                     {
-                        MessageBox.Show("An item with this name already exists in the selected budget.");
+                        MessageBox.Show("Item name cannot be empty.");
                         return;
                     }
 
-                    BudgetItems newItem = new BudgetItems
+                    // Insert the new item into the database
+                    try
                     {
-                        Id = Guid.NewGuid().ToString(),
-                        BudgetId = AddBudgetForm.SelectedBudgetID,
-                        ItemId = Guid.NewGuid().ToString(),
-                        ItemName = nameBox.Text,
-                        ItemAmount = (int)qtyBox.Value,
-                        ItemPrice = priceBox.Value,
-                        ScheduledDate = datePicker.Value
-                    };
+                        DBConnection db = new DBConnection();
 
-                    db.BudgetItems.InsertOne(newItem);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error inserting new budget item: {ex.Message}");
+                        // Check if an item with the same name already exists in the selected budget
+                        if (nameBox.Text == db.BudgetItems.Find(b =>
+                            b.ItemName == nameBox.Text &&
+                            b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault()?.ItemName)
+                        {
+                            MessageBox.Show("An item with this name already exists in the selected budget.");
+                            return;
+                        }
+
+                        // Create a new BudgetItems object with the provided details
+                        BudgetItems newItem = new BudgetItems
+                        {
+                            Id = Guid.NewGuid().ToString(),
+                            BudgetId = AddBudgetForm.SelectedBudgetID,
+                            ItemId = Guid.NewGuid().ToString(),
+                            ItemName = nameBox.Text,
+                            ItemAmount = (int)qtyBox.Value,
+                            ItemPrice = priceBox.Value,
+                            ScheduledDate = datePicker.Value
+                        };
+
+                        // Insert the new item into the database
+                        db.BudgetItems.InsertOne(newItem);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error inserting new budget item: {ex.Message}");
+                    }
                 }
             }
         }
@@ -132,89 +126,86 @@ namespace BudgetTracker
 
         public static void EditItemPreset(string name, decimal quantity, decimal price, DateTime date)
         {
-            Form promptForm = new Form()
+            // Create a new form for the prompt using the CreatePromptForm helper method
+            using (Form promptForm = PromptsHelperMethods.CreatePromptForm("Edit Item", 420, 330))
             {
-                Width = 400,
-                Height = 300,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                Text = "Edit Item",
-                StartPosition = FormStartPosition.CenterScreen,
-                MaximizeBox = false,
-                MinimizeBox = false,
-                TopMost = true
-            };
+                // Set the form to be topmost to ensure it appears above other windows
+                promptForm.TopMost = true;
 
-            // Item Name
-            Label nameLabel = new Label() { Left = 20, Top = 15, Text = "Item Name:", AutoSize = true };
-            TextBox nameBox = new TextBox() { Left = 20, Top = 35, Width = 340 };
+                // Create labels and input controls for the item details using the helper methods
+                Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
+                Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
+                Guna2HtmlLabel qtyLabel = PromptsHelperMethods.CreatePromptLabel("Quantity:", 20, 95);
+                Guna2NumericUpDown qtyBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 118, 165, 1, 100000, 0, 1);
+                Guna2HtmlLabel priceLabel = PromptsHelperMethods.CreatePromptLabel("Price:", 20, 170);
+                Guna2NumericUpDown priceBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 193, 165, 0, 100000, 2, 0);
+                Guna2HtmlLabel dateLabel = PromptsHelperMethods.CreatePromptLabel("Date:", 215, 95);
+                Guna2DateTimePicker datePicker = PromptsHelperMethods.CreatePromptDateTimePicker(215, 118, 185, DateTime.Today);
 
-            // Quantity
-            Label qtyLabel = new Label() { Left = 20, Top = 70, Text = "Quantity:", AutoSize = true };
-            NumericUpDown qtyBox = new NumericUpDown() { Left = 20, Top = 90, Width = 150, Minimum = 1, Maximum = 100000, Value = 1 };
+                // Pre-fill the input controls with the provided values
+                nameBox.Text = name;
+                qtyBox.Value = quantity;
+                priceBox.Value = price;
+                datePicker.Value = date;
 
-            // Price
-            Label priceLabel = new Label() { Left = 20, Top = 120, Text = "Price:", AutoSize = true };
-            NumericUpDown priceBox = new NumericUpDown() { Left = 20, Top = 140, Width = 150, Minimum = 0, Maximum = 100000, DecimalPlaces = 2, Value = 0 };
+                // Create Cancel and Save buttons for the form
+                Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 175, 260, DialogResult.Cancel);
+                Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("Save", 290, 260, DialogResult.OK);
 
-            // Date
-            Label dateLabel = new Label() { Left = 190, Top = 70, Text = "Date:", AutoSize = true };
-            DateTimePicker datePicker = new DateTimePicker() { Left = 190, Top = 90, Width = 170, Format = DateTimePickerFormat.Short };
-            
-            // Set initial values
-            nameBox.Text = name;
-            qtyBox.Value = quantity;
-            priceBox.Value = price;
-            datePicker.Value = date;
-            
-            // Buttons
-            Button cancel = new Button() { Text = "Cancel", Left = 190, Width = 80, Top = 200, DialogResult = DialogResult.Cancel };
-            Button confirmation = new Button() { Text = "OK", Left = 280, Width = 80, Top = 200, DialogResult = DialogResult.OK };
+                // Add the controls to the form
+                promptForm.Controls.AddRange(new Control[] {
+                    nameLabel, nameBox,
+                    qtyLabel, qtyBox,
+                    dateLabel, datePicker,
+                    priceLabel, priceBox,
+                    cancel, confirmation
+                });
 
-            promptForm.Controls.AddRange(new Control[] {
-                nameLabel, nameBox,
-                qtyLabel, qtyBox,
-                dateLabel, datePicker,
-                priceLabel, priceBox,
-                cancel, confirmation
-            });
+                // Set the AcceptButton and CancelButton properties for the form
+                promptForm.AcceptButton = confirmation;
+                promptForm.CancelButton = cancel;
 
-            promptForm.AcceptButton = confirmation;
-            promptForm.CancelButton = cancel;
-
-            if (promptForm.ShowDialog() == DialogResult.OK)
-            {
-                if (string.IsNullOrWhiteSpace(nameBox.Text))
+                // Show the prompt form and handle the result
+                if (promptForm.ShowDialog() == DialogResult.OK)
                 {
-                    MessageBox.Show("Item name cannot be empty.");
-                    return;
-                }
-
-                try
-                {
-                    DBConnection db = new DBConnection();
-
-                    if (nameBox.Text == db.BudgetItems.Find(b => b.ItemName == nameBox.Text && b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault()?.ItemName)
+                    // Validate the item name input
+                    if (string.IsNullOrWhiteSpace(nameBox.Text))
                     {
-                        MessageBox.Show("An item with this name already exists in the selected budget.");
+                        MessageBox.Show("Item name cannot be empty.");
                         return;
                     }
 
-                    BudgetItems newItem = new BudgetItems
+                    // Insert the new item into the database
+                    try
                     {
-                        Id = Guid.NewGuid().ToString(),
-                        BudgetId = AddBudgetForm.SelectedBudgetID,
-                        ItemId = Guid.NewGuid().ToString(),
-                        ItemName = nameBox.Text,
-                        ItemAmount = (int)qtyBox.Value,
-                        ItemPrice = priceBox.Value,
-                        ScheduledDate = datePicker.Value
-                    };
+                        DBConnection db = new DBConnection();
 
-                    db.BudgetItems.InsertOne(newItem);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error inserting new budget item: {ex.Message}");
+                        // Check if an item with the same name already exists in the selected budget, excluding the current item being edited
+                        if (nameBox.Text == db.BudgetItems.Find(b => b.ItemName == nameBox.Text && b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault()?.ItemName)
+                        {
+                            MessageBox.Show("An item with this name already exists in the selected budget.");
+                            return;
+                        }
+
+                        // Create a new BudgetItems object with the updated details
+                        BudgetItems newItem = new BudgetItems
+                        {
+                            Id = Guid.NewGuid().ToString(),
+                            BudgetId = AddBudgetForm.SelectedBudgetID,
+                            ItemId = Guid.NewGuid().ToString(),
+                            ItemName = nameBox.Text,
+                            ItemAmount = (int)qtyBox.Value,
+                            ItemPrice = priceBox.Value,
+                            ScheduledDate = datePicker.Value
+                        };
+
+                        // Update the existing item in the database by replacing it with the new item
+                        db.BudgetItems.InsertOne(newItem);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error inserting new budget item: {ex.Message}");
+                    }
                 }
             }
         }

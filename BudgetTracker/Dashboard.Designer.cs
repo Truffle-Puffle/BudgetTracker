@@ -232,9 +232,9 @@
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 160F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tlpDashboard.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpDashboard.Size = new System.Drawing.Size(1026, 769);
+            this.tlpDashboard.Size = new System.Drawing.Size(1026, 768);
             this.tlpDashboard.TabIndex = 22;
-            // 
+            this.tlpDashboard.Size = new System.Drawing.Size(1026, 769);
             // tlpCards
             // 
             this.tlpCards.ColumnCount = 4;
@@ -592,11 +592,11 @@
             this.tlpRecentTransactions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpRecentTransactions.Location = new System.Drawing.Point(3, 521);
             this.tlpRecentTransactions.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tlpRecentTransactions.Name = "tlpRecentTransactions";
+            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 246);
             this.tlpRecentTransactions.RowCount = 2;
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 65F));
             this.tlpRecentTransactions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 246);
+            this.tlpRecentTransactions.Size = new System.Drawing.Size(1020, 245);
             this.tlpRecentTransactions.TabIndex = 3;
             // 
             // pnlRecentHeader
@@ -630,7 +630,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(243, 20);
             this.label3.TabIndex = 0;
-            this.label3.Text = "A quick look at what\'s moved lately";
+            this.dgvRecentTransactions.TabIndex = 1;
             // 
             // panelSidebar
             // 

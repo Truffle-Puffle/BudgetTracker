@@ -47,6 +47,11 @@ namespace BudgetTracker
             RefreshBudgetPresets();
         }
 
+        private void calculateBudgetBtn_Click(object sender, EventArgs e)
+        {
+            CalculateBudgetPrompt.CalculateBudget(this);
+        }
+
         // ------------------------------------------------------
         //      Insert a new budget preset into the database
         // ------------------------------------------------------
