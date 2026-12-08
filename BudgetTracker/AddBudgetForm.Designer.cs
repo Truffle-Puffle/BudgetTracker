@@ -124,7 +124,9 @@
             this.tableLayoutPanel1.Controls.Add(this.budgetPresetFlp, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.panelButtons, 0, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 92);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(4, 114);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+>>>>>>>>> Temporary merge branch 2
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 21.48289F));
@@ -132,6 +134,22 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(761, 526);
             this.tableLayoutPanel1.TabIndex = 2;
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.calculateBudgetBtn);
+            this.panel1.Controls.Add(this.addBudgetPresetBtn);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(3, 3);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(755, 107);
+            this.panel1.TabIndex = 1;
+            // 
+=========
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1018, 651);
+            this.tableLayoutPanel1.TabIndex = 2;
+            // 
+>>>>>>>>> Temporary merge branch 2
             // calculateBudgetBtn
             // 
             this.calculateBudgetBtn.AutoSize = true;
@@ -241,6 +259,22 @@
             this.btnBack.Text = "Back";
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click_1);
             // 
+<<<<<<<<< Temporary merge branch 1
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(-106, -15);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(374, 192);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 11;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click_1);
+            // 
+=========
+>>>>>>>>> Temporary merge branch 2
             // btnTransactions
             // 
             this.btnTransactions.BackColor = System.Drawing.Color.Transparent;

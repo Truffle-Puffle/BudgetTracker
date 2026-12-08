@@ -55,18 +55,18 @@ namespace BudgetTracker
                 try
                 {
                     DBConnection db = new DBConnection();
-                    var budget = db.Budgets.Find(b => b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault();
 
-                    db.Budgets.UpdateOne(budget.BudgetName, newName);
+                    var filter = Builders<Budgets>.Filter.Eq(b => b.BudgetId, AddBudgetForm.SelectedBudgetID);
+                    var update = Builders<Budgets>.Update.Set(b => b.BudgetName, newName);
+
+                    db.Budgets.UpdateOne(filter, update);
+
                     refreshBudgetNameLabel();
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Error changing budget name: {ex.Message}");
                 }
-            }
-            else
-            {
             }
         }
 

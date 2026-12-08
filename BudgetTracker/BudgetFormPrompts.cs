@@ -26,13 +26,24 @@ namespace BudgetTracker
                 Guna2HtmlLabel textLabel = PromptsHelperMethods.CreatePromptLabel(prompt, 20, 20);
                 Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360);
                 Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("OK", 205, 105, DialogResult.OK);
+                Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 85, 105, DialogResult.Cancel);
 
                 // Add the controls to the form
-                promptForm.Controls.AddRange(new Control[] { textLabel, textBox, confirmation });
+                promptForm.Controls.AddRange(new Control[] { textLabel, textBox, confirmation, cancel});
                 promptForm.AcceptButton = confirmation;
+                promptForm.CancelButton = cancel;
+
+                confirmation.Click += (s, args) =>
+                {
+                    if (string.IsNullOrWhiteSpace(textBox.Text))
+                    {
+                        MessageBox.Show("Budget preset title cannot be empty.");
+                        return;
+                    }
+                };
 
                 // Show the prompt form and return the entered text if the user clicks OK, otherwise return an empty string
-                return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
+                return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : null;
             }
         }
 
@@ -55,6 +66,15 @@ namespace BudgetTracker
                 promptForm.Controls.AddRange(new Control[] { textLabel, textBox, confirmation, cancel });
                 promptForm.AcceptButton = confirmation;
                 promptForm.CancelButton = cancel;
+
+                confirmation.Click += (s, args) =>
+                {
+                    if (string.IsNullOrWhiteSpace(textBox.Text))
+                    {
+                        MessageBox.Show("Budget preset title cannot be empty.");
+                        return;
+                    }
+                };
 
                 // Show the prompt form and return the entered text if the user clicks OK, otherwise return an empty string
                 return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
