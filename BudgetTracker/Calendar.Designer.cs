@@ -71,9 +71,9 @@
             this.tlpCalendarMain.Controls.Add(this.tlpCalendarDays, 0, 2);
             this.tlpCalendarMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCalendarMain.Location = new System.Drawing.Point(2, 2);
-            this.tlpCalendarMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpCalendarMain.Margin = new System.Windows.Forms.Padding(2);
             this.tlpCalendarMain.Name = "tlpCalendarMain";
-            this.tlpCalendarMain.Padding = new System.Windows.Forms.Padding(11, 11, 11, 11);
+            this.tlpCalendarMain.Padding = new System.Windows.Forms.Padding(11);
             this.tlpCalendarMain.RowCount = 3;
             this.tlpCalendarMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 61F));
             this.tlpCalendarMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -94,7 +94,7 @@
             this.panelCalendarHeader.FillColor3 = System.Drawing.Color.Yellow;
             this.panelCalendarHeader.FillColor4 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
             this.panelCalendarHeader.Location = new System.Drawing.Point(13, 13);
-            this.panelCalendarHeader.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelCalendarHeader.Margin = new System.Windows.Forms.Padding(2);
             this.panelCalendarHeader.Name = "panelCalendarHeader";
             this.panelCalendarHeader.Size = new System.Drawing.Size(639, 57);
             this.panelCalendarHeader.TabIndex = 0;
@@ -114,7 +114,7 @@
             this.btnNextMonth.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNextMonth.ForeColor = System.Drawing.Color.Beige;
             this.btnNextMonth.Location = new System.Drawing.Point(562, 11);
-            this.btnNextMonth.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnNextMonth.Margin = new System.Windows.Forms.Padding(2);
             this.btnNextMonth.Name = "btnNextMonth";
             this.btnNextMonth.Size = new System.Drawing.Size(42, 32);
             this.btnNextMonth.TabIndex = 3;
@@ -148,7 +148,7 @@
             this.btnPreviousMonth.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPreviousMonth.ForeColor = System.Drawing.Color.Beige;
             this.btnPreviousMonth.Location = new System.Drawing.Point(26, 11);
-            this.btnPreviousMonth.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnPreviousMonth.Margin = new System.Windows.Forms.Padding(2);
             this.btnPreviousMonth.Name = "btnPreviousMonth";
             this.btnPreviousMonth.Size = new System.Drawing.Size(42, 32);
             this.btnPreviousMonth.TabIndex = 0;
@@ -174,7 +174,7 @@
             this.tlpWeekdays.Controls.Add(this.label6, 6, 0);
             this.tlpWeekdays.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpWeekdays.Location = new System.Drawing.Point(13, 74);
-            this.tlpWeekdays.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpWeekdays.Margin = new System.Windows.Forms.Padding(2);
             this.tlpWeekdays.Name = "tlpWeekdays";
             this.tlpWeekdays.RowCount = 1;
             this.tlpWeekdays.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -291,9 +291,9 @@
             this.tlpCalendarDays.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14.28571F));
             this.tlpCalendarDays.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCalendarDays.Location = new System.Drawing.Point(13, 106);
-            this.tlpCalendarDays.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpCalendarDays.Margin = new System.Windows.Forms.Padding(2);
             this.tlpCalendarDays.Name = "tlpCalendarDays";
-            this.tlpCalendarDays.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpCalendarDays.Padding = new System.Windows.Forms.Padding(2);
             this.tlpCalendarDays.RowCount = 6;
             this.tlpCalendarDays.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.tlpCalendarDays.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
@@ -318,7 +318,7 @@
             this.panelSelectedDate.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.panelSelectedDate.FillColor4 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.panelSelectedDate.Location = new System.Drawing.Point(671, 2);
-            this.panelSelectedDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelSelectedDate.Margin = new System.Windows.Forms.Padding(2);
             this.panelSelectedDate.Name = "panelSelectedDate";
             this.panelSelectedDate.Size = new System.Drawing.Size(221, 481);
             this.panelSelectedDate.TabIndex = 0;
@@ -370,7 +370,7 @@
             this.tlpMain.Controls.Add(this.tlpCalendarBody, 0, 1);
             this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpMain.Location = new System.Drawing.Point(0, 0);
-            this.tlpMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpMain.Margin = new System.Windows.Forms.Padding(2);
             this.tlpMain.Name = "tlpMain";
             this.tlpMain.RowCount = 2;
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 61F));
@@ -387,7 +387,7 @@
             this.panelSidebar.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
             this.panelSidebar.FillColor4 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
             this.panelSidebar.Location = new System.Drawing.Point(2, 2);
-            this.panelSidebar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelSidebar.Margin = new System.Windows.Forms.Padding(2);
             this.panelSidebar.Name = "panelSidebar";
             this.panelSidebar.Size = new System.Drawing.Size(894, 57);
             this.panelSidebar.TabIndex = 1;
@@ -418,7 +418,7 @@
             this.tlpCalendarBody.Controls.Add(this.tlpCalendarMain, 0, 0);
             this.tlpCalendarBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpCalendarBody.Location = new System.Drawing.Point(2, 63);
-            this.tlpCalendarBody.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tlpCalendarBody.Margin = new System.Windows.Forms.Padding(2);
             this.tlpCalendarBody.Name = "tlpCalendarBody";
             this.tlpCalendarBody.RowCount = 1;
             this.tlpCalendarBody.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -432,7 +432,7 @@
             this.ClientSize = new System.Drawing.Size(898, 550);
             this.Controls.Add(this.tlpMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Calendar";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Calendar";

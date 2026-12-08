@@ -143,6 +143,16 @@ namespace BudgetTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap pennywise_logo_transparent_mixedcase {
+            get {
+                object obj = ResourceManager.GetObject("pennywise_logo_transparent_mixedcase", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Revised_Login_UI {
             get {
                 object obj = ResourceManager.GetObject("Revised Login UI", resourceCulture);
