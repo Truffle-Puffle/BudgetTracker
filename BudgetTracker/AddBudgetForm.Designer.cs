@@ -133,16 +133,6 @@
             this.tableLayoutPanel1.Size = new System.Drawing.Size(761, 526);
             this.tableLayoutPanel1.TabIndex = 2;
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.calculateBudgetBtn);
-            this.panel1.Controls.Add(this.addBudgetPresetBtn);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(3, 3);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(755, 107);
-            this.panel1.TabIndex = 1;
-            // 
             // calculateBudgetBtn
             // 
             this.calculateBudgetBtn.AutoSize = true;
