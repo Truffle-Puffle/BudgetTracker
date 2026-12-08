@@ -124,90 +124,110 @@ namespace BudgetTracker
         //      Prompt user for an item editor page
         // ---------------------------------------------
 
-        public static void EditItemPreset(string name, decimal quantity, decimal price, DateTime date)
+
+        // ---------------------------------------------
+        //      Prompt user to edit an existing budget item
+        // ---------------------------------------------
+
+        public static void EditItemPreset(
+            string itemId,
+            string name,
+            decimal quantity,
+            decimal price,
+            DateTime date)
         {
-            // Create a new form for the prompt using the CreatePromptForm helper method
             using (Form promptForm = PromptsHelperMethods.CreatePromptForm("Edit Item", 420, 330))
             {
-                // Set the form to be topmost to ensure it appears above other windows
                 promptForm.TopMost = true;
 
-                // Create labels and input controls for the item details using the helper methods
+                // Create the input controls
                 Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
                 Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
+
                 Guna2HtmlLabel qtyLabel = PromptsHelperMethods.CreatePromptLabel("Quantity:", 20, 95);
                 Guna2NumericUpDown qtyBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 118, 165, 1, 100000, 0, 1);
+
                 Guna2HtmlLabel priceLabel = PromptsHelperMethods.CreatePromptLabel("Price:", 20, 170);
                 Guna2NumericUpDown priceBox = PromptsHelperMethods.CreatePromptNumericUpDown(20, 193, 165, 0, 100000, 2, 0);
+
                 Guna2HtmlLabel dateLabel = PromptsHelperMethods.CreatePromptLabel("Date:", 215, 95);
                 Guna2DateTimePicker datePicker = PromptsHelperMethods.CreatePromptDateTimePicker(215, 118, 185, DateTime.Today);
 
-                // Pre-fill the input controls with the provided values
+                // Fill the controls with the existing item's information
                 nameBox.Text = name;
                 qtyBox.Value = quantity;
                 priceBox.Value = price;
                 datePicker.Value = date;
 
-                // Create Cancel and Save buttons for the form
                 Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 175, 260, DialogResult.Cancel);
                 Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("Save", 290, 260, DialogResult.OK);
 
-                // Add the controls to the form
-                promptForm.Controls.AddRange(new Control[] {
-                    nameLabel, nameBox,
-                    qtyLabel, qtyBox,
-                    dateLabel, datePicker,
-                    priceLabel, priceBox,
-                    cancel, confirmation
+                promptForm.Controls.AddRange(new Control[]
+                {
+            nameLabel, nameBox,
+            qtyLabel, qtyBox,
+            dateLabel, datePicker,
+            priceLabel, priceBox,
+            cancel, confirmation
                 });
 
-                // Set the AcceptButton and CancelButton properties for the form
                 promptForm.AcceptButton = confirmation;
                 promptForm.CancelButton = cancel;
 
-                // Show the prompt form and handle the result
                 if (promptForm.ShowDialog() == DialogResult.OK)
                 {
-                    // Validate the item name input
+                    // Make sure the item name is not empty
                     if (string.IsNullOrWhiteSpace(nameBox.Text))
                     {
                         MessageBox.Show("Item name cannot be empty.");
                         return;
                     }
 
-                    // Insert the new item into the database
                     try
                     {
                         DBConnection db = new DBConnection();
 
-                        // Check if an item with the same name already exists in the selected budget, excluding the current item being edited
-                        if (nameBox.Text == db.BudgetItems.Find(b => b.ItemName == nameBox.Text && b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault()?.ItemName)
+                        // Check whether another item in this budget already uses this name.
+                        // The current item is excluded from the duplicate check.
+                        bool duplicateExists = db.BudgetItems.Find(b =>
+                            b.ItemName == nameBox.Text.Trim() &&
+                            b.BudgetId == AddBudgetForm.SelectedBudgetID &&
+                            b.Id != itemId
+                        ).Any();
+
+                        if (duplicateExists)
                         {
                             MessageBox.Show("An item with this name already exists in the selected budget.");
                             return;
                         }
 
-                        // Create a new BudgetItems object with the updated details
-                        BudgetItems newItem = new BudgetItems
-                        {
-                            Id = Guid.NewGuid().ToString(),
-                            BudgetId = AddBudgetForm.SelectedBudgetID,
-                            ItemId = Guid.NewGuid().ToString(),
-                            ItemName = nameBox.Text,
-                            ItemAmount = (int)qtyBox.Value,
-                            ItemPrice = priceBox.Value,
-                            ScheduledDate = datePicker.Value
-                        };
+                        // Update the existing document instead of inserting a new one.
+                        var update = Builders<BudgetItems>.Update
+                            .Set(b => b.ItemName, nameBox.Text.Trim())
+                            .Set(b => b.ItemAmount, (int)qtyBox.Value)
+                            .Set(b => b.ItemPrice, priceBox.Value)
+                            .Set(b => b.ScheduledDate, datePicker.Value);
 
-                        // Update the existing item in the database by replacing it with the new item
-                        db.BudgetItems.InsertOne(newItem);
+                        var result = db.BudgetItems.UpdateOne(
+                            b => b.Id == itemId &&
+                                 b.BudgetId == AddBudgetForm.SelectedBudgetID,
+                            update
+                        );
+
+                        if (result.MatchedCount == 0)
+                        {
+                            MessageBox.Show("The budget item could not be found.");
+                        }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Error inserting new budget item: {ex.Message}");
+                        MessageBox.Show($"Error updating budget item: {ex.Message}");
                     }
                 }
             }
         }
+
     }
 }
+    
+

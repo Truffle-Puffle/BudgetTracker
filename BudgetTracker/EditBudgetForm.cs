@@ -50,11 +50,12 @@ namespace BudgetTracker
                     totalBudget += item.ItemAmount * item.ItemPrice;
 
                     GroupBox itemGroupBox = CreateBudgetItemObj(
-                        item.ItemName,
-                        item.ItemAmount,
-                        item.ItemPrice,
-                        item.ScheduledDate
-                    );
+                    item.Id,             
+                    item.ItemName,
+                    item.ItemAmount,
+                    item.ItemPrice,
+                    item.ScheduledDate
+);
 
                     budgetItemsFlp.Controls.Add(itemGroupBox);
                 }
@@ -70,11 +71,18 @@ namespace BudgetTracker
         // ---------------------------------------------
         //      Create a GroupBox for a budget item
         // ---------------------------------------------
-        private GroupBox CreateBudgetItemObj(string item, decimal quantity, decimal price, DateTime date)
+        private GroupBox CreateBudgetItemObj(
+        string itemId,
+        string item,
+        decimal quantity,
+        decimal price,
+        DateTime date)
+
         {
             GroupBox newItem = new GroupBox
             {
                 Text = item,
+                Tag = itemId,   
                 Size = new Size(budgetItemsFlp.ClientSize.Width - 25, 100),
                 Font = new Font("Segoe UI", 10, FontStyle.Bold)
             };
@@ -140,16 +148,40 @@ namespace BudgetTracker
             try
             {
                 DBConnection db = new DBConnection();
-                Users loggedInUser = Login.LoggedInUser;
 
                 if (sender is Button clickedButton)
                 {
+                    // Get the GroupBox containing the clicked Edit button
                     GroupBox parentGroupBox = clickedButton.Parent as GroupBox;
 
-                    string itemName = parentGroupBox.Text;
-                    var budgetItem = db.BudgetItems.Find(b => b.ItemName == itemName && b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault();
+                    if (parentGroupBox == null)
+                        return;
 
-                    BudgetFormPrompts.EditItemPreset(budgetItem.ItemName, budgetItem.ItemAmount, budgetItem.ItemPrice, budgetItem.ScheduledDate);
+                    // Retrieve the item's unique ID from the GroupBox
+                    string itemId = parentGroupBox.Tag.ToString();
+
+                    // Find the exact item using its ID and selected budget
+                    var budgetItem = db.BudgetItems.Find(b =>
+                        b.Id == itemId &&
+                        b.BudgetId == AddBudgetForm.SelectedBudgetID
+                    ).FirstOrDefault();
+
+                    if (budgetItem == null)
+                    {
+                        MessageBox.Show("Budget item not found.");
+                        return;
+                    }
+
+                    // Open the edit prompt and pass the item's ID
+                    BudgetFormPrompts.EditItemPreset(
+                        budgetItem.Id,
+                        budgetItem.ItemName,
+                        budgetItem.ItemAmount,
+                        budgetItem.ItemPrice,
+                        budgetItem.ScheduledDate
+                    );
+
+                    // Refresh the list after editing
                     refreshBudgetItemsFlp();
                 }
             }
@@ -162,33 +194,48 @@ namespace BudgetTracker
         private void deleteBtn_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
-            "Do you really want to delete this budget preset?",
-            "Confirm Delete",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
+                "Do you really want to delete this budget item?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
             );
-            if (result == DialogResult.Yes)
+
+            if (result != DialogResult.Yes)
+                return;
+
+            if (sender is Button clickedButton)
             {
-                if (sender is Button clickedButton)
+                GroupBox parentGroupBox = clickedButton.Parent as GroupBox;
+
+                if (parentGroupBox == null)
+                    return;
+
+                try
                 {
-                    try
-                    {
-                        DBConnection db = new DBConnection();
-                        Users loggedInUser = Login.LoggedInUser;
+                    DBConnection db = new DBConnection();
 
-                        db.BudgetItems.DeleteMany(
-                            b => b.ItemName == clickedButton.Parent.Text &&
-                            b.BudgetId == AddBudgetForm.SelectedBudgetID
-                        );
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error deleting budget preset: {ex.Message}");
-                        return;
-                    }
+                    // Retrieve the unique ID stored in the GroupBox
+                    string itemId = parentGroupBox.Tag.ToString();
 
-                    budgetItemsFlp.Controls.Remove(clickedButton.Parent);
-                    clickedButton.Parent.Dispose();
+                    // Delete only the selected item
+                    var deleteResult = db.BudgetItems.DeleteOne(b =>
+                        b.Id == itemId &&
+                        b.BudgetId == AddBudgetForm.SelectedBudgetID
+                    );
+
+                    if (deleteResult.DeletedCount > 0)
+                    {
+                        refreshBudgetItemsFlp();
+                        MessageBox.Show("Budget item deleted successfully.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Budget item could not be found.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error deleting budget item: {ex.Message}");
                 }
             }
         }

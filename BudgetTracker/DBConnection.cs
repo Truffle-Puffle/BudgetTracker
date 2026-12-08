@@ -19,7 +19,7 @@ namespace BudgetTracker
         // Constructor for the DBConnection class that initializes the MongoDB client, database, and collections
         public DBConnection()
         {
-            string connectionString = "mongodb+srv://heilyjoy_123:Heilyjoy_123@cluster0.osmf8bs.mongodb.net/";
+            string connectionString = "mongodb+srv://heilyjoy_123:Cutesiheilyjoy_12345@cluster0.osmf8bs.mongodb.net/";
 
             client = new MongoClient(connectionString);
             database = client.GetDatabase("BudgetTrackerDB");
