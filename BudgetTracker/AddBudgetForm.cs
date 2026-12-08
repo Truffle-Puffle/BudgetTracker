@@ -39,11 +39,6 @@ namespace BudgetTracker
             {
                 insertNewBudgetPreset(newPresetTitle);
             }
-            else
-            {
-                MessageBox.Show("Budget preset title cannot be empty.");
-                return;
-            }
 
             RefreshBudgetPresets();
         }
@@ -90,7 +85,7 @@ namespace BudgetTracker
         //      Refresh the list of budget presets from the database
         // --------------------------------------------------------------
 
-        private void RefreshBudgetPresets()
+        public void RefreshBudgetPresets()
         {
             budgetPresetFlp.Controls.Clear();
             try
@@ -207,7 +202,8 @@ namespace BudgetTracker
                 }
 
                 EditBudgetForm editBudgetForm = new EditBudgetForm();
-                editBudgetForm.Show();
+                editBudgetForm.ShowDialog();
+                RefreshBudgetPresets();
             }
         }
 
@@ -217,6 +213,8 @@ namespace BudgetTracker
 
         private void btnDelete_Click(object sender, EventArgs e, Guna2Panel bPreset)
         {
+            RefreshBudgetPresets();
+
             DialogResult result = MessageBox.Show(
             "Do you really want to delete this preset?",
             "Confirm Delete",
