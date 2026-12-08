@@ -30,21 +30,21 @@
         {
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.addButton = new System.Windows.Forms.Button();
+            this.guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.changeNameBtn = new System.Windows.Forms.Button();
+            this.addButton = new System.Windows.Forms.Button();
             this.presetName = new System.Windows.Forms.Label();
             this.budgetItemsFlp = new System.Windows.Forms.FlowLayoutPanel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.saveChangesBtn = new System.Windows.Forms.Button();
             this.label = new System.Windows.Forms.Label();
             this.budgetPresetTotal = new System.Windows.Forms.Label();
-            this.guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            this.guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.guna2CustomGradientPanel2.SuspendLayout();
             this.panel2.SuspendLayout();
             this.guna2CustomGradientPanel1.SuspendLayout();
-            this.guna2CustomGradientPanel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -74,6 +74,34 @@
             this.panel1.Size = new System.Drawing.Size(778, 122);
             this.panel1.TabIndex = 0;
             // 
+            // guna2CustomGradientPanel2
+            // 
+            this.guna2CustomGradientPanel2.Controls.Add(this.changeNameBtn);
+            this.guna2CustomGradientPanel2.Controls.Add(this.addButton);
+            this.guna2CustomGradientPanel2.Controls.Add(this.presetName);
+            this.guna2CustomGradientPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2CustomGradientPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel2.FillColor4 = System.Drawing.Color.Olive;
+            this.guna2CustomGradientPanel2.Location = new System.Drawing.Point(0, 0);
+            this.guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
+            this.guna2CustomGradientPanel2.Size = new System.Drawing.Size(778, 122);
+            this.guna2CustomGradientPanel2.TabIndex = 3;
+            // 
+            // changeNameBtn
+            // 
+            this.changeNameBtn.AutoSize = true;
+            this.changeNameBtn.BackColor = System.Drawing.Color.Gold;
+            this.changeNameBtn.ForeColor = System.Drawing.Color.Black;
+            this.changeNameBtn.Location = new System.Drawing.Point(17, 31);
+            this.changeNameBtn.Name = "changeNameBtn";
+            this.changeNameBtn.Size = new System.Drawing.Size(98, 23);
+            this.changeNameBtn.TabIndex = 1;
+            this.changeNameBtn.Text = "Change Name";
+            this.changeNameBtn.UseVisualStyleBackColor = false;
+            this.changeNameBtn.Click += new System.EventHandler(this.changeNameBtn_Click);
+            // 
             // addButton
             // 
             this.addButton.AutoSize = true;
@@ -88,18 +116,6 @@
             this.addButton.UseVisualStyleBackColor = false;
             this.addButton.Click += new System.EventHandler(this.addBtn_Click);
             // 
-            // changeNameBtn
-            // 
-            this.changeNameBtn.AutoSize = true;
-            this.changeNameBtn.BackColor = System.Drawing.Color.Gold;
-            this.changeNameBtn.ForeColor = System.Drawing.Color.Black;
-            this.changeNameBtn.Location = new System.Drawing.Point(17, 31);
-            this.changeNameBtn.Name = "changeNameBtn";
-            this.changeNameBtn.Size = new System.Drawing.Size(98, 23);
-            this.changeNameBtn.TabIndex = 1;
-            this.changeNameBtn.Text = "Change Name";
-            this.changeNameBtn.UseVisualStyleBackColor = false;
-            // 
             // presetName
             // 
             this.presetName.AutoSize = true;
@@ -110,7 +126,6 @@
             this.presetName.Size = new System.Drawing.Size(68, 13);
             this.presetName.TabIndex = 0;
             this.presetName.Text = "Preset Name";
-            this.presetName.Click += new System.EventHandler(this.presetName_Click);
             // 
             // budgetItemsFlp
             // 
@@ -132,6 +147,21 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(778, 39);
             this.panel2.TabIndex = 2;
+            // 
+            // guna2CustomGradientPanel1
+            // 
+            this.guna2CustomGradientPanel1.Controls.Add(this.saveChangesBtn);
+            this.guna2CustomGradientPanel1.Controls.Add(this.label);
+            this.guna2CustomGradientPanel1.Controls.Add(this.budgetPresetTotal);
+            this.guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.Olive;
+            this.guna2CustomGradientPanel1.Location = new System.Drawing.Point(0, 0);
+            this.guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
+            this.guna2CustomGradientPanel1.Size = new System.Drawing.Size(778, 39);
+            this.guna2CustomGradientPanel1.TabIndex = 6;
             // 
             // saveChangesBtn
             // 
@@ -168,36 +198,6 @@
             this.budgetPresetTotal.TabIndex = 3;
             this.budgetPresetTotal.Text = "0.00";
             // 
-            // guna2CustomGradientPanel1
-            // 
-            this.guna2CustomGradientPanel1.Controls.Add(this.saveChangesBtn);
-            this.guna2CustomGradientPanel1.Controls.Add(this.label);
-            this.guna2CustomGradientPanel1.Controls.Add(this.budgetPresetTotal);
-            this.guna2CustomGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2CustomGradientPanel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel1.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel1.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.Olive;
-            this.guna2CustomGradientPanel1.Location = new System.Drawing.Point(0, 0);
-            this.guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
-            this.guna2CustomGradientPanel1.Size = new System.Drawing.Size(778, 39);
-            this.guna2CustomGradientPanel1.TabIndex = 6;
-            // 
-            // guna2CustomGradientPanel2
-            // 
-            this.guna2CustomGradientPanel2.Controls.Add(this.changeNameBtn);
-            this.guna2CustomGradientPanel2.Controls.Add(this.addButton);
-            this.guna2CustomGradientPanel2.Controls.Add(this.presetName);
-            this.guna2CustomGradientPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.guna2CustomGradientPanel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel2.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel2.FillColor3 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.guna2CustomGradientPanel2.FillColor4 = System.Drawing.Color.Olive;
-            this.guna2CustomGradientPanel2.Location = new System.Drawing.Point(0, 0);
-            this.guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
-            this.guna2CustomGradientPanel2.Size = new System.Drawing.Size(778, 122);
-            this.guna2CustomGradientPanel2.TabIndex = 3;
-            // 
             // EditBudgetForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -206,19 +206,21 @@
             this.ControlBox = false;
             this.Controls.Add(this.tableLayoutPanel1);
             this.MaximizeBox = false;
+            this.MaximumSize = new System.Drawing.Size(800, 600);
             this.MinimizeBox = false;
             this.Name = "EditBudgetForm";
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Edit Budget Preset";
             this.Load += new System.EventHandler(this.EditBudgetForm_Load);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.guna2CustomGradientPanel2.ResumeLayout(false);
+            this.guna2CustomGradientPanel2.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.guna2CustomGradientPanel1.ResumeLayout(false);
             this.guna2CustomGradientPanel1.PerformLayout();
-            this.guna2CustomGradientPanel2.ResumeLayout(false);
-            this.guna2CustomGradientPanel2.PerformLayout();
             this.ResumeLayout(false);
 
         }

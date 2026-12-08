@@ -1,4 +1,5 @@
-﻿using MongoDB.Driver;
+﻿using Guna.UI2.WinForms;
+using MongoDB.Driver;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -14,6 +15,7 @@ namespace BudgetTracker
         }
         private void EditBudgetForm_Load(object sender, EventArgs e)
         {
+            refreshBudgetNameLabel();
             refreshBudgetItemsFlp();
         }
 
@@ -22,14 +24,60 @@ namespace BudgetTracker
             this.Close();
         }
 
+        // -------------------------------------------------
+        //      Method to refresh the budget name label
+        // -------------------------------------------------
+
+        private void refreshBudgetNameLabel()
+        {
+            try
+            {
+                DBConnection db = new DBConnection();
+                var budget = db.Budgets.Find(b => b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault();
+                presetName.Text = budget.BudgetName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading budget: {ex.Message}");
+            }
+        }
+
+        // -------------------------------------------------------
+        //      Change budget name button click event handler
+        // -------------------------------------------------------
+
+        private void changeNameBtn_Click(object sender, EventArgs e)
+        {
+            string newName = BudgetFormPrompts.ChangeBudgetName();
+
+            if (!string.IsNullOrWhiteSpace(newName))
+            {
+                try
+                {
+                    DBConnection db = new DBConnection();
+                    var budget = db.Budgets.Find(b => b.BudgetId == AddBudgetForm.SelectedBudgetID).FirstOrDefault();
+
+                    db.Budgets.UpdateOne(budget.BudgetName, newName);
+                    refreshBudgetNameLabel();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error changing budget name: {ex.Message}");
+                }
+            }
+            else
+            {
+            }
+        }
+
         // ------------------------------------------------------
-        //      Add Budget Preset button click event handler
+        //      Add Budget Item button click event handler
         // ------------------------------------------------------
 
         private void addBtn_Click(object sender, EventArgs e)
         {
             // Prompt user for a title for the new budget preset
-            BudgetFormPrompts.NewItemPreset();
+            BudgetFormPrompts.NewItemPreset(this);
             refreshBudgetItemsFlp();
         }
 
@@ -49,7 +97,7 @@ namespace BudgetTracker
                 {
                     totalBudget += item.ItemAmount * item.ItemPrice;
 
-                    GroupBox itemGroupBox = CreateBudgetItemObj(
+                    Guna2Panel itemGroupBox = CreateBudgetItemObj(
                     item.Id,             
                     item.ItemName,
                     item.ItemAmount,
@@ -71,60 +119,79 @@ namespace BudgetTracker
         // ---------------------------------------------
         //      Create a GroupBox for a budget item
         // ---------------------------------------------
-        private GroupBox CreateBudgetItemObj(
-        string itemId,
-        string item,
-        decimal quantity,
-        decimal price,
-        DateTime date)
+        private Guna2Panel CreateBudgetItemObj(
+            string itemId,
+            string item,
+            decimal quantity,
+            decimal price,
+            DateTime date
+        )
 
         {
-            GroupBox newItem = new GroupBox
+            Guna2Panel newItem = new Guna2Panel
             {
-                Text = item,
-                Tag = itemId,   
+                Tag = itemId,
                 Size = new Size(budgetItemsFlp.ClientSize.Width - 25, 100),
-                Font = new Font("Segoe UI", 10, FontStyle.Bold)
+                FillColor = Color.White,
+                BorderRadius = 8,
+                BorderThickness = 1,
+                BorderColor = Color.FromArgb(220, 230, 220)
             };
 
-            Label itemQty = new Label
+            Guna2HtmlLabel itemTitle = new Guna2HtmlLabel
+            {
+                Text = item,
+                Location = new Point(20, 20),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                ForeColor = Color.FromArgb(38, 59, 50),
+                BackColor = Color.Transparent
+            };
+
+            Guna2HtmlLabel itemQty = new Guna2HtmlLabel
             {
                 Text = $"Quantity: {quantity}",
                 Location = new Point(20, 45),
                 AutoSize = true
             };
 
-            Label itemPrice = new Label
+            Guna2HtmlLabel itemPrice = new Guna2HtmlLabel
             {
                 Text = $"Price: {price:C}",
                 Location = new Point(20, 65),
                 AutoSize = true
             };
 
-            Label total = new Label
+            Guna2HtmlLabel total = new Guna2HtmlLabel
             {
                 Text = $"Total: {(quantity * price):C}",
                 Location = new Point(145, 65),
                 AutoSize = true
             };
 
-            Label schedule = new Label
+            Guna2HtmlLabel schedule = new Guna2HtmlLabel
             {
                 Text = $"Scheduled Date: {date}",
-                Location = new Point(20, 25),
+                Location = new Point(145, 25),
                 AutoSize = true
             };
 
-            Button Edit = new Button
+            Guna2Button Edit = new Guna2Button
             {
                 Text = "Edit",
-                AutoSize = true
+                Size = new Size(70, 30),
+                BorderRadius = 8,
+                FillColor = Color.FromArgb(0, 64, 0),
+                ForeColor = Color.FromArgb(255, 255, 153)
             };
 
-            Button Delete = new Button
+            Guna2Button Delete = new Guna2Button
             {
                 Text = "Delete",
-                AutoSize = true
+                Size = new Size(70, 30),
+                BorderRadius = 8,
+                FillColor = Color.FromArgb(153, 0, 0),
+                ForeColor = Color.White
             };
 
             Edit.Location = new Point(newItem.ClientSize.Width - Edit.Width - 20, 20);
@@ -133,6 +200,7 @@ namespace BudgetTracker
             Edit.Click += editBtn_Click;
             Delete.Click += deleteBtn_Click;
 
+            newItem.Controls.Add(itemTitle);
             newItem.Controls.Add(itemQty);
             newItem.Controls.Add(itemPrice);
             newItem.Controls.Add(total);
@@ -143,16 +211,20 @@ namespace BudgetTracker
             return newItem;
         }
 
+        //
+        //
+        //
+
         private void editBtn_Click(object sender, EventArgs e)
         {
             try
             {
                 DBConnection db = new DBConnection();
 
-                if (sender is Button clickedButton)
+                if (sender is Guna2Button clickedButton)
                 {
-                    // Get the GroupBox containing the clicked Edit button
-                    GroupBox parentGroupBox = clickedButton.Parent as GroupBox;
+                    // Get the Guna2Panel containing the clicked Edit button
+                    Guna2Panel parentGroupBox = clickedButton.Parent as Guna2Panel;
 
                     if (parentGroupBox == null)
                         return;
@@ -174,6 +246,7 @@ namespace BudgetTracker
 
                     // Open the edit prompt and pass the item's ID
                     BudgetFormPrompts.EditItemPreset(
+                        this,
                         budgetItem.Id,
                         budgetItem.ItemName,
                         budgetItem.ItemAmount,
@@ -191,6 +264,10 @@ namespace BudgetTracker
             }
         }
 
+        //
+        //
+        //
+
         private void deleteBtn_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -203,9 +280,9 @@ namespace BudgetTracker
             if (result != DialogResult.Yes)
                 return;
 
-            if (sender is Button clickedButton)
+            if (sender is Guna2Button clickedButton)
             {
-                GroupBox parentGroupBox = clickedButton.Parent as GroupBox;
+                Guna2Panel parentGroupBox = clickedButton.Parent as Guna2Panel;
 
                 if (parentGroupBox == null)
                     return;
@@ -239,81 +316,5 @@ namespace BudgetTracker
                 }
             }
         }
-
-        private void presetName_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
-
-
-        /*
-        // Create the Action Button inside the container
-        Button btnAction = new Button
-        {
-            Text = "Run Action",
-            Size = new Size(90, 30),
-            Font = new Font("Segoe UI", 9, FontStyle.Regular)
-        };
-
-        // Create a Delete Button to remove this specific container
-        Button btnDelete = new Button
-        {
-            Text = "Delete",
-            Size = new Size(75, 30),
-            Font = new Font("Segoe UI", 9, FontStyle.Regular)
-        };
-
-        // Position the buttons inside the container
-        btnAction.Location = new Point(itemGroupBox.ClientSize.Width - btnAction.Width - 125, 25);
-        btnDelete.Location = new Point(itemGroupBox.ClientSize.Width - btnDelete.Width - 25, 25);
-
-        // Attach event handlers to the buttons
-        btnAction.Click += btnAction_Click;
-            btnDelete.Click += (s, args) => btnDelete_Click(s, args, itemGroupBox);
-
-        // Add buttons to the container, then add container to the list
-        itemGroupBox.Controls.Add(btnAction);
-            itemGroupBox.Controls.Add(btnDelete);
-            budgetItemsFlp.Controls.Add(itemGroupBox);
-        }
-}
-
-        // -----------------------------------------------------------------
-        //      Event handler for the dynamically created action button
-        // -----------------------------------------------------------------
-
-        private void btnAction_Click(object sender, EventArgs e)
-        {
-            if (sender is Button clickedButton)
-            {
-                MessageBox.Show($"You clicked: {clickedButton.Text}");
-            }
-        }
-
-        // -----------------------------------------------------------------
-        //      Event handler for the dynamically created delete button
-        // -----------------------------------------------------------------
-
-        private void btnDelete_Click(object sender, EventArgs e, GroupBox bPreset)
-        {
-            DialogResult result = MessageBox.Show(
-            "Do you really want to delete this item?",
-            "Confirm Delete",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-            );
-
-            if (result == DialogResult.Yes)
-            {
-                if (sender is Button clickedButton)
-                {
-                    budgetItemsFlp.Controls.Remove(bPreset);
-                    bPreset.Dispose();
-                }
-            }
-        }
-    }
-}
-        */

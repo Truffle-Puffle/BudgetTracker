@@ -36,18 +36,42 @@ namespace BudgetTracker
             }
         }
 
+        // ----------------------------------------------------------------
+        //      Method to prompt user for a budget preset title change
+        // ----------------------------------------------------------------
+
+        public static string ChangeBudgetName()
+        {
+            // Create a new form for the prompt using the CreatePromptForm helper method
+            using (Form promptForm = PromptsHelperMethods.CreatePromptForm("Change Budget Name", 400, 180))
+            {
+                // Create a label, text box, and button controls using the helper methods
+                Guna2HtmlLabel textLabel = PromptsHelperMethods.CreatePromptLabel("Enter new budget name:", 20, 20);
+                Guna2TextBox textBox = PromptsHelperMethods.CreatePromptTextBox(20, 50, 360);
+                Guna2Button confirmation = PromptsHelperMethods.CreatePromptButton("OK", 205, 105, DialogResult.OK);
+                Guna2Button cancel = PromptsHelperMethods.CreatePromptButton("Cancel", 90, 105, DialogResult.Cancel);
+
+                // Add the controls to the form
+                promptForm.Controls.AddRange(new Control[] { textLabel, textBox, confirmation, cancel });
+                promptForm.AcceptButton = confirmation;
+                promptForm.CancelButton = cancel;
+
+                // Show the prompt form and return the entered text if the user clicks OK, otherwise return an empty string
+                return promptForm.ShowDialog() == DialogResult.OK ? textBox.Text : string.Empty;
+            }
+        }
+
         // ---------------------------------------------------------
         //      Prompt user for a new item in the budget preset
         // ---------------------------------------------------------
 
-        public static void NewItemPreset()
+        // Fixed "datePicker not showing" by assigning the form it was called as the parent of the prompt
+
+        public static void NewItemPreset(Form owner)
         {
             // Create a new form for the prompt using the CreatePromptForm helper method
             using (Form promptForm = PromptsHelperMethods.CreatePromptForm("New Item", 420, 330))
             {
-                // Set the form to be topmost to ensure it appears above other windows
-                promptForm.TopMost = true;
-
                 // Create labels and input controls for the item details using the helper methods
                 Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
                 Guna2TextBox nameBox = PromptsHelperMethods.CreatePromptTextBox(20, 42, 380);
@@ -74,7 +98,7 @@ namespace BudgetTracker
                 promptForm.CancelButton = cancel;
 
                 // Show the prompt form and handle the result
-                if (promptForm.ShowDialog() == DialogResult.OK)
+                if (promptForm.ShowDialog(owner) == DialogResult.OK)
                 {
                     // Validate the item name input
                     if (string.IsNullOrWhiteSpace(nameBox.Text))
@@ -120,16 +144,12 @@ namespace BudgetTracker
             }
         }
 
-        // ---------------------------------------------
-        //      Prompt user for an item editor page
-        // ---------------------------------------------
-
-
-        // ---------------------------------------------
+        // -----------------------------------------------------
         //      Prompt user to edit an existing budget item
-        // ---------------------------------------------
+        // -----------------------------------------------------
 
         public static void EditItemPreset(
+            Form owner,
             string itemId,
             string name,
             decimal quantity,
@@ -138,7 +158,6 @@ namespace BudgetTracker
         {
             using (Form promptForm = PromptsHelperMethods.CreatePromptForm("Edit Item", 420, 330))
             {
-                promptForm.TopMost = true;
 
                 // Create the input controls
                 Guna2HtmlLabel nameLabel = PromptsHelperMethods.CreatePromptLabel("Item Name:", 20, 18);
@@ -164,17 +183,17 @@ namespace BudgetTracker
 
                 promptForm.Controls.AddRange(new Control[]
                 {
-            nameLabel, nameBox,
-            qtyLabel, qtyBox,
-            dateLabel, datePicker,
-            priceLabel, priceBox,
-            cancel, confirmation
+                    nameLabel, nameBox,
+                    qtyLabel, qtyBox,
+                    dateLabel, datePicker,
+                    priceLabel, priceBox,
+                    cancel, confirmation
                 });
 
                 promptForm.AcceptButton = confirmation;
                 promptForm.CancelButton = cancel;
 
-                if (promptForm.ShowDialog() == DialogResult.OK)
+                if (promptForm.ShowDialog(owner) == DialogResult.OK)
                 {
                     // Make sure the item name is not empty
                     if (string.IsNullOrWhiteSpace(nameBox.Text))
@@ -226,7 +245,6 @@ namespace BudgetTracker
                 }
             }
         }
-
     }
 }
     
