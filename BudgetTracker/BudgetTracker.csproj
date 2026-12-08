@@ -182,6 +182,7 @@
       <DependentUpon>Calendar.cs</DependentUpon>
     </Compile>
     <Compile Include="Categories.cs" />
+    <Compile Include="CategoryBudgets.cs" />
     <Compile Include="CategoryInitializer.cs" />
     <Compile Include="Dashboard.cs">
       <SubType>Form</SubType>

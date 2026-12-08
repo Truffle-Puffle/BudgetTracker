@@ -37,6 +37,12 @@ namespace BudgetTracker
         public AddTransactions(Users user) : this()
         {
             loggedInUser = user;
+
+            // Load categories after the logged-in user is assigned
+            if (cmbTransType.SelectedItem != null)
+            {
+                LoadCategories(cmbTransType.SelectedItem.ToString());
+            }
         }
 
 
@@ -66,39 +72,55 @@ namespace BudgetTracker
             LoadCategories(cmbTransType.SelectedItem?.ToString());
         }
 
+
         private void LoadCategories(string type)
         {
-            cmbCategory.Items.Clear();
-
-            if (string.Equals(type, "Income", StringComparison.OrdinalIgnoreCase))
+            if (loggedInUser == null)
             {
-                cmbCategory.Items.AddRange(new[]
-                {
-                    "Salary",
-                    "Allowance",
-                    "Business",
-                    "Freelance",
-                    "Gift",
-                    "Other"
-                });
-            }
-            else
-            {
-                cmbCategory.Items.AddRange(new[]
-                {
-                    "Food",
-                    "Transportation",
-                    "Bills",
-                    "Shopping",
-                    "Entertainment",
-                    "Health",
-                    "Education",
-                    "Other"
-                });
+                cmbCategory.Items.Clear();
+                return;
             }
 
-            cmbCategory.SelectedIndex = 0;
+            try
+            {
+                cmbCategory.Items.Clear();
+
+                DBConnection db = new DBConnection();
+
+                // Get default categories and custom categories belonging to this user
+                var categoryFilter =
+                    Builders<Categories>.Filter.Eq(c => c.Type, type) &
+                    (
+                        Builders<Categories>.Filter.Eq(c => c.IsDefault, true) |
+                        Builders<Categories>.Filter.Eq(c => c.UserId, loggedInUser.Id)
+                    );
+
+                var categories = db.Categories
+                    .Find(categoryFilter)
+                    .SortBy(c => c.CategoryName)
+                    .ToList();
+
+                // Add category names to the dropdown
+                foreach (var category in categories)
+                {
+                    if (!cmbCategory.Items.Contains(category.CategoryName))
+                    {
+                        cmbCategory.Items.Add(category.CategoryName);
+                    }
+                }
+
+                // Select the first available category
+                if (cmbCategory.Items.Count > 0)
+                {
+                    cmbCategory.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading categories: " + ex.Message);
+            }
         }
+
 
 
 
@@ -232,6 +254,150 @@ namespace BudgetTracker
         {
             dtpDate.MaxDate = DateTime.Today;
 
+        }
+
+        private void cmbTransType_SelectedIndexChanged_2(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+
+
+        private void btnAddCategory_Click(object sender, EventArgs e)
+        {
+            // Make sure a user is logged in
+            if (loggedInUser == null)
+            {
+                MessageBox.Show("No logged-in user was found.");
+                return;
+            }
+
+            // Get the currently selected transaction type
+            if (cmbTransType.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a transaction type first.");
+                return;
+            }
+
+            string categoryType = cmbTransType.SelectedItem.ToString();
+
+            // Create a small pop-up window
+            using (Form prompt = new Form())
+            {
+                prompt.Text = "Add Custom Category";
+                prompt.Size = new Size(350, 190);
+                prompt.StartPosition = FormStartPosition.CenterParent;
+                prompt.FormBorderStyle = FormBorderStyle.FixedDialog;
+                prompt.MaximizeBox = false;
+                prompt.MinimizeBox = false;
+
+                Label lblName = new Label
+                {
+                    Text = "Enter category name:",
+                    Location = new Point(20, 20),
+                    AutoSize = true
+                };
+
+                TextBox txtName = new TextBox
+                {
+                    Location = new Point(20, 50),
+                    Width = 290
+                };
+
+                Button btnSave = new Button
+                {
+                    Text = "Save",
+                    Location = new Point(55, 100),
+                    Width = 100
+                };
+
+                Button btnCancel = new Button
+                {
+                    Text = "Cancel",
+                    Location = new Point(175, 100),
+                    Width = 100,
+                    DialogResult = DialogResult.Cancel
+                };
+
+                btnSave.Click += (s, args) =>
+                {
+                    string categoryName = txtName.Text.Trim();
+
+                    if (string.IsNullOrWhiteSpace(categoryName))
+                    {
+                        MessageBox.Show("Please enter a category name.");
+                        return;
+                    }
+
+                    try
+                    {
+                        DBConnection db = new DBConnection();
+
+                        // Find default and current user's categories of this type
+                        var categoryFilter =
+                            Builders<Categories>.Filter.Eq(c => c.Type, categoryType) &
+                            (
+                                Builders<Categories>.Filter.Eq(c => c.IsDefault, true) |
+                                Builders<Categories>.Filter.Eq(c => c.UserId, loggedInUser.Id)
+                            );
+
+                        var existingCategories = db.Categories
+                            .Find(categoryFilter)
+                            .ToList();
+
+                        // Prevent duplicate category names
+                        bool alreadyExists = existingCategories.Any(c =>
+                            string.Equals(
+                                c.CategoryName,
+                                categoryName,
+                                StringComparison.OrdinalIgnoreCase
+                            )
+                        );
+
+                        if (alreadyExists)
+                        {
+                            MessageBox.Show("This category already exists.");
+                            return;
+                        }
+
+                        // Create and save the custom category
+                        Categories newCategory = new Categories
+                        {
+                            UserId = loggedInUser.Id,
+                            CategoryName = categoryName,
+                            Type = categoryType,
+                            IsDefault = false
+                        };
+
+                        db.Categories.InsertOne(newCategory);
+
+                        // Refresh the dropdown and select the new category
+                        LoadCategories(categoryType);
+                        cmbCategory.SelectedItem = categoryName;
+
+                        MessageBox.Show("Custom category added successfully!");
+
+                        prompt.DialogResult = DialogResult.OK;
+                        prompt.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error adding category: " + ex.Message);
+                    }
+                };
+
+                prompt.Controls.Add(lblName);
+                prompt.Controls.Add(txtName);
+                prompt.Controls.Add(btnSave);
+                prompt.Controls.Add(btnCancel);
+
+                prompt.AcceptButton = btnSave;
+                prompt.CancelButton = btnCancel;
+
+                prompt.ShowDialog(this);
+            }
         }
     }
 }

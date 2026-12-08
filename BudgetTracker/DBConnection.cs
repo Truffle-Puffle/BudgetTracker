@@ -16,6 +16,7 @@ namespace BudgetTracker
         public IMongoCollection<BudgetItems> BudgetItems { get; }
         public IMongoCollection<Savings> Savings { get; }
         public IMongoCollection<Categories> Categories { get; }
+        public IMongoCollection<CategoryBudgets> CategoryBudgets { get; }
 
         // Constructor for the DBConnection class that initializes the MongoDB client, database, and collections
         public DBConnection()
@@ -31,6 +32,7 @@ namespace BudgetTracker
             BudgetItems = database.GetCollection<BudgetItems>("BudgetItems");
             Savings = database.GetCollection<Savings>("Savings");
             Categories = database.GetCollection<Categories>("Categories");
+            CategoryBudgets = database.GetCollection<CategoryBudgets>("CategoryBudgets");
         }
 
         public IMongoDatabase GetDatabase()

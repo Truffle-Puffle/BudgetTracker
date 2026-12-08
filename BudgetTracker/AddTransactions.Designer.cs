@@ -50,6 +50,7 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnCancel = new Guna.UI2.WinForms.Guna2GradientButton();
             this.btnSave = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.btnAddCategory = new Guna.UI2.WinForms.Guna2GradientButton();
             this.tlpAddTrans.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panelTransType.SuspendLayout();
@@ -75,7 +76,7 @@
             this.tlpAddTrans.Location = new System.Drawing.Point(0, 0);
             this.tlpAddTrans.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tlpAddTrans.Name = "tlpAddTrans";
-            this.tlpAddTrans.Padding = new System.Windows.Forms.Padding(25, 25, 25, 25);
+            this.tlpAddTrans.Padding = new System.Windows.Forms.Padding(25);
             this.tlpAddTrans.RowCount = 7;
             this.tlpAddTrans.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
             this.tlpAddTrans.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
@@ -84,7 +85,7 @@
             this.tlpAddTrans.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
             this.tlpAddTrans.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 110F));
             this.tlpAddTrans.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpAddTrans.Size = new System.Drawing.Size(483, 617);
+            this.tlpAddTrans.Size = new System.Drawing.Size(476, 617);
             this.tlpAddTrans.TabIndex = 0;
             // 
             // panel1
@@ -95,7 +96,7 @@
             this.panel1.Location = new System.Drawing.Point(28, 27);
             this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(427, 71);
+            this.panel1.Size = new System.Drawing.Size(420, 71);
             this.panel1.TabIndex = 2;
             // 
             // label2
@@ -129,7 +130,7 @@
             this.panelTransType.Location = new System.Drawing.Point(28, 102);
             this.panelTransType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelTransType.Name = "panelTransType";
-            this.panelTransType.Size = new System.Drawing.Size(427, 71);
+            this.panelTransType.Size = new System.Drawing.Size(420, 71);
             this.panelTransType.TabIndex = 3;
             // 
             // cmbTransType
@@ -140,8 +141,9 @@
             this.cmbTransType.Location = new System.Drawing.Point(0, 23);
             this.cmbTransType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cmbTransType.Name = "cmbTransType";
-            this.cmbTransType.Size = new System.Drawing.Size(423, 31);
+            this.cmbTransType.Size = new System.Drawing.Size(344, 31);
             this.cmbTransType.TabIndex = 3;
+            this.cmbTransType.SelectedIndexChanged += new System.EventHandler(this.cmbTransType_SelectedIndexChanged_2);
             // 
             // label3
             // 
@@ -162,7 +164,7 @@
             this.panelDate.Location = new System.Drawing.Point(28, 327);
             this.panelDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelDate.Name = "panelDate";
-            this.panelDate.Size = new System.Drawing.Size(427, 71);
+            this.panelDate.Size = new System.Drawing.Size(420, 71);
             this.panelDate.TabIndex = 4;
             // 
             // dtpDate
@@ -187,13 +189,14 @@
             // 
             // panelCategory
             // 
+            this.panelCategory.Controls.Add(this.btnAddCategory);
             this.panelCategory.Controls.Add(this.cmbCategory);
             this.panelCategory.Controls.Add(this.label4);
             this.panelCategory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCategory.Location = new System.Drawing.Point(28, 177);
             this.panelCategory.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelCategory.Name = "panelCategory";
-            this.panelCategory.Size = new System.Drawing.Size(427, 71);
+            this.panelCategory.Size = new System.Drawing.Size(420, 71);
             this.panelCategory.TabIndex = 5;
             // 
             // cmbCategory
@@ -207,7 +210,7 @@
             this.cmbCategory.Location = new System.Drawing.Point(3, 18);
             this.cmbCategory.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(423, 31);
+            this.cmbCategory.Size = new System.Drawing.Size(341, 31);
             this.cmbCategory.TabIndex = 5;
             // 
             // label4
@@ -230,7 +233,7 @@
             this.panelAmount.Location = new System.Drawing.Point(28, 252);
             this.panelAmount.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelAmount.Name = "panelAmount";
-            this.panelAmount.Size = new System.Drawing.Size(427, 71);
+            this.panelAmount.Size = new System.Drawing.Size(420, 71);
             this.panelAmount.TabIndex = 6;
             // 
             // txtAmount
@@ -261,7 +264,7 @@
             this.panelDescription.Location = new System.Drawing.Point(28, 402);
             this.panelDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelDescription.Name = "panelDescription";
-            this.panelDescription.Size = new System.Drawing.Size(427, 106);
+            this.panelDescription.Size = new System.Drawing.Size(420, 106);
             this.panelDescription.TabIndex = 7;
             // 
             // txtDescription
@@ -293,12 +296,13 @@
             this.panel2.Location = new System.Drawing.Point(28, 512);
             this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(427, 78);
+            this.panel2.Size = new System.Drawing.Size(420, 78);
             this.panel2.TabIndex = 8;
             // 
             // btnCancel
             // 
             this.btnCancel.BorderRadius = 20;
+            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCancel.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnCancel.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnCancel.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -319,6 +323,7 @@
             // btnSave
             // 
             this.btnSave.BorderRadius = 20;
+            this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSave.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
             this.btnSave.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
             this.btnSave.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
@@ -336,11 +341,31 @@
             this.btnSave.Text = "Save";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click_1);
             // 
+            // btnAddCategory
+            // 
+            this.btnAddCategory.BorderRadius = 10;
+            this.btnAddCategory.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddCategory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddCategory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddCategory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnAddCategory.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnAddCategory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnAddCategory.FillColor = System.Drawing.Color.Olive;
+            this.btnAddCategory.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnAddCategory.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddCategory.ForeColor = System.Drawing.Color.Gold;
+            this.btnAddCategory.Location = new System.Drawing.Point(350, 18);
+            this.btnAddCategory.Name = "btnAddCategory";
+            this.btnAddCategory.Size = new System.Drawing.Size(59, 31);
+            this.btnAddCategory.TabIndex = 6;
+            this.btnAddCategory.Text = "+";
+            this.btnAddCategory.Click += new System.EventHandler(this.btnAddCategory_Click);
+            // 
             // AddTransactions
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(483, 617);
+            this.ClientSize = new System.Drawing.Size(476, 617);
             this.Controls.Add(this.tlpAddTrans);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -392,5 +417,6 @@
         private System.Windows.Forms.Panel panel2;
         private Guna.UI2.WinForms.Guna2GradientButton btnSave;
         private Guna.UI2.WinForms.Guna2GradientButton btnCancel;
+        private Guna.UI2.WinForms.Guna2GradientButton btnAddCategory;
     }
 }
