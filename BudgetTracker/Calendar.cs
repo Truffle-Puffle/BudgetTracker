@@ -15,36 +15,19 @@ namespace BudgetTracker
     public partial class Calendar : Form
     {
         private DateTime currentMonth = DateTime.Today;
-        private Users loggedInUser;
         private DBConnection db = new DBConnection();
         private bool isLoadingTransactions = false;
-
-
 
         public Calendar(Users user)
         {
             InitializeComponent();
-
-            loggedInUser = user;
-
-            currentMonth = new DateTime(
-                DateTime.Today.Year,
-                DateTime.Today.Month,
-                1
-            );
-
             LoadCalendar();
-            this.Load += Calendar_Load;
         }
-
-
-
 
         private void LoadCalendar()
         {
             lblDate.Text = currentMonth.ToString("MMMM, yyyy").ToUpper();
             tlpCalendarDays.Controls.Clear();
-
 
             DateTime firstDay = new DateTime(
                 currentMonth.Year,
@@ -53,6 +36,7 @@ namespace BudgetTracker
             );
 
             int startingDay = (int)firstDay.DayOfWeek;
+
             int daysInMonth = DateTime.DaysInMonth(
                 currentMonth.Year,
                 currentMonth.Month
@@ -124,7 +108,6 @@ namespace BudgetTracker
             }
         }
 
-
         private async Task LoadSelectedDateTransactions(DateTime selectedDate)
         {
             try
@@ -135,7 +118,7 @@ namespace BudgetTracker
                 DateTime endDate = startDate.AddDays(1);
 
                 var filter = Builders<Transaction>.Filter.And(
-                    Builders<Transaction>.Filter.Eq(t => t.UserId, loggedInUser.Id),
+                    Builders<Transaction>.Filter.Eq(t => t.UserId, Login.LoggedInUser.Id),
                     Builders<Transaction>.Filter.Gte(t => t.TransactionDate, startDate),
                     Builders<Transaction>.Filter.Lt(t => t.TransactionDate, endDate)
                 );
@@ -200,12 +183,12 @@ namespace BudgetTracker
             }
         }
 
-
-
         private async Task LoadMonthlyTransactions()
         {
-            if (loggedInUser == null || isLoadingTransactions)
+            if (Login.LoggedInUser == null || isLoadingTransactions)
+            {
                 return;
+            }
 
             isLoadingTransactions = true;
 
@@ -221,7 +204,7 @@ namespace BudgetTracker
 
                 var filter = Builders<Transaction>.Filter.And(
                     Builders<Transaction>.Filter.Eq(
-                        t => t.UserId, loggedInUser.Id
+                        t => t.UserId, Login.LoggedInUser.Id
                     ),
                     Builders<Transaction>.Filter.Gte(
                         t => t.TransactionDate, startDate
@@ -294,8 +277,6 @@ namespace BudgetTracker
             }
         }
 
-
-
         private async void Calendar_Load(object sender, EventArgs e)
         {
             await LoadMonthlyTransactions();
@@ -315,7 +296,6 @@ namespace BudgetTracker
             currentMonth = currentMonth.AddMonths(-1);
             LoadCalendar();
             await LoadMonthlyTransactions();
-
         }
 
         private async void btnNextMonth_Click(object sender, EventArgs e)
@@ -334,9 +314,6 @@ namespace BudgetTracker
         {
 
         }
-
-       
-
         
     }
 }

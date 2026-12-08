@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Guna.UI2.WinForms;
 using MongoDB.Driver;   
 
 namespace BudgetTracker
@@ -293,31 +294,43 @@ namespace BudgetTracker
                 prompt.MaximizeBox = false;
                 prompt.MinimizeBox = false;
 
-                Label lblName = new Label
+                Guna2HtmlLabel lblName = new Guna2HtmlLabel
                 {
                     Text = "Enter category name:",
                     Location = new Point(20, 20),
                     AutoSize = true
                 };
 
-                TextBox txtName = new TextBox
+                Guna2TextBox txtName = new Guna2TextBox
                 {
                     Location = new Point(20, 50),
-                    Width = 290
+                    Width = 290,
+                    Height = 36,
+                    BorderRadius = 8,
+                    FillColor = Color.White,
+                    ForeColor = Color.FromArgb(38, 59, 50)
                 };
 
-                Button btnSave = new Button
+                Guna2Button btnSave = new Guna2Button
                 {
                     Text = "Save",
                     Location = new Point(55, 100),
-                    Width = 100
+                    Width = 100,
+                    Height = 38,
+                    BorderRadius = 18,
+                    FillColor = Color.FromArgb(0, 64, 0),
+                    ForeColor = Color.FromArgb(255, 255, 153)
                 };
 
-                Button btnCancel = new Button
+                Guna2Button btnCancel = new Guna2Button
                 {
                     Text = "Cancel",
                     Location = new Point(175, 100),
                     Width = 100,
+                    Height = 38,
+                    BorderRadius = 18,
+                    FillColor = Color.FromArgb(0, 64, 0),
+                    ForeColor = Color.FromArgb(255, 255, 153),
                     DialogResult = DialogResult.Cancel
                 };
 
