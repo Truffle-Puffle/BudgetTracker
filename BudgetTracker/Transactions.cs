@@ -105,21 +105,21 @@ namespace BudgetTracker
             if (selectedType == "Income")
             {
                 filteredTransactions = filteredTransactions
-                    .Where(t => t.Type == "Income");
+                    .Where(t => string.Equals(t.Type, "Income", StringComparison.OrdinalIgnoreCase));
             }
             else if (selectedType == "Expense")
             {
                 filteredTransactions = filteredTransactions
-                    .Where(t => t.Type == "Expense");
+                    .Where(t => string.Equals(t.Type, "Expense", StringComparison.OrdinalIgnoreCase));
             }
 
             if (!string.IsNullOrWhiteSpace(searchText))
             {
                 filteredTransactions = filteredTransactions.Where(t =>
-                    (t.Type ?? "").ToLower().Contains(searchText) ||
-                    (t.Category ?? "").ToLower().Contains(searchText) ||
-                    (t.Description ?? "").ToLower().Contains(searchText) ||
-                    t.Amount.ToString().Contains(searchText)
+                    (t.Type ?? "").IndexOf(searchText, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                    (t.Category ?? "").IndexOf(searchText, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                    (t.Description ?? "").IndexOf(searchText, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
+                    t.Amount.ToString("N2").IndexOf(searchText, StringComparison.CurrentCultureIgnoreCase) >= 0
                 );
             }
 
@@ -182,11 +182,11 @@ namespace BudgetTracker
                     .ToListAsync();
 
                 decimal totalIncome = transactions
-                    .Where(t => t.Type == "Income")
+                    .Where(t => string.Equals(t.Type, "Income", StringComparison.OrdinalIgnoreCase))
                     .Sum(t => t.Amount);
 
                 decimal totalExpenses = transactions
-                    .Where(t => t.Type == "Expense")
+                    .Where(t => string.Equals(t.Type, "Expense", StringComparison.OrdinalIgnoreCase))
                     .Sum(t => t.Amount);
 
                 int totalTransactions = transactions.Count;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -42,47 +43,57 @@ namespace BudgetTracker
         // Nag oopen ng form para sa edit ng transaction(Selected trans mo) <Xandra maganda>
         public AddTransactions(Users user, Transaction transaction) : this(user)
         {
+            if (transaction == null)
+                throw new ArgumentNullException(nameof(transaction));
+
             editingTransaction = transaction;
+            dtpDate.MaxDate = DateTime.Today;
 
-            // Select the original transaction type and nagloload ng category
             cmbTransType.SelectedItem = transaction.Type;
-
-            // Fill in the remaining fields with the existing transaction details <Xandra maganda>
+            LoadCategories(transaction.Type);
             cmbCategory.SelectedItem = transaction.Category;
-            txtAmount.Text = transaction.Amount.ToString();
+
+            txtAmount.Text = transaction.Amount.ToString(CultureInfo.CurrentCulture);
             txtDescription.Text = transaction.Description;
-            dtpDate.Value = transaction.TransactionDate;
+            dtpDate.Value = transaction.TransactionDate <= dtpDate.MaxDate
+                ? transaction.TransactionDate
+                : dtpDate.MaxDate;
         }
 
 
         private void cmbTransType_SelectedIndexChanged(object sender, EventArgs e)
         {
+            LoadCategories(cmbTransType.SelectedItem?.ToString());
+        }
+
+        private void LoadCategories(string type)
+        {
             cmbCategory.Items.Clear();
 
-            if (cmbTransType.SelectedItem.ToString() == "Income")
+            if (string.Equals(type, "Income", StringComparison.OrdinalIgnoreCase))
             {
-                cmbCategory.Items.AddRange(new string[]
+                cmbCategory.Items.AddRange(new[]
                 {
-            "Salary",
-            "Allowance",
-            "Business",
-            "Freelance",
-            "Gift",
-            "Other"
+                    "Salary",
+                    "Allowance",
+                    "Business",
+                    "Freelance",
+                    "Gift",
+                    "Other"
                 });
             }
             else
             {
-                cmbCategory.Items.AddRange(new string[]
+                cmbCategory.Items.AddRange(new[]
                 {
-            "Food",
-            "Transportation",
-            "Bills",
-            "Shopping",
-            "Entertainment",
-            "Health",
-            "Education",
-            "Other"
+                    "Food",
+                    "Transportation",
+                    "Bills",
+                    "Shopping",
+                    "Entertainment",
+                    "Health",
+                    "Education",
+                    "Other"
                 });
             }
 
@@ -114,7 +125,22 @@ namespace BudgetTracker
             }
 
             // Chinicheck kung valid ba yung amount na nainput <Xandra cutie>
-            if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
+            bool parsedAmount = decimal.TryParse(
+                txtAmount.Text.Trim(),
+                NumberStyles.Number,
+                CultureInfo.CurrentCulture,
+                out decimal amount);
+
+            if (!parsedAmount)
+            {
+                parsedAmount = decimal.TryParse(
+                    txtAmount.Text.Trim(),
+                    NumberStyles.Number,
+                    CultureInfo.InvariantCulture,
+                    out amount);
+            }
+
+            if (!parsedAmount || amount <= 0)
             {
                 MessageBox.Show("Please enter a valid amount greater than zero.");
                 txtAmount.Focus();
@@ -127,11 +153,10 @@ namespace BudgetTracker
                 return;
             }
 
+            btnSave.Enabled = false;
+
             try
             {
-               
-                DBConnection db = new DBConnection();
-
                 if (editingTransaction == null)
                 {
                     // ADD: Create and save a new transaction <Xandra maganda>
@@ -190,6 +215,10 @@ namespace BudgetTracker
             catch (Exception ex)
             {
                 MessageBox.Show("Error saving transaction: " + ex.Message);
+            }
+            finally
+            {
+                btnSave.Enabled = true;
             }
         }
 
