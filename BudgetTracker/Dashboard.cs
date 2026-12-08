@@ -38,6 +38,7 @@ namespace BudgetTracker
             await LoadDashboardData();
             SetupCashFlowChart();
             await LoadCashFlowChart();
+            await LoadBudgetProgress();
         }
         
 
@@ -108,6 +109,7 @@ namespace BudgetTracker
             this.Hide();
         }
 
+
         private async Task LoadDashboardData()
         {
             if (LoggedInUser == null)
@@ -150,6 +152,182 @@ namespace BudgetTracker
                 );
             }
         }
+
+
+
+
+        // Loads the current month's category limits and actual spending.
+        private async Task LoadBudgetProgress()
+        {
+            if (LoggedInUser == null)
+                return;
+
+            try
+            {
+                flpBudgetProgress.Controls.Clear();
+
+                int currentMonth = DateTime.Now.Month;
+                int currentYear = DateTime.Now.Year;
+
+                // Get this user's category limits for the current month. <Xandra maganda>
+                var limitFilter =
+                    Builders<CategoryBudgets>.Filter.Eq(
+                        b => b.UserId, LoggedInUser.Id) &
+                    Builders<CategoryBudgets>.Filter.Eq(
+                        b => b.Month, currentMonth) &
+                    Builders<CategoryBudgets>.Filter.Eq(
+                        b => b.Year, currentYear);
+
+                var limits = await db.CategoryBudgets
+                    .Find(limitFilter)
+                    .ToListAsync();
+
+
+                // Display a message if no category limits exist. <Xandra maganda>
+                if (limits.Count == 0)
+                {
+                    Label emptyLabel = new Label
+                    {
+                        Text = "No category limits set for this month yet.",
+                        AutoSize = true,
+                        ForeColor = Color.Gray,
+                        Font = new Font("Segoe UI", 10),
+                        Padding = new Padding(5)
+                    };
+
+                    flpBudgetProgress.Controls.Add(emptyLabel);
+                    return;
+                }
+
+                // Get this user's Expense transactions for the current month. <Xandra maganda>
+                DateTime firstDay = new DateTime(currentYear, currentMonth, 1);
+                DateTime nextMonth = firstDay.AddMonths(1);
+
+                var transactionFilter =
+                    Builders<Transaction>.Filter.Eq(
+                        t => t.UserId, LoggedInUser.Id) &
+                    Builders<Transaction>.Filter.Gte(
+                        t => t.TransactionDate, firstDay) &
+                    Builders<Transaction>.Filter.Lt(
+                        t => t.TransactionDate, nextMonth) &
+                    Builders<Transaction>.Filter.Regex(
+                        t => t.Type,
+                        new MongoDB.Bson.BsonRegularExpression("^Expense$", "i"));
+
+                var transactions = await db.Transactions
+                    .Find(transactionFilter)
+                    .ToListAsync();
+
+                // Create one progress row for every saved category limit. <Xandra maganda>
+                foreach (var limit in limits)
+                {
+                    var category = await db.Categories
+                        .Find(c => c.Id == limit.CategoryId)
+                        .FirstOrDefaultAsync();
+
+                    if (category == null)
+                        continue;
+
+
+                    // Calculate actual spending for this category. <Xandra maganda>
+                    decimal spent = transactions
+                        .Where(t => string.Equals(
+                            t.Category,
+                            category.CategoryName,
+                            StringComparison.OrdinalIgnoreCase))
+                        .Sum(t => t.Amount);
+
+                    // Calculate percentage of the budget used. <Xandra maganda>
+                    decimal percentage = limit.LimitAmount > 0
+                        ? (spent / limit.LimitAmount) * 100
+                        : 0;
+
+                    int progressValue = (int)Math.Min(100, percentage);
+
+                    string warningText = "";
+                    Color warningColor = Color.Gray;
+
+                    if (percentage >= 100m)
+                    {
+                        decimal exceededAmount = spent - limit.LimitAmount;
+
+                        warningText = $"Budget exceeded by ₱{exceededAmount:N2}!";
+                        warningColor = Color.Red;
+                    }
+                    else if (percentage >= 80m)
+                    {
+                        warningText = "Near budget limit!";
+                        warningColor = Color.DarkOrange;
+                    }
+
+                    // Create a container for this category <Xandra maganda>
+                    Panel rowPanel = new Panel
+                    {
+                        Width = Math.Max(250, flpBudgetProgress.ClientSize.Width - 30),
+                        Height = 95,
+                        Margin = new Padding(5, 5, 5, 8)
+                    };
+
+                    Label categoryLabel = new Label
+                    {
+                        Text = category.CategoryName,
+                        Location = new Point(5, 3),
+                        AutoSize = true,
+                        Font = new Font("Segoe UI", 9, FontStyle.Bold)
+                    };
+
+                    // Display actual spending and monthly limit <Xandra maganda>
+                    Label amountLabel = new Label
+                    {
+                        Text = $"₱{spent:N2} / ₱{limit.LimitAmount:N2} ({percentage:N0}%)",
+                        Location = new Point(5, 25),
+                        AutoSize = true,
+                        Font = new Font("Segoe UI", 8)
+                    };
+
+                    // Progress bar showing percentage of limit used <Xandra maganda>
+                    ProgressBar progressBar = new ProgressBar
+                    {
+                        Location = new Point(5, 48),
+                        Width = rowPanel.Width - 15,
+                        Height = 15,
+                        Minimum = 0,
+                        Maximum = 100,
+                        Value = progressValue
+                    };
+
+                    // Display the warning below the progress bar <Xandra maganda>
+                    Label warningLabel = new Label
+                    {
+                        Text = warningText,
+                        ForeColor = warningColor,
+                        Font = new Font("Segoe UI", 8, FontStyle.Bold),
+                        AutoSize = true,
+                        Location = new Point(5, 70)
+                    };
+
+                    rowPanel.Controls.Add(categoryLabel);
+                    rowPanel.Controls.Add(amountLabel);
+                    rowPanel.Controls.Add(progressBar);
+                    rowPanel.Controls.Add(warningLabel);
+
+                    flpBudgetProgress.Controls.Add(rowPanel);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load Budget Progress: " + ex.Message,
+                    "Budget Progress Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+
+
+
 
 
         private void LoadRecentTransactions(List<Transaction> transactions)
@@ -311,6 +489,11 @@ namespace BudgetTracker
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
 
         }
