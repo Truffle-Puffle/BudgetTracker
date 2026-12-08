@@ -34,7 +34,6 @@
             this.tlpDashboard = new System.Windows.Forms.TableLayoutPanel();
             this.panelHeader = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.calculateBudgetBtn = new System.Windows.Forms.Button();
             this.addBudgetPresetBtn = new System.Windows.Forms.Button();
             this.budgetPresetFlp = new System.Windows.Forms.FlowLayoutPanel();
@@ -42,18 +41,20 @@
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
             this.panelSidebar = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.btnBack = new Guna.UI2.WinForms.Guna2GradientButton();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnTransactions = new System.Windows.Forms.Button();
             this.btnAddBudget = new System.Windows.Forms.Button();
             this.btnSavings = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panelButtons = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            this.btnCategoryLimit = new Guna.UI2.WinForms.Guna2GradientButton();
             this.tlpDashboard.SuspendLayout();
             this.panelHeader.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
-            this.panel1.SuspendLayout();
             this.panelMainBar.SuspendLayout();
             this.tlpMain.SuspendLayout();
             this.panelSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.panelButtons.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblDate
@@ -102,7 +103,6 @@
             // 
             // panelHeader
             // 
-            this.panelHeader.BorderRadius = 20;
             this.panelHeader.Controls.Add(this.lblDate);
             this.panelHeader.Controls.Add(this.lblWelcome);
             this.panelHeader.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -121,9 +121,11 @@
             // 
             this.tableLayoutPanel1.ColumnCount = 1;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.panel1, 0, 0);
             this.tableLayoutPanel1.Controls.Add(this.budgetPresetFlp, 0, 1);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 92);
+            this.tableLayoutPanel1.Controls.Add(this.panelButtons, 0, 0);
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(4, 114);
+            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 21.48289F));
@@ -310,6 +312,55 @@
             this.btnSavings.UseVisualStyleBackColor = false;
             this.btnSavings.Click += new System.EventHandler(this.btnSavings_Click);
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(-141, -18);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(499, 236);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 11;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click_1);
+            // 
+            // panelButtons
+            // 
+            this.panelButtons.BackColor = System.Drawing.Color.Transparent;
+            this.panelButtons.BorderRadius = 20;
+            this.panelButtons.Controls.Add(this.btnCategoryLimit);
+            this.panelButtons.Controls.Add(this.calculateBudgetBtn);
+            this.panelButtons.Controls.Add(this.addBudgetPresetBtn);
+            this.panelButtons.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelButtons.FillColor = System.Drawing.Color.OliveDrab;
+            this.panelButtons.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.panelButtons.FillColor3 = System.Drawing.Color.Olive;
+            this.panelButtons.FillColor4 = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.panelButtons.Location = new System.Drawing.Point(3, 3);
+            this.panelButtons.Name = "panelButtons";
+            this.panelButtons.Size = new System.Drawing.Size(1012, 133);
+            this.panelButtons.TabIndex = 3;
+            // 
+            // btnCategoryLimit
+            // 
+            this.btnCategoryLimit.BorderRadius = 20;
+            this.btnCategoryLimit.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnCategoryLimit.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnCategoryLimit.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnCategoryLimit.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnCategoryLimit.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnCategoryLimit.FillColor = System.Drawing.Color.Gold;
+            this.btnCategoryLimit.FillColor2 = System.Drawing.Color.Lime;
+            this.btnCategoryLimit.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCategoryLimit.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.btnCategoryLimit.Location = new System.Drawing.Point(642, 58);
+            this.btnCategoryLimit.Name = "btnCategoryLimit";
+            this.btnCategoryLimit.Size = new System.Drawing.Size(180, 45);
+            this.btnCategoryLimit.TabIndex = 2;
+            this.btnCategoryLimit.Text = "Category Limits";
+            this.btnCategoryLimit.Click += new System.EventHandler(this.btnCategoryLimit_Click);
+            // 
             // AddBudgetForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -326,12 +377,12 @@
             this.panelHeader.ResumeLayout(false);
             this.panelHeader.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
             this.panelMainBar.ResumeLayout(false);
             this.tlpMain.ResumeLayout(false);
             this.panelSidebar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.panelButtons.ResumeLayout(false);
+            this.panelButtons.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -346,7 +397,6 @@
         private System.Windows.Forms.Button btnSavings;
         private System.Windows.Forms.Button btnAddBudget;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button addBudgetPresetBtn;
         private System.Windows.Forms.Button calculateBudgetBtn;
         private System.Windows.Forms.FlowLayoutPanel budgetPresetFlp;
@@ -354,5 +404,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private Guna.UI2.WinForms.Guna2GradientButton btnBack;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel panelHeader;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel panelButtons;
+        private Guna.UI2.WinForms.Guna2GradientButton btnCategoryLimit;
     }
 }
